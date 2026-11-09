@@ -1,0 +1,45 @@
+# Configuração do processamento data/raw -> data/processed (steam_nlp.processing).
+# Limiares herdados das decisões D002 e D003 do projeto antigo, validados na EDA
+# de 302 mil reviews (ver PROJETO.md).
+
+# Nome da versão desta configuração. A saída vai para
+# data/processed/<snapshot do raw>_<version>/; mude a versão ao mudar parâmetros.
+version: v1
+
+# Idiomas da coleta (código da Steam) que entram no processamento.
+languages:
+  - brazilian
+
+# Reviews com menos palavras que isto são descartadas (contadas no texto limpo).
+# Abaixo de 5 palavras não há aspecto a extrair; o corte não enviesa contra
+# negativas, que são mais longas (D002 antiga).
+min_words: 5
+
+language_detection:
+  # Idioma esperado das reviews (nome da biblioteca lingua).
+  expected_language: portuguese
+  # Idiomas entre os quais o detector escolhe (nomes da biblioteca lingua).
+  candidate_languages: [portuguese, english, spanish]
+  # Descarta a review se o detector aponta outro idioma com pelo menos esta
+  # confiança. Abaixo de 0,9 a amostra antiga era majoritariamente português com
+  # gíria ("Esse é o GOAT dos roguelikes"); acima, só inglês e espanhol.
+  min_confidence_to_discard: 0.9
+  # Textos com menos palavras que isto não passam pelo detector e ficam com
+  # idioma "undetermined" (não são descartados): em textos curtos a detecção não
+  # é confiável. Com min_words: 5 aplicado antes, só tem efeito se for maior.
+  min_words_for_detection: 5
+  # Descarta a review se mais desta fração das letras está fora do alfabeto
+  # latino (cirílico, árabe, CJK), que o detector restrito acima não reconhece.
+  max_non_latin_letter_fraction: 0.5
+
+# Divisão treino/validação/teste por jogo (StratifiedGroupKFold): cada jogo fica
+# inteiro numa parte só, para o modelo não memorizar o vocabulário do jogo, e a
+# proporção de positivas/negativas (voted_up) é equilibrada entre as partes.
+# As reviews são distribuídas em `number_of_folds` partes; uma vai para teste,
+# uma para validação e as demais para treino (7 partes: ~71/14/14).
+# Os rótulos ouro da anotação saem só das reviews de teste.
+split:
+  number_of_folds: 7
+  test_fold: 0
+  validation_fold: 1
+  seed: 42

@@ -1,0 +1,106 @@
+# Configuração da coleta de reviews da Steam (steam_nlp.ingestion).
+# Endpoint de reviews: IUserReviewsService/GetAppReviews/v1 (o antigo appreviews
+# foi descontinuado). Referência dos endpoints e parâmetros: docs/steam_api.md
+
+# Idiomas consultados (código da Steam). "english" fica para uma etapa futura.
+languages:
+  - brazilian
+
+# Teto de reviews por jogo e idioma no banco. Um teto uniforme evita que poucos
+# jogos dominem a base (no projeto antigo, 5 jogos somavam metade das reviews).
+max_reviews_per_game: 3000
+
+# Ordenação da paginação: "recent" (data de criação) ou "updated" (última edição).
+# O cliente converte para o enum numérico da API (recent = 1, updated = 2).
+# "helpful" (0, o antigo "all") não é aceito: ordena por utilidade e faz o cursor
+# nunca terminar. O nome também identifica o estado da coleta no banco.
+review_filter: recent
+
+# Máximo aceito pela API.
+reviews_per_page: 100
+
+# Etiqueta de uso da API pública.
+user_agent: "pesquisa-academica-pln (PUC; trabalho de PLN)"
+sleep_between_requests_seconds: 1.5
+request_timeout_seconds: 30
+
+# Retry com espera exponencial em erros de rede, 429 e 5xx.
+max_retries: 5
+retry_initial_delay_seconds: 5
+retry_max_delay_seconds: 120
+
+# Página vazia: a Steam às vezes devolve lista vazia sem ter chegado ao fim
+# (causa do falso "histórico esgotado" no projeto antigo, PROJETO.md O001).
+# A página é pedida de novo antes de ser aceita como vazia.
+empty_page_retries: 3
+empty_page_retry_delay_seconds: 10
+
+# A coleta de um jogo é "completa" quando o banco tem pelo menos esta fração do
+# total_reviews informado pela Steam para o idioma.
+completeness_ratio: 0.99
+
+# Idioma dos textos descritivos do appdetails (não altera o nome do jogo).
+store_details_language: brazilian
+
+# Seleção de 03/11/2026, herdada do projeto antigo e seguindo o plano: metade
+# dos jogos com avaliação mista ou negativa, variedade de gênero, jogos com
+# review bombing conhecido e jogos sem localização PT-BR (aspecto LOCALIZACAO).
+# "a confirmar": o grupo foi escolhido pelo score global; no filtro PT-BR o score
+# costuma ser uma faixa mais positivo e deve ser conferido após a primeira coleta.
+# O nome serve só para leitura humana; o nome oficial vem da API da loja.
+games:
+  # --- Avaliação positiva (score PT-BR verificado em 29/09/2026) ---
+  - {appid: 730, name: "Counter-Strike 2"}
+  - {appid: 413150, name: "Stardew Valley"}
+  - {appid: 105600, name: "Terraria"}
+  - {appid: 227300, name: "Euro Truck Simulator 2"}
+  - {appid: 570, name: "Dota 2"}
+  - {appid: 1174180, name: "Red Dead Redemption 2"}
+  - {appid: 367520, name: "Hollow Knight"}
+  - {appid: 1245620, name: "ELDEN RING"}
+  - {appid: 1091500, name: "Cyberpunk 2077"}                   # review bombing em 2020
+  - {appid: 1086940, name: "Baldur's Gate 3"}
+  - {appid: 990080, name: "Hogwarts Legacy"}                   # review bombing
+  - {appid: 1623730, name: "Palworld"}
+  - {appid: 1145360, name: "Hades"}
+  - {appid: 553850, name: "HELLDIVERS 2"}                      # review bombing (PSN, mai/2024)
+  - {appid: 1551360, name: "Forza Horizon 5"}
+  - {appid: 374320, name: "DARK SOULS III"}                    # redundante com Elden Ring
+  - {appid: 1687950, name: "Persona 5 Royal"}                  # sem PT-BR
+
+  # --- Avaliação positiva, sem localização PT-BR (score global, a confirmar) ---
+  - {appid: 1966720, name: "Lethal Company"}
+  - {appid: 218620, name: "PAYDAY 2"}                          # review bombing em 2015 (microtransações)
+  - {appid: 3164500, name: "Schedule I"}
+
+  # --- Mista / negativa (score PT-BR verificado em 29/09/2026) ---
+  - {appid: 1938090, name: "Call of Duty"}                     # Mostly Positive em PT-BR, Mixed global
+  - {appid: 1665460, name: "eFootball"}
+  - {appid: 2357570, name: "Overwatch 2"}                      # review bombing
+  - {appid: 2669320, name: "EA SPORTS FC 25"}
+  - {appid: 2195250, name: "EA SPORTS FC 24"}
+  - {appid: 1517290, name: "Battlefield 2042"}
+  - {appid: 2246340, name: "Monster Hunter Wilds"}             # Mostly Positive em PT-BR; review bombing em 2025
+  - {appid: 2054970, name: "Dragon's Dogma 2"}
+  - {appid: 1716740, name: "Starfield"}                        # Mostly Positive em PT-BR; review bombing dez/2023
+  - {appid: 949230, name: "Cities: Skylines II"}
+  - {appid: 315210, name: "Suicide Squad: Kill the Justice League"}
+  - {appid: 1272080, name: "PAYDAY 3"}
+
+  # --- Mista / negativa (score global, a confirmar em PT-BR) ---
+  - {appid: 2807960, name: "Battlefield 6"}
+  - {appid: 1063730, name: "New World: Aeternum"}
+  - {appid: 3240220, name: "Grand Theft Auto V Enhanced"}
+  - {appid: 2399830, name: "ARK: Survival Ascended"}
+  - {appid: 1774580, name: "STAR WARS Jedi: Survivor"}
+  - {appid: 1599340, name: "Lost Ark"}                         # sem PT-BR
+  - {appid: 1404210, name: "Red Dead Online"}                  # Mostly Negative global
+  - {appid: 1285190, name: "Borderlands 4"}
+  - {appid: 1295660, name: "Sid Meier's Civilization VII"}
+  - {appid: 1971870, name: "Mortal Kombat 1"}
+
+# Reservas, se algum dos "a confirmar" vier Mostly Positive em PT-BR:
+#   1845910 Dragon Age: The Veilguard, 1240440 Halo Infinite,
+#   2651280 Marvel's Spider-Man 2, 1544020 The Callisto Protocol,
+#   1778820 TEKKEN 8, 2878980 NBA 2K25 (sem PT-BR, Mostly Negative),
+#   954850 Kerbal Space Program 2, 3405690 EA SPORTS FC 26

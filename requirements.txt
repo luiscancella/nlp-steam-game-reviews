@@ -1,0 +1,18 @@
+# Versões fixas para reprodutibilidade. Cada dependência entra na fase que a utiliza.
+PyYAML==6.0.3
+pytest==9.2.0
+
+# coleta e armazenamento
+requests==2.34.2
+pymongo==4.19.0
+python-dotenv==1.2.4
+
+# export e processamento
+pyarrow==26.0.1
+pandas==3.1.0
+
+# detecção de idioma
+lingua-language-detector==2.2.0
+
+# divisão dos dados e modelos clássicos
+scikit-learn==1.9.1
