@@ -1,0 +1,50 @@
+[
+  {
+    "method": "lda",
+    "number_of_topics": 8,
+    "coherence_npmi": 0.2009,
+    "diversity": 0.765
+  },
+  {
+    "method": "lda",
+    "number_of_topics": 11,
+    "coherence_npmi": 0.2195,
+    "diversity": 0.7164
+  },
+  {
+    "method": "lda",
+    "number_of_topics": 15,
+    "coherence_npmi": 0.2439,
+    "diversity": 0.76
+  },
+  {
+    "method": "lda",
+    "number_of_topics": 20,
+    "coherence_npmi": 0.2375,
+    "diversity": 0.738
+  },
+  {
+    "method": "nmf",
+    "number_of_topics": 8,
+    "coherence_npmi": 0.0471,
+    "diversity": 0.82
+  },
+  {
+    "method": "nmf",
+    "number_of_topics": 11,
+    "coherence_npmi": 0.0364,
+    "diversity": 0.7345
+  },
+  {
+    "method": "nmf",
+    "number_of_topics": 15,
+    "coherence_npmi": 0.0212,
+    "diversity": 0.7387
+  },
+  {
+    "method": "nmf",
+    "number_of_topics": 20,
+    "coherence_npmi": 0.0643,
+    "diversity": 0.688
+  }
+]

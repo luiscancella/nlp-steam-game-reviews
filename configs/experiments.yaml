@@ -1,0 +1,93 @@
+# Configuração das features e dos modelos (steam_nlp.features, steam_nlp.models,
+# steam_nlp.experiments). Os dados vêm do snapshot processado mais recente, ou do
+# indicado na linha de comando.
+
+# Seed de todos os modelos com aleatoriedade.
+seed: 42
+
+# Conjuntos de features. Cada um é gravado em data/features/<snapshot processado>/<nome>/
+# e nunca sobrescrito: para mudar parâmetros, crie um conjunto com outro nome.
+# O vocabulário e os pesos IDF são ajustados só no treino e aplicados às outras partes.
+feature_sets:
+  # Vocabulário da modelagem de tópicos (bloco reutilizado pelos dois conjuntos abaixo).
+  topics_counts: &topic_vocabulary
+    representation: counts          # counts (LDA) ou tfidf (NMF, baseline)
+    lowercase: true
+    # Remove acentos do texto e das stopwords: junta "não"/"nao" e "otimização"/"otimizacao".
+    strip_accents: true
+    # Só palavras de 2 ou mais letras, sem números ("10/10", "2042" não viram termos).
+    token_pattern: "(?u)\\b[^\\W\\d_]{2,}\\b"
+    # Só para tópicos: as listas removem palavras de polaridade ("não", "bom", "mal").
+    stopword_files:
+      - configs/stopwords/stopwords_iso_pt.txt
+      - configs/stopwords/stopwords_dominio.txt
+    ngram_range: [1, 2]             # palavras e pares ("secure boot", "tela azul")
+    min_df: 20                      # termo presente em pelo menos 20 reviews (limiar da EDA antiga)
+    max_df: 0.5                     # descarta termos presentes em mais de 50% das reviews
+  topics_tfidf:
+    <<: *topic_vocabulary
+    representation: tfidf
+  # Vocabulário dos classificadores de sentimento: SEM stopwords e com palavras de uma
+  # letra e números, porque "não", "nada", "mal", o "n" de "n recomendo" e "10/10"
+  # carregam polaridade. Acentos mantidos.
+  sentiment_tfidf:
+    representation: tfidf
+    lowercase: true
+    strip_accents: false
+    token_pattern: "(?u)\\b\\w+\\b"
+    ngram_range: [1, 2]
+    min_df: 5
+    max_df: 0.9
+
+topic_modeling:
+  split: train                      # só o treino: nada de validação e teste orienta a taxonomia
+  lda_features: topics_counts
+  nmf_features: topics_tfidf
+  numbers_of_topics: [8, 11, 15, 20]
+  top_words: 15                     # palavras mostradas por tópico
+  coherence_top_words: 10           # palavras usadas no NPMI de cada tópico
+  diversity_top_words: 25           # palavras usadas na diversidade entre tópicos
+  example_reviews: 5                # reviews de exemplo por tópico
+  top_games: 3                      # jogos que mais contribuem para cada tópico
+  lda_max_iter: 20
+  nmf_max_iter: 400
+
+# Baseline de sentimento: prever voted_up a partir do texto (PROJETO.md D017).
+sentiment_classification:
+  features: sentiment_tfidf
+  # Hiperparâmetro escolhido pelo F1 macro na validação; o modelo final é treinado no treino
+  # e avaliado uma vez no teste (resultado também por jogo).
+  class_weight: balanced            # 21% de negativas no treino
+  models:
+    logistic_regression:
+      C: [0.1, 1.0, 10.0, 100.0]
+    linear_svm:
+      C: [0.01, 0.1, 1.0, 10.0]
+    naive_bayes:                    # ComplementNB, indicado para classes desbalanceadas
+      alpha: [0.1, 0.5, 1.0]
+  top_terms: 25                     # termos de maior peso por classe na Regressão Logística
+
+
+# Experimento de ironia (PROJETO.md D017): um modelo de sentimento treinado fora do
+# domínio (tweets em português) classifica as reviews; mede-se a discordância com o
+# voted_up, a relação com os votos de "engraçada", a comparação com o baseline de
+# domínio (sentiment_classification) e, com o ouro anotado, a relação com a ironia
+# marcada e a queda de desempenho nas reviews irônicas.
+irony:
+  sentiment_model: pysentimiento/bertweet-pt-sentiment
+  model_revision: 726612815d49447cbfe3f55bbfc2993c1f5fad10   # commit fixo no Hugging Face
+  max_length: 128                   # limite do modelo (130 posições)
+  batch_size: 32
+  split: test
+
+# Classificação de aspectos (PROJETO.md D017): avaliada no ouro anotado, comparando
+# palavras-chave, o LLM direto no ouro e TF-IDF + Regressão Logística treinada nos
+# rótulos prata do LLM.
+aspect_classification:
+  features: sentiment_tfidf         # mesmo vocabulário sem stopwords do baseline de sentimento
+  # Sem validação com rótulos de aspecto para escolher hiperparâmetros: C fixo.
+  C: 1.0
+  class_weight: balanced
+  # Mínimo de reviews da prata com o aspecto (ou com cada polaridade) para treinar o
+  # classificador; abaixo disso, o aspecto fica sem previsão (ou com a polaridade mais comum).
+  min_examples: 5

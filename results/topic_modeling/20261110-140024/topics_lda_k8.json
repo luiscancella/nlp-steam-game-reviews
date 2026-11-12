@@ -1,0 +1,906 @@
+[
+  {
+    "topic": 0,
+    "share_of_reviews": 0.0993,
+    "coherence_npmi": 0.26,
+    "top_words": [
+      {
+        "word": "experiencia",
+        "weight": 2050.4353
+      },
+      {
+        "word": "mundo",
+        "weight": 1899.835
+      },
+      {
+        "word": "jogadores",
+        "weight": 958.893
+      },
+      {
+        "word": "conteudo",
+        "weight": 852.5502
+      },
+      {
+        "word": "sensacao",
+        "weight": 848.3587
+      },
+      {
+        "word": "missoes",
+        "weight": 825.7609
+      },
+      {
+        "word": "historia",
+        "weight": 763.7021
+      },
+      {
+        "word": "mapa",
+        "weight": 757.8251
+      },
+      {
+        "word": "gta",
+        "weight": 729.6706
+      },
+      {
+        "word": "aberto",
+        "weight": 728.7438
+      },
+      {
+        "word": "jogador",
+        "weight": 717.2556
+      },
+      {
+        "word": "online",
+        "weight": 700.6304
+      },
+      {
+        "word": "explorar",
+        "weight": 663.8278
+      },
+      {
+        "word": "mundo aberto",
+        "weight": 661.5657
+      },
+      {
+        "word": "jogabilidade",
+        "weight": 661.2975
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Hogwarts Legacy",
+        "share_of_topic": 0.1539
+      },
+      {
+        "game": "Grand Theft Auto V Enhanced",
+        "share_of_topic": 0.059
+      },
+      {
+        "game": "Red Dead Online",
+        "share_of_topic": 0.0561
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "179654658",
+        "game": "Lost Ark",
+        "voted_up": true,
+        "review": "⚔️ Lost Ark: Um ARPG de Aventuras Épicas e Cenários Deslumbrantes 🌟 Lost Ark é um espetáculo visual e mecânico que combina o combate frenético dos ARPGs com a profundidade e exploração de um MMORPG. É como se Diablo e Final Fantasy XIV tivessem um filho e ele fosse obcecado por explosões cinematogr…"
+      },
+      {
+        "recommendationid": "168019948",
+        "game": "Lost Ark",
+        "voted_up": true,
+        "review": "Mensagem: Aventure-se em um mundo vasto e mágico onde a fantasia e a ação se encontram. Em Lost Ark, você explorará paisagens deslumbrantes, enfrentará inimigos ferozes e descobrirá tesouros escondidos. Com classes diversificadas e uma narrativa envolvente, prepare-se para uma experiência épica que…"
+      },
+      {
+        "recommendationid": "239343364",
+        "game": "Hogwarts Legacy",
+        "voted_up": true,
+        "review": "Recomendado: um sonho de infância realizado, com espaço para crescer Hogwarts Legacy cumpre uma promessa que muitos fãs esperavam por mais de uma década: viver como estudante de Hogwarts, com liberdade para explorar, aprender magias e escrever a própria história no universo bruxo. O que o jogo faz …"
+      },
+      {
+        "recommendationid": "214746432",
+        "game": "Hogwarts Legacy",
+        "voted_up": true,
+        "review": "🧙‍♂️ Hogwarts Legacy – Um sonho realizado para fãs do Mundo Bruxo Hogwarts Legacy não é apenas um jogo: é a materialização de um sonho que fãs de Harry Potter aguardaram por décadas. Desde os primeiros minutos, fica claro que o carinho e o respeito pelo universo criado por J.K. Rowling estão presen…"
+      },
+      {
+        "recommendationid": "169652158",
+        "game": "Lost Ark",
+        "voted_up": true,
+        "review": "Lost Ark é uma obra-prima no gênero MMORPG, oferecendo uma experiência de jogo rica e imersiva que se destaca por sua qualidade e profundidade. Desenvolvido pela Smilegate RPG, este jogo combina elementos de ação, aventura e exploração de uma forma que cativa os jogadores desde o primeiro momento. …"
+      }
+    ]
+  },
+  {
+    "topic": 1,
+    "share_of_reviews": 0.1797,
+    "coherence_npmi": 0.1955,
+    "top_words": [
+      {
+        "word": "lixo",
+        "weight": 1220.8808
+      },
+      {
+        "word": "merda",
+        "weight": 1158.71
+      },
+      {
+        "word": "ruim",
+        "weight": 1084.2923
+      },
+      {
+        "word": "modo",
+        "weight": 982.8559
+      },
+      {
+        "word": "dinheiro",
+        "weight": 968.0475
+      },
+      {
+        "word": "problema",
+        "weight": 947.7871
+      },
+      {
+        "word": "jogadores",
+        "weight": 925.935
+      },
+      {
+        "word": "ea",
+        "weight": 846.7135
+      },
+      {
+        "word": "pior",
+        "weight": 792.2939
+      },
+      {
+        "word": "empresa",
+        "weight": 764.252
+      },
+      {
+        "word": "bugs",
+        "weight": 734.5191
+      },
+      {
+        "word": "partida",
+        "weight": 713.3826
+      },
+      {
+        "word": "atualizacao",
+        "weight": 706.4691
+      },
+      {
+        "word": "conta",
+        "weight": 705.6826
+      },
+      {
+        "word": "online",
+        "weight": 698.6401
+      }
+    ],
+    "top_games": [
+      {
+        "game": "eFootball™",
+        "share_of_topic": 0.0868
+      },
+      {
+        "game": "EA SPORTS FC™ 25",
+        "share_of_topic": 0.0838
+      },
+      {
+        "game": "Battlefield™ 6",
+        "share_of_topic": 0.083
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "239730125",
+        "game": "PAYDAY 3",
+        "voted_up": false,
+        "review": "Fala galera da starbreeze, ó o estado da minha infâmia galera da starbreeze, tá vendo ó tenho nada para upar, nada para dar level up, nada. Sabe por quê? Porque o Nebulabank sabe aquela conta Nebulabank, Nebelaseguro, aquela conta online? bloqueou o meu XP, bloqueou meu XP...ai eu entro em contato …"
+      },
+      {
+        "recommendationid": "169860141",
+        "game": "EA SPORTS FC™ 24",
+        "voted_up": false,
+        "review": "Sempre que eu vou jogar modo carreira como jogador, mesmo sem fazer nada de errado, essa bosta desse jogo diminui minha nota na partida, além de que no modo ultimate a marcação de um time de 3° divisão vira igual a do Real Madrid, é quase impossível você jogar nesse modo, ai quando você diminui pra…"
+      },
+      {
+        "recommendationid": "130828623",
+        "game": "Lost Ark",
+        "voted_up": false,
+        "review": "Bom senhores, nem preciso dizer muito sobre o VAC ban em massa que os DEVs enviaram de presente de ano novo para milhares de contas na Steam, sim eu fui uma delas e tinha 12 horas de jogo, fiquei com meu perfil da Steam sujo por algo que fiz. Fiquei bem frustado, e entrei em contato com o suporte d…"
+      },
+      {
+        "recommendationid": "97947163",
+        "game": "Red Dead Online",
+        "voted_up": false,
+        "review": "O jogo online é uma proposta muito legal, não chega a ser comparado com GTAO, mas a conexão com o servidor é PÉSSIMA, um lixo total. O grande defeito dele é que comigo, e com uma porção de jogadores que relataram no reddit ele buga a Rocksatar Games Launcher, fazendo ela entrar em modo offline, não…"
+      },
+      {
+        "recommendationid": "130828025",
+        "game": "Lost Ark",
+        "voted_up": false,
+        "review": "Após longos meses sem nem abrir o jogo, recebo a notificação de que tomei ban permanente na minha conta... Mal joguei o jogo, como podem ver. Nunca usei hack nem programa algum, mas fui banido absolutamente do nada, sem justificativa, sem motivo. Não tenho como recomendar um jogo que bane jogadores…"
+      }
+    ]
+  },
+  {
+    "topic": 2,
+    "share_of_reviews": 0.1073,
+    "coherence_npmi": 0.2713,
+    "top_words": [
+      {
+        "word": "historia",
+        "weight": 3312.3406
+      },
+      {
+        "word": "personagens",
+        "weight": 2259.6844
+      },
+      {
+        "word": "persona",
+        "weight": 1513.1247
+      },
+      {
+        "word": "rpg",
+        "weight": 1236.8199
+      },
+      {
+        "word": "personagem",
+        "weight": 949.4191
+      },
+      {
+        "word": "missoes",
+        "weight": 943.583
+      },
+      {
+        "word": "gameplay",
+        "weight": 928.8111
+      },
+      {
+        "word": "bethesda",
+        "weight": 865.1247
+      },
+      {
+        "word": "combate",
+        "weight": 862.5989
+      },
+      {
+        "word": "mundo",
+        "weight": 777.1812
+      },
+      {
+        "word": "starfield",
+        "weight": 761.1248
+      },
+      {
+        "word": "experiencia",
+        "weight": 726.0951
+      },
+      {
+        "word": "principal",
+        "weight": 684.43
+      },
+      {
+        "word": "cyberpunk",
+        "weight": 679.4094
+      },
+      {
+        "word": "incrivel",
+        "weight": 679.01
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Persona 5 Royal",
+        "share_of_topic": 0.1832
+      },
+      {
+        "game": "Starfield",
+        "share_of_topic": 0.1712
+      },
+      {
+        "game": "Baldur's Gate 3",
+        "share_of_topic": 0.1457
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "153439973",
+        "game": "Starfield",
+        "voted_up": false,
+        "review": "É e não é um jogo da bethesda. Se você estiver esperando um skyrim ou fallout no espaço, esse NÃO é o jogo que você procura. Se tá atrás de um jogo com mecânicas de exploração espacial de ponta, esse também não é o jogo (vá atrás de no man`s sky, que oferece uma experiência melhor). Eu gostei das p…"
+      },
+      {
+        "recommendationid": "203809394",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "tenho muita dificuldade com jogos não-lineares. são tantas coisas para fazer ao mesmo tempo que fico confuso e acabo não aproveitando jogos assim como deveria. porém, persona 5 royal entende isso e possui diversos recursos para diminuir ao máximo essas barreiras de adaptação. mesmo assim, o combate…"
+      },
+      {
+        "recommendationid": "146873050",
+        "game": "Starfield",
+        "voted_up": true,
+        "review": "-História: Uma história incrível, diálogos sensacionais que te fazem se apegar nos personagens secundários, que possuem um background incríveis (Andreja❤️). É um ótimo jogo para quem curte a vibe de universo e multiverso. -Missões secundárias: Muito boas, com histórias incríveis (principalmente da …"
+      },
+      {
+        "recommendationid": "185822615",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "Persona 5 Royal é um jogão! Carrega um combate de turnos de extrema qualidade, que incrivelmente não enjoa durante a jogatina. Os sistemas de combos passe de bastão e até insta-kill em inimigos mais fracos do mementos auxiliam muito nisso. Porém falando de persona oque verdadeiramente importa é a h…"
+      },
+      {
+        "recommendationid": "226005880",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "Minha experiência com Persona 5 Royal foi simplesmente absurda. Primeiramente, esse foi meu primeiro contato com a série Persona, e também com jogos da Atlus, e sendo bem sincero, eu tinha um certo preconceito antes de jogar, não parecia muito o meu tipo de jogo, só que um amigo meu falou que seria…"
+      }
+    ]
+  },
+  {
+    "topic": 3,
+    "share_of_reviews": 0.1411,
+    "coherence_npmi": 0.2541,
+    "top_words": [
+      {
+        "word": "pc",
+        "weight": 2574.3181
+      },
+      {
+        "word": "vale",
+        "weight": 2542.3047
+      },
+      {
+        "word": "pena",
+        "weight": 2265.2512
+      },
+      {
+        "word": "fps",
+        "weight": 1671.0687
+      },
+      {
+        "word": "otimizado",
+        "weight": 1589.5338
+      },
+      {
+        "word": "vale pena",
+        "weight": 1451.1781
+      },
+      {
+        "word": "otimizacao",
+        "weight": 1387.8286
+      },
+      {
+        "word": "problemas",
+        "weight": 1020.7694
+      },
+      {
+        "word": "comprar",
+        "weight": 949.4962
+      },
+      {
+        "word": "bugs",
+        "weight": 948.9027
+      },
+      {
+        "word": "promocao",
+        "weight": 933.8969
+      },
+      {
+        "word": "desempenho",
+        "weight": 898.1425
+      },
+      {
+        "word": "mods",
+        "weight": 871.726
+      },
+      {
+        "word": "recomendo",
+        "weight": 823.8751
+      },
+      {
+        "word": "graficos",
+        "weight": 820.5023
+      }
+    ],
+    "top_games": [
+      {
+        "game": "ARK: Survival Ascended",
+        "share_of_topic": 0.1618
+      },
+      {
+        "game": "Cities: Skylines II",
+        "share_of_topic": 0.1355
+      },
+      {
+        "game": "Monster Hunter Wilds",
+        "share_of_topic": 0.1127
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "216135472",
+        "game": "ARK: Survival Ascended",
+        "voted_up": false,
+        "review": "Deixo aqui minha analise, Ark survival evolved foi um jogo que joguei bastante e me divertia muito nele, por esse motivo decidi comprar o novo jogo que foi o Ascended. Pagando seus 110 reais, (não foi barato) Na promo.. Porem tive uma experiencia muito negativa, jogo MUITO mal otimizado. Infelizmen…"
+      },
+      {
+        "recommendationid": "198142901",
+        "game": "ARK: Survival Ascended",
+        "voted_up": false,
+        "review": "de verdade, como um grande fã de ark, aproximadamente 2000 horas de ark no console a tendo recentemente comprado o survival no pc me ponho no lugar perfeito para opinar sobre o ascended. Comprei o jogo mas tive que pedir reembolso devidos a problemas extremos na otimizaçao do game, isso me deixou d…"
+      },
+      {
+        "recommendationid": "228675217",
+        "game": "ARK: Survival Ascended",
+        "voted_up": false,
+        "review": "tenho 30k d horas no ark survival acumuladas no xbox, foi meu primeiro jogo que baixei no meu primeiro console quando eu era adolescente sempre quis conseguir jogar o jogo com mods e tals e depois que mudei para o pc pela primeira vez fiquei mt ansioso para jogar o ark ascended, comprei uma 5060 ti…"
+      },
+      {
+        "recommendationid": "223327028",
+        "game": "ARK: Survival Ascended",
+        "voted_up": true,
+        "review": "Se você for apenas se basear pelas avaliações você nunca terá a experiencia de jogo isso não vale apenas para o ark ascended mas também para qualquer outro jogo, o Ark Ascended está evoluindo o jogo que antes travava em uma RTX hoje em dia ja está conseguindo ficar jogavel em uma GTX 1650 de 6GB, c…"
+      },
+      {
+        "recommendationid": "173112720",
+        "game": "ARK: Survival Ascended",
+        "voted_up": true,
+        "review": "Gráficos bonitos, jogo bom porém com muitos bugs e MUITO mal otimizado, meu pc é um r7 5800x/RTX3080 10 GB Asus TUF Gaming/24gb ram xpg tuf gaming e mal roda o jogo no alto sem frame gen, tive que baixar fsr3 por fora e colocar na pasta do jogo pra conseguir jogar com gráfico ACEITAVEL, sem tirar o…"
+      }
+    ]
+  },
+  {
+    "topic": 4,
+    "share_of_reviews": 0.0236,
+    "coherence_npmi": 0.2022,
+    "top_words": [
+      {
+        "word": "historia",
+        "weight": 1242.4582
+      },
+      {
+        "word": "jogabilidade",
+        "weight": 717.7055
+      },
+      {
+        "word": "facil",
+        "weight": 610.6479
+      },
+      {
+        "word": "red",
+        "weight": 535.784
+      },
+      {
+        "word": "dead",
+        "weight": 521.3715
+      },
+      {
+        "word": "red dead",
+        "weight": 489.411
+      },
+      {
+        "word": "bugs",
+        "weight": 462.752
+      },
+      {
+        "word": "dificil",
+        "weight": 428.3465
+      },
+      {
+        "word": "knight",
+        "weight": 371.1246
+      },
+      {
+        "word": "hollow",
+        "weight": 354.1246
+      },
+      {
+        "word": "dificuldade",
+        "weight": 352.2345
+      },
+      {
+        "word": "pc",
+        "weight": 331.2192
+      },
+      {
+        "word": "hollow knight",
+        "weight": 325.1247
+      },
+      {
+        "word": "graficos",
+        "weight": 285.476
+      },
+      {
+        "word": "preco",
+        "weight": 284.709
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Esquadrão Suicida: Mate a Liga da Justiça",
+        "share_of_topic": 0.1304
+      },
+      {
+        "game": "Hollow Knight",
+        "share_of_topic": 0.1122
+      },
+      {
+        "game": "Red Dead Redemption 2",
+        "share_of_topic": 0.0913
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "187685141",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "ACABEI DE PLATINAR ESSE JOGO DELICIOSO!! ===Gráficos=== 🔲 Atari 🔲 Paint 🔲 Aceitável 🔲 Bom 🔲 Ótimo 🔲The Witcher 3 🔲 Red Dead Redemption II ✅ Cada frame foi pintado por Da Vinci ===Requisitos=== 🔲 Qualquer coisa que conduza energia 🔲 Uma calculadora com 1 pilha 🔲 Um celular 🔲 PC de entrada ✅ PC Gamer…"
+      },
+      {
+        "recommendationid": "195278657",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "===Gráficos=== 🔲 Atari 🔲 240p 🔲 Aceitável ✅ Bom 🔲 Ótimo 🔲 The Witcher 3 🔲 Red Dead Redemption II 🔲 Cada frame foi pintado por Da Vinci ===Requisitos=== 🔲 Qualquer coisa que conduza energia 🔲 Uma calculadora com 1 pilha 🔲 Batata gamer ✅ Um Pentium com uma GTX 1050 🔲 No minímo uma RX 570 🔲 Pc com Ryz…"
+      },
+      {
+        "recommendationid": "210515726",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "~Mucho texto para digitar, até o fim do ano termino minha análise :v ===Gráficos=== 🔲 Atari 🔲 Paint 🔲 Aceitável 🔲 Bom ✅ Ótimo 🔲The Witcher 3 🔲 Red Dead Redemption II 🔲 Cada frame foi pintado por Da Vinci ===Requisitos=== 🔲 Qualquer coisa que conduza energia 🔲 Uma calculadora com 1 pilha 🔲 Um celula…"
+      },
+      {
+        "recommendationid": "237626768",
+        "game": "Stardew Valley",
+        "voted_up": true,
+        "review": "Está ai um jogo que eu tinha subestimado muito antes de jogar, não conseguia me ver jogando um jogo de \"Fazendinha\" só que quando vc entra nesse mundo, é um caminho sem volta... tenho vários saves solo e com amigos, pra mim é uma experiência Incrível jogar esse game.. apenas jogue vale a pena! ===G…"
+      },
+      {
+        "recommendationid": "194096300",
+        "game": "Forza Horizon 5",
+        "voted_up": true,
+        "review": "===Gráficos=== 🔲 Atari 🔲 Paint 🔲 Aceitável 🔲 Bom 🔲 Ótimo ✅The Witcher 3 🔲 Red Dead Redemption II 🔲 Cada frame foi pintado por Da Vinci ===Requisitos=== 🔲 Qualquer coisa que conduza energia 🔲 Uma calculadora com 1 pilha 🔲 Um celular 🔲 PC de entrada ✅ PC Gamer 🔲 PC com I9 10900k + 2x Rtx 3090 (jogo m…"
+      }
+    ]
+  },
+  {
+    "topic": 5,
+    "share_of_reviews": 0.0971,
+    "coherence_npmi": 0.231,
+    "top_words": [
+      {
+        "word": "historia",
+        "weight": 2465.6237
+      },
+      {
+        "word": "melhor",
+        "weight": 1446.5919
+      },
+      {
+        "word": "souls",
+        "weight": 1168.1289
+      },
+      {
+        "word": "gameplay",
+        "weight": 1158.578
+      },
+      {
+        "word": "franquia",
+        "weight": 982.4071
+      },
+      {
+        "word": "graficos",
+        "weight": 950.1531
+      },
+      {
+        "word": "dark",
+        "weight": 862.6295
+      },
+      {
+        "word": "star",
+        "weight": 799.7203
+      },
+      {
+        "word": "dark souls",
+        "weight": 799.2816
+      },
+      {
+        "word": "hunter",
+        "weight": 764.1248
+      },
+      {
+        "word": "wars",
+        "weight": 762.1248
+      },
+      {
+        "word": "star wars",
+        "weight": 753.1248
+      },
+      {
+        "word": "jogabilidade",
+        "weight": 746.7273
+      },
+      {
+        "word": "monster",
+        "weight": 741.1248
+      },
+      {
+        "word": "monster hunter",
+        "weight": 726.1248
+      }
+    ],
+    "top_games": [
+      {
+        "game": "STAR WARS Jedi: Survivor™",
+        "share_of_topic": 0.215
+      },
+      {
+        "game": "Monster Hunter Wilds",
+        "share_of_topic": 0.1597
+      },
+      {
+        "game": "DARK SOULS™ III",
+        "share_of_topic": 0.1559
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "213517415",
+        "game": "STAR WARS Jedi: Survivor™",
+        "voted_up": true,
+        "review": "Um lindo jogo, com uma história cativante e com direito a um belo plot twist. É aquele jogo que você pode que pegar itens e trocar eles em lojas para personalizar., porém, não é obrigatório. Tu pode seguir a história sem se preocupar tanto em vasculhar o mapa. Há cenários que tu tem que raciocinar …"
+      },
+      {
+        "recommendationid": "167810171",
+        "game": "STAR WARS Jedi: Survivor™",
+        "voted_up": true,
+        "review": "Jedi: Survivor, desenvolvido pela Respawn, é, na minha opinião, uma excelente sequência de Jedi: Fallen Order. Adoro essa fase pós-Ordem 66 de Star Wars, e mais uma vez, eles acertaram na história, que é muito envolvente e mostra claramente o crescimento de Cal Kestis. Na jogabilidade, vejo uma lev…"
+      },
+      {
+        "recommendationid": "197994349",
+        "game": "DARK SOULS™ III",
+        "voted_up": true,
+        "review": "Dark Souls ||| foi minha terceira experiência com a franquia Dark Souls (joguei em ordem), e, assim como os dois primeiros, foi um jogo incrível. Trilhas sonoras boas, Lore ótima, bosses memoráveis, gameplay fluída e rápida, gráficos bons e uma boa variedade de builds. Em suma, achei a gameplay des…"
+      },
+      {
+        "recommendationid": "188722455",
+        "game": "DARK SOULS™ III",
+        "voted_up": true,
+        "review": "O puro suco da saga souls! Dark Souls III é simplesmente perfeito, só consigo ver o começo como um pouco maçante mas nem é tanto. Pra uma pessoa q começou jogando pelo DS1 e jogar o 3 é uma sensação muito boa ver o quanto a gameplay está melhor e fluida. Os bosses são muuuito memoráveis e bons, não…"
+      },
+      {
+        "recommendationid": "187733232",
+        "game": "DARK SOULS™ III",
+        "voted_up": true,
+        "review": "Bem, com esse termina minha saga nos Dark's Souls, gostei bastante tem muitos NPC's marcantes e tudo mais. Combate interessante dependendo da biuld que utiliza. Porem ele não se sobressai dos demais jogos da franquia, obvio tem seus méritos por ter melhorado muitas coisas, porém comecei com uma put…"
+      }
+    ]
+  },
+  {
+    "topic": 6,
+    "share_of_reviews": 0.1948,
+    "coherence_npmi": 0.0729,
+    "top_words": [
+      {
+        "word": "melhor",
+        "weight": 3973.1588
+      },
+      {
+        "word": "recomendo",
+        "weight": 2701.4672
+      },
+      {
+        "word": "vida",
+        "weight": 2171.3394
+      },
+      {
+        "word": "amigos",
+        "weight": 1588.4433
+      },
+      {
+        "word": "melhores",
+        "weight": 1457.1514
+      },
+      {
+        "word": "otimo",
+        "weight": 1121.2907
+      },
+      {
+        "word": "divertido",
+        "weight": 1071.4137
+      },
+      {
+        "word": "top",
+        "weight": 1052.8385
+      },
+      {
+        "word": "perfeito",
+        "weight": 1008.5838
+      },
+      {
+        "word": "incrivel",
+        "weight": 1007.9433
+      },
+      {
+        "word": "maravilhoso",
+        "weight": 659.7173
+      },
+      {
+        "word": "foda",
+        "weight": 625.6484
+      },
+      {
+        "word": "amo",
+        "weight": 603.5399
+      },
+      {
+        "word": "super",
+        "weight": 576.8207
+      },
+      {
+        "word": "viciante",
+        "weight": 561.3798
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Stardew Valley",
+        "share_of_topic": 0.1021
+      },
+      {
+        "game": "Terraria",
+        "share_of_topic": 0.0634
+      },
+      {
+        "game": "Forza Horizon 5",
+        "share_of_topic": 0.0622
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "174702755",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "Definitivamente, foi um dos melhores jogos que eu já joguei, talvez o melhor. Foi uma experiência do krl, definitivamente foi a melhor experiência com um jogo que eu já tive. É um jogo do caralho. Faz você sentir coisas que você não sabia que poderia sentir. Eu não consigo imaginar outro termo que …"
+      },
+      {
+        "recommendationid": "181448066",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "esse jogo simplismente mudou a minha vida completamente, eu conheci pessoas incriveis por conta dele, passei tantos momentos apreciando cada detalhe, ele é meu jogo favorito de toda vida msm tendo seus erros ele continua sendo incrivel, eu espero que mais pessoas possam experenciar ele tbm"
+      },
+      {
+        "recommendationid": "202764247",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "10/10 melhor jogo do mundo melhor jogo do mundo melhor jogo do mundo melhor jogo do mundo melhor jogo do mundo akechi eu te amo e joker pfvr invada minha casa e coma meu c"
+      },
+      {
+        "recommendationid": "235499467",
+        "game": "Cyberpunk 2077",
+        "voted_up": true,
+        "review": "esse e o melhor jogo que joguei na minha vida, eu amo demais esse jogo e o anime também recomendo muito para colquer pessoa, eu fico tão feliz jogando esse jogo, ja chorei jogando então e muito importante pra mim. espero que quem compre o jogo aproveite e se divirta que nem eu me divirto <3"
+      },
+      {
+        "recommendationid": "234002627",
+        "game": "Stardew Valley",
+        "voted_up": true,
+        "review": "Foda pra caralho, recomendo demais. Jogo claramente feito com amor e carinho, dev massa, muita coisa pra fazer, bom pra jogar com os amigos e incrível no singleplayer, uma das melhores experiências que já tive com jogos nesse estilo."
+      }
+    ]
+  },
+  {
+    "topic": 7,
+    "share_of_reviews": 0.1571,
+    "coherence_npmi": 0.1202,
+    "top_words": [
+      {
+        "word": "legal",
+        "weight": 1386.3471
+      },
+      {
+        "word": "amigos",
+        "weight": 776.9202
+      },
+      {
+        "word": "recomendo",
+        "weight": 716.2157
+      },
+      {
+        "word": "matar",
+        "weight": 657.5645
+      },
+      {
+        "word": "raiva",
+        "weight": 646.3517
+      },
+      {
+        "word": "amigo",
+        "weight": 602.9935
+      },
+      {
+        "word": "dificil",
+        "weight": 561.6201
+      },
+      {
+        "word": "partida",
+        "weight": 527.4185
+      },
+      {
+        "word": "vida",
+        "weight": 509.4271
+      },
+      {
+        "word": "time",
+        "weight": 446.7664
+      },
+      {
+        "word": "morrer",
+        "weight": 418.9959
+      },
+      {
+        "word": "porra",
+        "weight": 415.6438
+      },
+      {
+        "word": "gente",
+        "weight": 385.6178
+      },
+      {
+        "word": "ruim",
+        "weight": 379.2983
+      },
+      {
+        "word": "dota",
+        "weight": 378.5965
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Lethal Company",
+        "share_of_topic": 0.0889
+      },
+      {
+        "game": "Dota 2",
+        "share_of_topic": 0.0828
+      },
+      {
+        "game": "Lost Ark",
+        "share_of_topic": 0.067
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "234660322",
+        "game": "Terraria",
+        "voted_up": true,
+        "review": "entrar em mundo pegar madeira passar 5 horas em uma caverna ser brutalmente morto por uma pedra fazer casa horrivel craftar armadura ficar perdido por mais 3 horas olgo de cthulhu spawna ser brutalmente dilacerado 5 vezes matar olho de cthulhu achar bioma estranho morrer 5 vezes seguidas em bioma e…"
+      },
+      {
+        "recommendationid": "181917367",
+        "game": "Lethal Company",
+        "voted_up": true,
+        "review": "você esta com tedio, decide o jogar este jogo de clt, chama os amigos, parece que tudo vai dar certo, vocês chegam a lua e pousam, vc e seus 3 amigos andam juntos,vcs ouvem passos, um de de vcs vira para trás, é possivel ouvir os gritos de desespero e ele some, vcs seguem o rastro de sangue, e vem …"
+      },
+      {
+        "recommendationid": "202203604",
+        "game": "Lethal Company",
+        "voted_up": true,
+        "review": "Entrei achando que ia ser “um joguinho de coletar sucata com os amigos”. Duas horas depois, já estava gritando no microfone porque uma criatura do tamanho de um prédio decidiu que eu era o jantar. A mecânica é simples: entra no planeta, pega tudo que brilha e sai vivo. O problema é que o planeta ta…"
+      },
+      {
+        "recommendationid": "179826832",
+        "game": "Red Dead Online",
+        "voted_up": true,
+        "review": "Sou desse chão onde o rei é peão Com o laço na mão, laça, fere, marca Deixando a ilusão de que tudo é seu Com coragem de quem vive, luta, sonha Vem ser mais feliz e quem sabe será Voam livres pensamentos seus que Vão pelo ar o fazem sonhar E sentir-se um deus Sou desse chão sou da terra raiz Sou a …"
+      },
+      {
+        "recommendationid": "153164079",
+        "game": "ARK: Survival Ascended",
+        "voted_up": false,
+        "review": "O game é MUITO bom, você vai passar horas e mais horas no ciclo de farmar, domar, entrar em caves, construir, fazer bosses, morrendo nos mesh, perdendo loots e dinos, se estressado, ficando feliz, ficando triste, levando rollbacks, levando disconnects e mesmo assim ainda sempre vai ter algo para fa…"
+      }
+    ]
+  }
+]

@@ -7,8 +7,9 @@ O que faz:
       os metadados de coleta ficam em colunas próprias (PROJETO.md D005).
     - list_snapshots, resolve_snapshot_dir, read_table, read_manifest e
       verify_snapshot: leitura e conferência de snapshots de qualquer camada.
-    - create_snapshot_dir, write_table, write_manifest e describe_file: criação
-      de snapshots e registro do que foi gerado, usados por todas as camadas.
+    - create_snapshot_dir, write_table, write_sparse_matrix, write_json,
+      write_manifest e describe_file: criação de snapshots e registro do que foi
+      gerado, usados por todas as camadas e pelos resultados dos experimentos.
 
 O que espera:
     Um MongoStorage (ou objeto com iter_reviews, iter_games e
@@ -40,6 +41,7 @@ from pathlib import Path
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
+from scipy import sparse
 
 from steam_nlp.config import PROJECT_ROOT, RAW_DATA_DIR
 
@@ -145,6 +147,14 @@ def write_table(table: pd.DataFrame, directory: Path, name: str):
     table.to_parquet(directory / f"{name}.parquet", index=False, compression="zstd")
 
 
+def write_sparse_matrix(matrix: sparse.spmatrix, directory: Path, name: str):
+    sparse.save_npz(directory / f"{name}.npz", sparse.csr_matrix(matrix), compressed=True)
+
+
+def write_json(content, directory: Path, name: str):
+    (directory / f"{name}.json").write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def _to_json(value) -> str:
     return json.dumps(value, ensure_ascii=False)
 
@@ -240,6 +250,14 @@ def read_manifest(snapshot_dir: Path) -> dict:
 
 def read_table(snapshot_dir: Path, name: str) -> pd.DataFrame:
     return pd.read_parquet(snapshot_dir / f"{name}.parquet")
+
+
+def read_sparse_matrix(snapshot_dir: Path, name: str) -> sparse.csr_matrix:
+    return sparse.load_npz(snapshot_dir / f"{name}.npz").tocsr()
+
+
+def read_json(snapshot_dir: Path, name: str):
+    return json.loads((snapshot_dir / f"{name}.json").read_text(encoding="utf-8"))
 
 
 def verify_snapshot(snapshot_dir: Path):

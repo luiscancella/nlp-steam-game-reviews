@@ -1,0 +1,906 @@
+[
+  {
+    "topic": 0,
+    "share_of_reviews": 0.0734,
+    "coherence_npmi": -0.0945,
+    "top_words": [
+      {
+        "word": "melhor",
+        "weight": 5.6148
+      },
+      {
+        "word": "melhor vida",
+        "weight": 0.3826
+      },
+      {
+        "word": "melhor mundo",
+        "weight": 0.274
+      },
+      {
+        "word": "melhor historia",
+        "weight": 0.223
+      },
+      {
+        "word": "vida",
+        "weight": 0.218
+      },
+      {
+        "word": "mundo",
+        "weight": 0.1991
+      },
+      {
+        "word": "tempos",
+        "weight": 0.1526
+      },
+      {
+        "word": "melhor rpg",
+        "weight": 0.1217
+      },
+      {
+        "word": "fifa",
+        "weight": 0.1187
+      },
+      {
+        "word": "futebol",
+        "weight": 0.1156
+      },
+      {
+        "word": "melhor tempos",
+        "weight": 0.1088
+      },
+      {
+        "word": "souls",
+        "weight": 0.1035
+      },
+      {
+        "word": "melhor amigos",
+        "weight": 0.0987
+      },
+      {
+        "word": "existe",
+        "weight": 0.097
+      },
+      {
+        "word": "melhor futebol",
+        "weight": 0.0956
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Red Dead Redemption 2",
+        "share_of_topic": 0.0654
+      },
+      {
+        "game": "DARK SOULS™ III",
+        "share_of_topic": 0.0549
+      },
+      {
+        "game": "eFootball™",
+        "share_of_topic": 0.0532
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "213235909",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "muito bom, o melhor da categoria."
+      },
+      {
+        "recommendationid": "216237717",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Melhor jogo de TODOS OS TEMPOSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+      },
+      {
+        "recommendationid": "217497878",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "muito bom, melhor jogo de cabra macho!"
+      },
+      {
+        "recommendationid": "217737917",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Melhor coisa para se fazer quando não quer sextaaar"
+      },
+      {
+        "recommendationid": "218725499",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "O melhor game já feito."
+      }
+    ]
+  },
+  {
+    "topic": 1,
+    "share_of_reviews": 0.6082,
+    "coherence_npmi": 0.2064,
+    "top_words": [
+      {
+        "word": "historia",
+        "weight": 2.0385
+      },
+      {
+        "word": "incrivel",
+        "weight": 0.9587
+      },
+      {
+        "word": "ruim",
+        "weight": 0.9281
+      },
+      {
+        "word": "mundo",
+        "weight": 0.834
+      },
+      {
+        "word": "graficos",
+        "weight": 0.7949
+      },
+      {
+        "word": "pc",
+        "weight": 0.7872
+      },
+      {
+        "word": "gameplay",
+        "weight": 0.7782
+      },
+      {
+        "word": "experiencia",
+        "weight": 0.7465
+      },
+      {
+        "word": "jogabilidade",
+        "weight": 0.7446
+      },
+      {
+        "word": "bugs",
+        "weight": 0.733
+      },
+      {
+        "word": "otimizado",
+        "weight": 0.6802
+      },
+      {
+        "word": "personagens",
+        "weight": 0.6721
+      },
+      {
+        "word": "otimo",
+        "weight": 0.6371
+      },
+      {
+        "word": "gostei",
+        "weight": 0.5919
+      },
+      {
+        "word": "perfeito",
+        "weight": 0.5665
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Monster Hunter Wilds",
+        "share_of_topic": 0.0515
+      },
+      {
+        "game": "STAR WARS Jedi: Survivor™",
+        "share_of_topic": 0.0511
+      },
+      {
+        "game": "ARK: Survival Ascended",
+        "share_of_topic": 0.0446
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "208661015",
+        "game": "Dota 2",
+        "voted_up": false,
+        "review": "Jogo muito ruim, não tem história, mesma gameplay de 10 anos atrás e muito enjoativo"
+      },
+      {
+        "recommendationid": "211567233",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Muito bom jogo a anos, o ruim dele é nao separar os caras do argentina do brasil eles sao horriveis"
+      },
+      {
+        "recommendationid": "212877459",
+        "game": "Dota 2",
+        "voted_up": false,
+        "review": "É bom em muitos aspéctos, mas peca no principal. Rankeado é uma merda e totalmente desbalanceado. Fora que a versão do Bazzite ela roda o jogo sem problema, porem quando voce vai buscar partida e acha a primeira e vai para a escolha de herois, ela simplesmente trava e te jogo de volta a tela princi…"
+      },
+      {
+        "recommendationid": "217030791",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "comunidade horrivel mas ainda jogo essa merda auhauhauhau"
+      },
+      {
+        "recommendationid": "218095439",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "O jogo é incrivel, só falta ter mais eventos como antigamente!"
+      }
+    ]
+  },
+  {
+    "topic": 2,
+    "share_of_reviews": 0.0781,
+    "coherence_npmi": 0.065,
+    "top_words": [
+      {
+        "word": "recomendo",
+        "weight": 3.8071
+      },
+      {
+        "word": "super",
+        "weight": 0.3811
+      },
+      {
+        "word": "super recomendo",
+        "weight": 0.373
+      },
+      {
+        "word": "gosta",
+        "weight": 0.109
+      },
+      {
+        "word": "otimo",
+        "weight": 0.1065
+      },
+      {
+        "word": "raiva",
+        "weight": 0.1007
+      },
+      {
+        "word": "viciante",
+        "weight": 0.0943
+      },
+      {
+        "word": "gostei",
+        "weight": 0.0811
+      },
+      {
+        "word": "recomendo gosta",
+        "weight": 0.0795
+      },
+      {
+        "word": "dms",
+        "weight": 0.0748
+      },
+      {
+        "word": "gostei recomendo",
+        "weight": 0.0722
+      },
+      {
+        "word": "recomendo comprar",
+        "weight": 0.0706
+      },
+      {
+        "word": "divertido recomendo",
+        "weight": 0.0699
+      },
+      {
+        "word": "legal recomendo",
+        "weight": 0.0698
+      },
+      {
+        "word": "realista",
+        "weight": 0.0678
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Hollow Knight",
+        "share_of_topic": 0.0596
+      },
+      {
+        "game": "Terraria",
+        "share_of_topic": 0.0542
+      },
+      {
+        "game": "Stardew Valley",
+        "share_of_topic": 0.051
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "209010291",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Muito bom recomendo se vc quer ficar doido da cabeça"
+      },
+      {
+        "recommendationid": "209064559",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "E muito bom pra passar o tempo e se estressar, recomendo."
+      },
+      {
+        "recommendationid": "216371684",
+        "game": "Dota 2",
+        "voted_up": false,
+        "review": "Jogo tem mais de 20 anos esse jogo...jogo desde o primeiro...jogarei pra sempre...não recomendo!"
+      },
+      {
+        "recommendationid": "217913805",
+        "game": "Dota 2",
+        "voted_up": false,
+        "review": "Tenho mais de 1.8k de horas e não recomendo."
+      },
+      {
+        "recommendationid": "220136848",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Nossa... eu joguei por menos de uma hora. Ainda bem que parei de jogar isso. Mas recomendo! Sofram!"
+      }
+    ]
+  },
+  {
+    "topic": 3,
+    "share_of_reviews": 0.0592,
+    "coherence_npmi": 0.0405,
+    "top_words": [
+      {
+        "word": "amigos",
+        "weight": 3.5968
+      },
+      {
+        "word": "divertido",
+        "weight": 2.0815
+      },
+      {
+        "word": "divertido amigos",
+        "weight": 0.7167
+      },
+      {
+        "word": "otimo",
+        "weight": 0.5085
+      },
+      {
+        "word": "sozinho",
+        "weight": 0.2394
+      },
+      {
+        "word": "melhor amigos",
+        "weight": 0.1984
+      },
+      {
+        "word": "otimo amigos",
+        "weight": 0.1825
+      },
+      {
+        "word": "legal amigos",
+        "weight": 0.1801
+      },
+      {
+        "word": "mods",
+        "weight": 0.1431
+      },
+      {
+        "word": "solo",
+        "weight": 0.1163
+      },
+      {
+        "word": "recomendo amigos",
+        "weight": 0.1145
+      },
+      {
+        "word": "engracado",
+        "weight": 0.1097
+      },
+      {
+        "word": "divertir",
+        "weight": 0.1091
+      },
+      {
+        "word": "amigos divertido",
+        "weight": 0.0967
+      },
+      {
+        "word": "jogue",
+        "weight": 0.0949
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Lethal Company",
+        "share_of_topic": 0.2118
+      },
+      {
+        "game": "HELLDIVERS™ 2",
+        "share_of_topic": 0.1025
+      },
+      {
+        "game": "Stardew Valley",
+        "share_of_topic": 0.055
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "214042204",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Jogo muito divertido, bom para fazer amigos"
+      },
+      {
+        "recommendationid": "216633472",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Meus amigos são muito são muito pesados"
+      },
+      {
+        "recommendationid": "224466767",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "jogo insano se vc tem amigos e se vc n tem amigos tb"
+      },
+      {
+        "recommendationid": "227960451",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "bom demais jogar com os amigos!!"
+      },
+      {
+        "recommendationid": "229801319",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "jogo divertido para jogar com os amigos"
+      }
+    ]
+  },
+  {
+    "topic": 4,
+    "share_of_reviews": 0.0583,
+    "coherence_npmi": 0.3488,
+    "top_words": [
+      {
+        "word": "pena",
+        "weight": 2.3183
+      },
+      {
+        "word": "vale",
+        "weight": 2.1368
+      },
+      {
+        "word": "vale pena",
+        "weight": 1.8406
+      },
+      {
+        "word": "comprar",
+        "weight": 0.2757
+      },
+      {
+        "word": "promocao",
+        "weight": 0.2708
+      },
+      {
+        "word": "centavo",
+        "weight": 0.2424
+      },
+      {
+        "word": "preco",
+        "weight": 0.1949
+      },
+      {
+        "word": "pena comprar",
+        "weight": 0.1872
+      },
+      {
+        "word": "vale centavo",
+        "weight": 0.1846
+      },
+      {
+        "word": "valeu",
+        "weight": 0.1585
+      },
+      {
+        "word": "apena",
+        "weight": 0.1508
+      },
+      {
+        "word": "valeu pena",
+        "weight": 0.1435
+      },
+      {
+        "word": "vale apena",
+        "weight": 0.1425
+      },
+      {
+        "word": "reais",
+        "weight": 0.1318
+      },
+      {
+        "word": "vale preco",
+        "weight": 0.0999
+      }
+    ],
+    "top_games": [
+      {
+        "game": "STAR WARS Jedi: Survivor™",
+        "share_of_topic": 0.0652
+      },
+      {
+        "game": "Esquadrão Suicida: Mate a Liga da Justiça",
+        "share_of_topic": 0.0619
+      },
+      {
+        "game": "Red Dead Online",
+        "share_of_topic": 0.0555
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "211735422",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Sei não.. joguei pouco. Sepa não valha a pena."
+      },
+      {
+        "recommendationid": "216570672",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "sim muito complexo mas vale a pena"
+      },
+      {
+        "recommendationid": "217169248",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "jogo bom pena que esta no beta ainda so atualiza"
+      },
+      {
+        "recommendationid": "217397800",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "muito bom, uma pena não ter o yasuo"
+      },
+      {
+        "recommendationid": "236620317",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Jogo muito bom, pena existirem muitas pessoas tóxicas!"
+      }
+    ]
+  },
+  {
+    "topic": 5,
+    "share_of_reviews": 0.0344,
+    "coherence_npmi": -0.053,
+    "top_words": [
+      {
+        "word": "legal",
+        "weight": 3.7484
+      },
+      {
+        "word": "legal amigos",
+        "weight": 0.2134
+      },
+      {
+        "word": "legal divertido",
+        "weight": 0.1281
+      },
+      {
+        "word": "legal recomendo",
+        "weight": 0.1158
+      },
+      {
+        "word": "gostei",
+        "weight": 0.0904
+      },
+      {
+        "word": "historia legal",
+        "weight": 0.0785
+      },
+      {
+        "word": "achei",
+        "weight": 0.0783
+      },
+      {
+        "word": "dificil",
+        "weight": 0.0781
+      },
+      {
+        "word": "achei legal",
+        "weight": 0.0696
+      },
+      {
+        "word": "realista",
+        "weight": 0.0521
+      },
+      {
+        "word": "divertir",
+        "weight": 0.052
+      },
+      {
+        "word": "viciante",
+        "weight": 0.0498
+      },
+      {
+        "word": "gta",
+        "weight": 0.0477
+      },
+      {
+        "word": "otimizado",
+        "weight": 0.0476
+      },
+      {
+        "word": "legal melhor",
+        "weight": 0.046
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Lethal Company",
+        "share_of_topic": 0.0721
+      },
+      {
+        "game": "Hogwarts Legacy",
+        "share_of_topic": 0.0588
+      },
+      {
+        "game": "Lost Ark",
+        "share_of_topic": 0.0509
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "217500247",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Joguei pouco tempo, parece um jogo legal, mas vou dar 10/10"
+      },
+      {
+        "recommendationid": "233474326",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "É legal as vezes jogo!"
+      },
+      {
+        "recommendationid": "237674174",
+        "game": "Counter-Strike 2",
+        "voted_up": true,
+        "review": "muito legal o jogo e bem dinâmico"
+      },
+      {
+        "recommendationid": "238335984",
+        "game": "Counter-Strike 2",
+        "voted_up": true,
+        "review": "é legal, mais ou menos"
+      },
+      {
+        "recommendationid": "239013693",
+        "game": "Counter-Strike 2",
+        "voted_up": true,
+        "review": "e legal mais sou meio ruimzinho"
+      }
+    ]
+  },
+  {
+    "topic": 6,
+    "share_of_reviews": 0.0242,
+    "coherence_npmi": -0.3409,
+    "top_words": [
+      {
+        "word": "top",
+        "weight": 3.9013
+      },
+      {
+        "word": "top top",
+        "weight": 0.1433
+      },
+      {
+        "word": "top recomendo",
+        "weight": 0.1338
+      },
+      {
+        "word": "gta",
+        "weight": 0.1112
+      },
+      {
+        "word": "graficos",
+        "weight": 0.1053
+      },
+      {
+        "word": "top melhores",
+        "weight": 0.1035
+      },
+      {
+        "word": "gosta",
+        "weight": 0.096
+      },
+      {
+        "word": "top melhor",
+        "weight": 0.0925
+      },
+      {
+        "word": "otimizado",
+        "weight": 0.087
+      },
+      {
+        "word": "top vida",
+        "weight": 0.0833
+      },
+      {
+        "word": "caminhao",
+        "weight": 0.0677
+      },
+      {
+        "word": "dms",
+        "weight": 0.0667
+      },
+      {
+        "word": "top dms",
+        "weight": 0.0593
+      },
+      {
+        "word": "realista",
+        "weight": 0.0581
+      },
+      {
+        "word": "foda",
+        "weight": 0.0517
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Euro Truck Simulator 2",
+        "share_of_topic": 0.0904
+      },
+      {
+        "game": "Grand Theft Auto V Enhanced",
+        "share_of_topic": 0.0767
+      },
+      {
+        "game": "Counter-Strike 2",
+        "share_of_topic": 0.0586
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "214943882",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Pela data de inicio o jogo e top"
+      },
+      {
+        "recommendationid": "219568294",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "top, jogo desde o warcraft"
+      },
+      {
+        "recommendationid": "225655987",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "top demais esse jogo se é loko"
+      },
+      {
+        "recommendationid": "226803804",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "Jogo top, mas tem que ter QI"
+      },
+      {
+        "recommendationid": "237891123",
+        "game": "Counter-Strike 2",
+        "voted_up": true,
+        "review": "sim o jogo é top"
+      }
+    ]
+  },
+  {
+    "topic": 7,
+    "share_of_reviews": 0.0642,
+    "coherence_npmi": 0.2048,
+    "top_words": [
+      {
+        "word": "melhores",
+        "weight": 3.0343
+      },
+      {
+        "word": "vida",
+        "weight": 2.1762
+      },
+      {
+        "word": "melhores vida",
+        "weight": 0.5828
+      },
+      {
+        "word": "melhor vida",
+        "weight": 0.4784
+      },
+      {
+        "word": "melhores experiencias",
+        "weight": 0.1766
+      },
+      {
+        "word": "feitos",
+        "weight": 0.1761
+      },
+      {
+        "word": "experiencias",
+        "weight": 0.1706
+      },
+      {
+        "word": "melhores feitos",
+        "weight": 0.1335
+      },
+      {
+        "word": "persona",
+        "weight": 0.1329
+      },
+      {
+        "word": "arte",
+        "weight": 0.1246
+      },
+      {
+        "word": "jogue",
+        "weight": 0.1144
+      },
+      {
+        "word": "tempos",
+        "weight": 0.1057
+      },
+      {
+        "word": "vida real",
+        "weight": 0.1044
+      },
+      {
+        "word": "real",
+        "weight": 0.1014
+      },
+      {
+        "word": "melhores historia",
+        "weight": 0.0889
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Persona 5 Royal",
+        "share_of_topic": 0.1068
+      },
+      {
+        "game": "Red Dead Redemption 2",
+        "share_of_topic": 0.0727
+      },
+      {
+        "game": "Baldur's Gate 3",
+        "share_of_topic": 0.0692
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "227414597",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "como sempre, a valve tem jogos melhores que a riot"
+      },
+      {
+        "recommendationid": "229191424",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "um dos melhores nesse estilho é sem mimi"
+      },
+      {
+        "recommendationid": "234040455",
+        "game": "Dota 2",
+        "voted_up": true,
+        "review": "um dos melhores jogos feito s2"
+      },
+      {
+        "recommendationid": "238412433",
+        "game": "Counter-Strike 2",
+        "voted_up": true,
+        "review": "Um dos melhores jogos competitivos gratuitos disparadamente"
+      },
+      {
+        "recommendationid": "232065498",
+        "game": "Terraria",
+        "voted_up": true,
+        "review": "um dos melhores jogos q eu joguei na minha vida"
+      }
+    ]
+  }
+]

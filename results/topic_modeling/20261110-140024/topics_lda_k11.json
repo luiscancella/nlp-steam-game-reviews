@@ -1,0 +1,1245 @@
+[
+  {
+    "topic": 0,
+    "share_of_reviews": 0.0775,
+    "coherence_npmi": 0.2194,
+    "top_words": [
+      {
+        "word": "experiencia",
+        "weight": 1705.7104
+      },
+      {
+        "word": "jogadores",
+        "weight": 1188.6997
+      },
+      {
+        "word": "mundo",
+        "weight": 910.2395
+      },
+      {
+        "word": "gta",
+        "weight": 828.3592
+      },
+      {
+        "word": "online",
+        "weight": 786.3683
+      },
+      {
+        "word": "jogador",
+        "weight": 719.0619
+      },
+      {
+        "word": "conteudo",
+        "weight": 684.3388
+      },
+      {
+        "word": "sensacao",
+        "weight": 671.8895
+      },
+      {
+        "word": "hogwarts",
+        "weight": 620.987
+      },
+      {
+        "word": "harry",
+        "weight": 549.0909
+      },
+      {
+        "word": "jogabilidade",
+        "weight": 536.2814
+      },
+      {
+        "word": "potter",
+        "weight": 534.0909
+      },
+      {
+        "word": "harry potter",
+        "weight": 533.0909
+      },
+      {
+        "word": "missoes",
+        "weight": 471.2483
+      },
+      {
+        "word": "modo",
+        "weight": 465.8816
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Hogwarts Legacy",
+        "share_of_topic": 0.1345
+      },
+      {
+        "game": "Grand Theft Auto V Enhanced",
+        "share_of_topic": 0.0677
+      },
+      {
+        "game": "eFootball™",
+        "share_of_topic": 0.0634
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "235206293",
+        "game": "eFootball™",
+        "voted_up": true,
+        "review": "eFootballTM Gêneros: Simulação, Esportes, Gratuitos para Jogar Avaliação na Steam: Mistas, com 117.685 avaliações Preço: Gratuito Visão geral eFootballTM é a tentativa da Konami de manter uma experiência de futebol acessível, competitiva e conectada com jogadores do mundo todo. Como sucessor da tra…"
+      },
+      {
+        "recommendationid": "235698322",
+        "game": "eFootball™",
+        "voted_up": true,
+        "review": "eFootballTM Gêneros: Simulação, Esportes, Gratuitos para Jogar Avaliação na Steam: Mista, com 118.013 avaliações Preço: Gratuito Visão geral eFootballTM é a tentativa da KONAMI de manter uma plataforma contínua de futebol após a reformulação da série PES. O jogo oferece partidas online contra usuár…"
+      },
+      {
+        "recommendationid": "141560276",
+        "game": "Red Dead Online",
+        "voted_up": true,
+        "review": "Red Dead Online, o modo multiplayer do aclamado jogo Red Dead Redemption 2, oferece aos jogadores uma experiência envolvente e imersiva em um vasto mundo aberto do Velho Oeste. Com uma jogabilidade rica e um cenário detalhado, o jogo tem conquistado os fãs de longa data da franquia e também atraiu …"
+      },
+      {
+        "recommendationid": "226104600",
+        "game": "EA SPORTS FC™ 25",
+        "voted_up": false,
+        "review": "O EA Sports FC 25 evidencia um cenário de estagnação criativa que tem se tornado recorrente na indústria dos jogos esportivos contemporâneos. Embora o título seja apresentado ao público como uma evolução significativa da franquia, observa-se que as alterações implementadas em relação às edições ant…"
+      },
+      {
+        "recommendationid": "169652158",
+        "game": "Lost Ark",
+        "voted_up": true,
+        "review": "Lost Ark é uma obra-prima no gênero MMORPG, oferecendo uma experiência de jogo rica e imersiva que se destaca por sua qualidade e profundidade. Desenvolvido pela Smilegate RPG, este jogo combina elementos de ação, aventura e exploração de uma forma que cativa os jogadores desde o primeiro momento. …"
+      }
+    ]
+  },
+  {
+    "topic": 1,
+    "share_of_reviews": 0.1557,
+    "coherence_npmi": 0.1553,
+    "top_words": [
+      {
+        "word": "lixo",
+        "weight": 1089.1337
+      },
+      {
+        "word": "merda",
+        "weight": 1015.1949
+      },
+      {
+        "word": "problema",
+        "weight": 923.4952
+      },
+      {
+        "word": "modo",
+        "weight": 921.3456
+      },
+      {
+        "word": "ea",
+        "weight": 911.9229
+      },
+      {
+        "word": "empresa",
+        "weight": 829.3983
+      },
+      {
+        "word": "bugs",
+        "weight": 816.9344
+      },
+      {
+        "word": "dinheiro",
+        "weight": 777.0198
+      },
+      {
+        "word": "amigos",
+        "weight": 766.9882
+      },
+      {
+        "word": "atualizacao",
+        "weight": 751.229
+      },
+      {
+        "word": "conta",
+        "weight": 692.4592
+      },
+      {
+        "word": "pior",
+        "weight": 663.8599
+      },
+      {
+        "word": "jogadores",
+        "weight": 637.5379
+      },
+      {
+        "word": "problemas",
+        "weight": 624.1764
+      },
+      {
+        "word": "comunidade",
+        "weight": 616.5485
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Battlefield™ 6",
+        "share_of_topic": 0.0943
+      },
+      {
+        "game": "Call of Duty®",
+        "share_of_topic": 0.0786
+      },
+      {
+        "game": "EA SPORTS FC™ 25",
+        "share_of_topic": 0.0739
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "208395139",
+        "game": "HELLDIVERS™ 2",
+        "voted_up": false,
+        "review": "Comprei o jogo no lançamento. Podia ter farmado como todos, mas resolvi comprar super créditos pra ajudar os desenvolvedores. Fico triste vendo como o jogo decaiu com o tempo, e claramente é por vontade da própria Arrowhead e suas decisões duvidosas. Atualmente a pior administração dada a um jogo d…"
+      },
+      {
+        "recommendationid": "130828623",
+        "game": "Lost Ark",
+        "voted_up": false,
+        "review": "Bom senhores, nem preciso dizer muito sobre o VAC ban em massa que os DEVs enviaram de presente de ano novo para milhares de contas na Steam, sim eu fui uma delas e tinha 12 horas de jogo, fiquei com meu perfil da Steam sujo por algo que fiz. Fiquei bem frustado, e entrei em contato com o suporte d…"
+      },
+      {
+        "recommendationid": "238180237",
+        "game": "HELLDIVERS™ 2",
+        "voted_up": false,
+        "review": "os malucos não consegue fazer uma update normal sem meter diretoria da sony no meio e fazer cagada nesse último update acabou trocando o anti-cheat pro EAC, se liga na cagada: • O jogo nem abre mais pra metade da galera e fica dando crash do nada. • Quem consegue entrar tá jogando com um desempenho…"
+      },
+      {
+        "recommendationid": "228221905",
+        "game": "Call of Duty®",
+        "voted_up": false,
+        "review": "Precisam corrigir esse problema de TPM ai activision, na ferramenta de verificação do cod aparece que meu sistema esta em conformidade, mas quando abro o jogo aparece pra atualizar a BIOS, sendo que ja esta na ultima versão disponibilizada pela ASUS, TPM 2.0 ativo na versão 3.94.2.5, tudo no meu PC…"
+      },
+      {
+        "recommendationid": "147009454",
+        "game": "PAYDAY 3",
+        "voted_up": false,
+        "review": "Eu queria muito poder recomendar esse jogo, depois de jogar um bom tempo do PAYDAY 2 dentre Xbox/PC o simples fato do Always-online se aplicar a gameplay solo e com amigos e ter que ficar em uma fila de 10 a 30 minutos pra pelo menos encontrar uma sala é decepcionante, eu consegui mais tempo de jog…"
+      }
+    ]
+  },
+  {
+    "topic": 2,
+    "share_of_reviews": 0.0419,
+    "coherence_npmi": 0.1399,
+    "top_words": [
+      {
+        "word": "bethesda",
+        "weight": 865.0909
+      },
+      {
+        "word": "starfield",
+        "weight": 761.0909
+      },
+      {
+        "word": "persona",
+        "weight": 592.195
+      },
+      {
+        "word": "democracia",
+        "weight": 553.0909
+      },
+      {
+        "word": "exploracao",
+        "weight": 527.0256
+      },
+      {
+        "word": "missao",
+        "weight": 507.0291
+      },
+      {
+        "word": "historia",
+        "weight": 480.8814
+      },
+      {
+        "word": "planetas",
+        "weight": 478.4717
+      },
+      {
+        "word": "nave",
+        "weight": 476.0493
+      },
+      {
+        "word": "missoes",
+        "weight": 465.5769
+      },
+      {
+        "word": "espaco",
+        "weight": 460.3829
+      },
+      {
+        "word": "fallout",
+        "weight": 456.919
+      },
+      {
+        "word": "combate",
+        "weight": 406.5497
+      },
+      {
+        "word": "principal",
+        "weight": 405.3774
+      },
+      {
+        "word": "super",
+        "weight": 401.6389
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Starfield",
+        "share_of_topic": 0.3935
+      },
+      {
+        "game": "HELLDIVERS™ 2",
+        "share_of_topic": 0.239
+      },
+      {
+        "game": "Persona 5 Royal",
+        "share_of_topic": 0.0697
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "153439973",
+        "game": "Starfield",
+        "voted_up": false,
+        "review": "É e não é um jogo da bethesda. Se você estiver esperando um skyrim ou fallout no espaço, esse NÃO é o jogo que você procura. Se tá atrás de um jogo com mecânicas de exploração espacial de ponta, esse também não é o jogo (vá atrás de no man`s sky, que oferece uma experiência melhor). Eu gostei das p…"
+      },
+      {
+        "recommendationid": "146800809",
+        "game": "Starfield",
+        "voted_up": true,
+        "review": "SE VOCÊ GOSTA DE JOGO DE HISTORIA COM NARRATIVA E DIÁLOGOS, VOCÊ VAI GOSTAR Bom, primeiramente, como todo jogo da bethesda, é um jogo com foco em narrativa, quest principal, secundaria e quest de facção, exploração é efeito secundário. grande parte dos player estao comparando o starfield com no man…"
+      },
+      {
+        "recommendationid": "154890355",
+        "game": "Starfield",
+        "voted_up": false,
+        "review": "Infelizmente, para mim, Starfield não é, pelo menos por enquanto, o jogo de exploração que desejaram passar durante os anos de apresentação desse jogo antes do lançamento. PRÓS: O jogo tem gráficos muito bonitos. Muitos mundos para viajar e andar por ele. Biomas múltiplos para conhecermos. Inúmeras…"
+      },
+      {
+        "recommendationid": "210228970",
+        "game": "HELLDIVERS™ 2",
+        "voted_up": true,
+        "review": "CHAMADO OFICIAL AO ALISTAMENTO — HELLDIVERSTM 2 Sirva à Super-Terra. Proteja a Liberdade. Espalhe a Democracia. Cidadão, seu momento chegou. A galáxia está repleta de inimigos que desprezam tudo o que a Super-Terra representa. Apenas os Helldivers, soldados determinados, altamente treinados e moder…"
+      },
+      {
+        "recommendationid": "168294458",
+        "game": "Starfield",
+        "voted_up": false,
+        "review": "via como um game promissor, fiquei ansioso pela estreia, mas decepcionou, esperava mais. Lembra uma mistura de Fallout 4 com Mass effect Andromeda, no entanto, esperava algo mais parecido com No Mans Sky ou Space Engineers, ambos mais focados no tema espacial. Jogo fica engessado com a quantidade d…"
+      }
+    ]
+  },
+  {
+    "topic": 3,
+    "share_of_reviews": 0.1179,
+    "coherence_npmi": 0.2203,
+    "top_words": [
+      {
+        "word": "vale",
+        "weight": 2635.2262
+      },
+      {
+        "word": "pc",
+        "weight": 2393.9491
+      },
+      {
+        "word": "pena",
+        "weight": 2305.5448
+      },
+      {
+        "word": "vale pena",
+        "weight": 1535.2966
+      },
+      {
+        "word": "otimizado",
+        "weight": 1448.3991
+      },
+      {
+        "word": "fps",
+        "weight": 1414.264
+      },
+      {
+        "word": "comprar",
+        "weight": 1117.193
+      },
+      {
+        "word": "promocao",
+        "weight": 885.0766
+      },
+      {
+        "word": "top",
+        "weight": 834.081
+      },
+      {
+        "word": "otimizacao",
+        "weight": 823.5616
+      },
+      {
+        "word": "recomendo",
+        "weight": 776.201
+      },
+      {
+        "word": "mods",
+        "weight": 755.9931
+      },
+      {
+        "word": "roda",
+        "weight": 725.5893
+      },
+      {
+        "word": "graficos",
+        "weight": 687.2931
+      },
+      {
+        "word": "rodar",
+        "weight": 660.3336
+      }
+    ],
+    "top_games": [
+      {
+        "game": "ARK: Survival Ascended",
+        "share_of_topic": 0.1563
+      },
+      {
+        "game": "Cities: Skylines II",
+        "share_of_topic": 0.1139
+      },
+      {
+        "game": "Monster Hunter Wilds",
+        "share_of_topic": 0.0764
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "197939275",
+        "game": "ARK: Survival Ascended",
+        "voted_up": true,
+        "review": "Jogo esta top, mais não vou mentir ta pesado e as vezes da uma congelada Acredito que futuramente vai melhorar compensa compra na promoção. Meu pc não aguento , mais com esse comando no console rodou de boa . COMANDOS! Tirar as Nuvens r.VolumetricCloud 1 on r.VolumetricCloud 0 off Tirar a Neblina r…"
+      },
+      {
+        "recommendationid": "149134495",
+        "game": "Cities: Skylines II",
+        "voted_up": true,
+        "review": "Muito bom ! precisa melhorar a performance e MUITO, no meu caso com uma RTX 4070ti em 1440p fico com 45 a 60 fps. A IA de transito é realmente muito boa, e os estacionamentos funcionam muuito bem, o jogo tem problemas com construções em morros. Tem potencial para ser muito top. ATUALMENTE minha cid…"
+      },
+      {
+        "recommendationid": "217997585",
+        "game": "ARK: Survival Ascended",
+        "voted_up": true,
+        "review": "COMANDOS PARA OTIMIZAR SEU ARK Tirar as Nuvens r.VolumetricCloud 1 on r.VolumetricCloud 0 off Tirar a Neblina r.VolumetricFog 1 on r.VolumetricFog 0 off Reflexo da água r.Water.SingleLayer.Reflection 1 on r.Water.SingleLayer.Reflection 0 off Reduzir o efeito de iluminação do jogo r.Lumen.DiffuseInd…"
+      },
+      {
+        "recommendationid": "187121477",
+        "game": "ARK: Survival Ascended",
+        "voted_up": false,
+        "review": "Sou um viciado em ARK, sempre adorei esse jogo, principalmente antes do lançamento do Ascended, pois é um remake que ninguem pediu, apenas um ctrl+c ctrl+v do ARK Evolved, muito mal otimizado se não ter um PC bom para rodar o jogo nem tente, muitos bugs BIZONHOS para dizer o minimo e que provavelme…"
+      },
+      {
+        "recommendationid": "202363537",
+        "game": "Cities: Skylines II",
+        "voted_up": true,
+        "review": "O jogo melhorou um pouco desde o lançamento, porém, atentem-se que você vai precisar de um setup bem parrudo pra poder jogar sem queda de FPS, e mesmo assim isso vai acontecer uma hora ou outra... Meu Setup é excelente, rodo qualquer jogo no Ultra, mas essa fubanga de jogo, quando minha cidade cheg…"
+      }
+    ]
+  },
+  {
+    "topic": 4,
+    "share_of_reviews": 0.0617,
+    "coherence_npmi": 0.2657,
+    "top_words": [
+      {
+        "word": "melhores",
+        "weight": 941.7539
+      },
+      {
+        "word": "mundo",
+        "weight": 927.2163
+      },
+      {
+        "word": "divertido",
+        "weight": 758.7486
+      },
+      {
+        "word": "historia",
+        "weight": 717.3061
+      },
+      {
+        "word": "personagens",
+        "weight": 656.7386
+      },
+      {
+        "word": "aberto",
+        "weight": 587.0928
+      },
+      {
+        "word": "gameplay",
+        "weight": 522.7953
+      },
+      {
+        "word": "mundo aberto",
+        "weight": 502.3856
+      },
+      {
+        "word": "dificil",
+        "weight": 472.3901
+      },
+      {
+        "word": "inimigos",
+        "weight": 462.2988
+      },
+      {
+        "word": "mapa",
+        "weight": 416.4422
+      },
+      {
+        "word": "terraria",
+        "weight": 373.7567
+      },
+      {
+        "word": "repetitivo",
+        "weight": 372.5562
+      },
+      {
+        "word": "knight",
+        "weight": 371.0909
+      },
+      {
+        "word": "missoes",
+        "weight": 355.6079
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Esquadrão Suicida: Mate a Liga da Justiça",
+        "share_of_topic": 0.1555
+      },
+      {
+        "game": "Hollow Knight",
+        "share_of_topic": 0.1429
+      },
+      {
+        "game": "Terraria",
+        "share_of_topic": 0.1122
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "158035239",
+        "game": "Esquadrão Suicida: Mate a Liga da Justiça",
+        "voted_up": true,
+        "review": "Resumindo: NÃO É Batman Arkham, e não esperem que seja. Seus heróis favoritos morrem, porque o roteiro quis. O jogo é um looter shooter (lembra The Division, Anthem, Fortnite, Borderlands), você vai usar armas o tempo tempo, e a gameplay é focada em personagens que dependem do uso delas. Está longe…"
+      },
+      {
+        "recommendationid": "182168280",
+        "game": "Esquadrão Suicida: Mate a Liga da Justiça",
+        "voted_up": true,
+        "review": "O jogo Esquadrão Suicida: Mate a Liga da Justiça é uma experiência empolgante, divertida e repleta de ação. Com um enredo centrado no Esquadrão Suicida, o jogo combina elementos de ação, aventura e combate estratégico em um cenário caótico. A premissa do jogo, de ter os membros do Esquadrão Suicida…"
+      },
+      {
+        "recommendationid": "212475438",
+        "game": "Esquadrão Suicida: Mate a Liga da Justiça",
+        "voted_up": false,
+        "review": "Simplesmente um jogo que poderia ser bom e divertido, mas as péssimas decisões por parte dos executivos tornou o jogo um fiasco tremendo. Os pontos altos desse jogo se destacam e muito quando comparados com outros jogos, que são: As cutscenes, as espressões faciais, a travessia, os diálogos e as in…"
+      },
+      {
+        "recommendationid": "236350541",
+        "game": "Hollow Knight",
+        "voted_up": true,
+        "review": "Hollow Knight foi o primeiro metroidvania q eu joguei, e me fez criar um carinho pelo gênero. Acho tanto o Hollow Knight, quanto o Silksong, obras prima dos jogos. E ambos valem demais a pena serem jogados. Ambos os jogos tem muito conteúdo a ser jogado, tanto na história normal, quanto nas DLCS (q…"
+      },
+      {
+        "recommendationid": "236757090",
+        "game": "Hollow Knight",
+        "voted_up": true,
+        "review": "Hollow Knight é um jogo de aventura e exploração em que é muito bom ficar perdido. O mapa confunde, mas é justamente isso que te leva a admirar o mundo, de um jeito calmo e tranquilo que relaxa muito. Enquanto isso, você encontra inimigos pelo caminho e se diverte com cada mecânica, aprendendo a lu…"
+      }
+    ]
+  },
+  {
+    "topic": 5,
+    "share_of_reviews": 0.0781,
+    "coherence_npmi": 0.3909,
+    "top_words": [
+      {
+        "word": "melhor",
+        "weight": 4174.3428
+      },
+      {
+        "word": "franquia",
+        "weight": 861.4415
+      },
+      {
+        "word": "hunter",
+        "weight": 764.0909
+      },
+      {
+        "word": "monster",
+        "weight": 741.0909
+      },
+      {
+        "word": "monster hunter",
+        "weight": 726.0909
+      },
+      {
+        "word": "otimizacao",
+        "weight": 694.0378
+      },
+      {
+        "word": "monstros",
+        "weight": 654.3626
+      },
+      {
+        "word": "world",
+        "weight": 614.0909
+      },
+      {
+        "word": "rpg",
+        "weight": 484.8547
+      },
+      {
+        "word": "wilds",
+        "weight": 462.0909
+      },
+      {
+        "word": "conteudo",
+        "weight": 437.8538
+      },
+      {
+        "word": "lancamento",
+        "weight": 415.5037
+      },
+      {
+        "word": "capcom",
+        "weight": 389.0909
+      },
+      {
+        "word": "problemas",
+        "weight": 370.1115
+      },
+      {
+        "word": "historia",
+        "weight": 357.7204
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Monster Hunter Wilds",
+        "share_of_topic": 0.2634
+      },
+      {
+        "game": "Baldur's Gate 3",
+        "share_of_topic": 0.0685
+      },
+      {
+        "game": "Red Dead Redemption 2",
+        "share_of_topic": 0.0482
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "236851852",
+        "game": "Monster Hunter Wilds",
+        "voted_up": true,
+        "review": "Monster Hunter World em sua época era o Monster Hunter definitivo até ali, nem o Rise tirou esse trono dele, mas as coisas mudaram. Monster Hunter Wilds veio com o mesmo propósito que o World trouxe, foi ambicioso, deu muitas possibilidades em comparação a jogos anteriores, é até hoje o monster hun…"
+      },
+      {
+        "recommendationid": "217093839",
+        "game": "Monster Hunter Wilds",
+        "voted_up": true,
+        "review": "Amante da franquia, comprei na pré-venda, em questao do jogo em si é simplesmente cinema, gameplay fluida, armas com novas mecanicas, um estilo de jogo mais acelerado, um meio termo entre o World e Rise. Problema que desde o lançamento a questao da performance estava tornando inviavel jogar, ao lon…"
+      },
+      {
+        "recommendationid": "217111549",
+        "game": "Monster Hunter Wilds",
+        "voted_up": true,
+        "review": "Finalmente, eles fizeram uma grande melhoria no desempenho geral, resolvendo o maior problema no PC desde o lançamento, e pode ficar ainda melhor com o patch de fevereiro, que trará otimizações adicionais. Falando do jogo em si, é sem dúvida um dos melhores Monster Hunter já feitos e tem um grande …"
+      },
+      {
+        "recommendationid": "231255334",
+        "game": "Monster Hunter Wilds",
+        "voted_up": true,
+        "review": "Após mais de 1000h afirmo que esse e o melhor Monster Hunter que já joguei. Combate completo e sem muita enrolação com mecânicas extremamente satisfatórias, se for muito fã do Word e do sistema de caça arrastado talvez não pense como eu mas para quem tá em duvida o jogo e ótimo. Só não e perfeito d…"
+      },
+      {
+        "recommendationid": "211340181",
+        "game": "Monster Hunter Wilds",
+        "voted_up": true,
+        "review": "É a primeira vez que tenho a oportunidade de jogar um jogo da franquia Monster Hunter e me apaixonei pelo jogo, apesar de todos os problemas de otimização e desempenho a Capcom trás atualizações frequentes, adicionando novos conteúdos ao End Game, e prometeu que os tais problemas serão resolvidos n…"
+      }
+    ]
+  },
+  {
+    "topic": 6,
+    "share_of_reviews": 0.1327,
+    "coherence_npmi": 0.0795,
+    "top_words": [
+      {
+        "word": "vida",
+        "weight": 2098.59
+      },
+      {
+        "word": "recomendo",
+        "weight": 2033.1859
+      },
+      {
+        "word": "melhor",
+        "weight": 1586.7536
+      },
+      {
+        "word": "otimo",
+        "weight": 915.6432
+      },
+      {
+        "word": "amigos",
+        "weight": 863.6573
+      },
+      {
+        "word": "amo",
+        "weight": 636.2138
+      },
+      {
+        "word": "perfeito",
+        "weight": 621.1773
+      },
+      {
+        "word": "super",
+        "weight": 521.1092
+      },
+      {
+        "word": "maravilhoso",
+        "weight": 479.2327
+      },
+      {
+        "word": "viciante",
+        "weight": 469.1956
+      },
+      {
+        "word": "carros",
+        "weight": 466.0572
+      },
+      {
+        "word": "divertido",
+        "weight": 448.4311
+      },
+      {
+        "word": "foda",
+        "weight": 436.1016
+      },
+      {
+        "word": "jogue",
+        "weight": 434.0131
+      },
+      {
+        "word": "forza",
+        "weight": 414.0909
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Stardew Valley",
+        "share_of_topic": 0.1196
+      },
+      {
+        "game": "Forza Horizon 5",
+        "share_of_topic": 0.0727
+      },
+      {
+        "game": "Dota 2",
+        "share_of_topic": 0.0689
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "189978935",
+        "game": "DARK SOULS™ III",
+        "voted_up": true,
+        "review": "Então a luz eu vou trazer (então a luz eu vou trazer) Mesmo se a alma escurecer Eu posso ver Da escuridão vou renascer Eles vão ver A luz ainda vai prevalecer Eles falam que o meu destino já estava escrito Que eu estou abandonado, que eu fui esquecido Eles falam que é impossível e que eu não consig…"
+      },
+      {
+        "recommendationid": "202892631",
+        "game": "DARK SOULS™ III",
+        "voted_up": true,
+        "review": "Então a luz eu vou trazer (então a luz eu vou trazer) Mesmo se a alma escurecer Eu posso ver Da escuridão vou renascer Eles vão ver A luz ainda vai prevalecer Eles falam que o meu destino já estava escrito Que eu estou abandonado, que eu fui esquecido Eles falam que é impossível e que eu não consig…"
+      },
+      {
+        "recommendationid": "237667084",
+        "game": "Stardew Valley",
+        "voted_up": true,
+        "review": "Essa maravilha me fez desfrutar um ambiente relaxante e me ajudou a refletir sobre coisas da vida enquanto jogava. Este JOGASSO me auxiliou a organizar minha rotina na vida real, aprender sobre agricultura e me divertiu muito nessa +160h jogadas. Agradeço muito ao desenvolvedor."
+      },
+      {
+        "recommendationid": "219837593",
+        "game": "DARK SOULS™ III",
+        "voted_up": true,
+        "review": "Então a luz eu vou trazer Mesmo se a alma escurecer Eu posso ver Da escuridão vou renascer Eles vão ver A luz ainda vai prevalecer Eles falam que o meu destino já estava escrito Que eu estou abandonado, que eu fui esquecido Eles falam que é impossível e que eu não consigo Estou morto para eles, mas…"
+      },
+      {
+        "recommendationid": "239758195",
+        "game": "Counter-Strike 2",
+        "voted_up": true,
+        "review": "muito bom, passei metade da minha vida jogando isso e foi so perca de tempo, perdi mais da metade da minha vida em um jogo onde nada me traz sucesso nem progressão de vida, perdi minha namorada por causa do jogo, RECOMENDO"
+      }
+    ]
+  },
+  {
+    "topic": 7,
+    "share_of_reviews": 0.1356,
+    "coherence_npmi": 0.1269,
+    "top_words": [
+      {
+        "word": "legal",
+        "weight": 1229.8218
+      },
+      {
+        "word": "amigos",
+        "weight": 721.87
+      },
+      {
+        "word": "amigo",
+        "weight": 625.0046
+      },
+      {
+        "word": "raiva",
+        "weight": 616.3088
+      },
+      {
+        "word": "partida",
+        "weight": 599.4356
+      },
+      {
+        "word": "time",
+        "weight": 598.6364
+      },
+      {
+        "word": "recomendo",
+        "weight": 576.79
+      },
+      {
+        "word": "ruim",
+        "weight": 573.8089
+      },
+      {
+        "word": "matar",
+        "weight": 476.9356
+      },
+      {
+        "word": "gente",
+        "weight": 383.7585
+      },
+      {
+        "word": "morrer",
+        "weight": 371.7478
+      },
+      {
+        "word": "br",
+        "weight": 360.0909
+      },
+      {
+        "word": "porra",
+        "weight": 354.044
+      },
+      {
+        "word": "minutos",
+        "weight": 350.5016
+      },
+      {
+        "word": "alguem",
+        "weight": 317.164
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Lethal Company",
+        "share_of_topic": 0.099
+      },
+      {
+        "game": "Lost Ark",
+        "share_of_topic": 0.0732
+      },
+      {
+        "game": "Overwatch®",
+        "share_of_topic": 0.0664
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "234660322",
+        "game": "Terraria",
+        "voted_up": true,
+        "review": "entrar em mundo pegar madeira passar 5 horas em uma caverna ser brutalmente morto por uma pedra fazer casa horrivel craftar armadura ficar perdido por mais 3 horas olgo de cthulhu spawna ser brutalmente dilacerado 5 vezes matar olho de cthulhu achar bioma estranho morrer 5 vezes seguidas em bioma e…"
+      },
+      {
+        "recommendationid": "231596569",
+        "game": "Hollow Knight",
+        "voted_up": true,
+        "review": "Jogador, tu falou para mim que mora à primeira esquerda depois do tratamento de esgoto, jogador, pelo amor de Deus, maluco, cadê essa esquerda que eu não acho, \"mano\"? Já pedalei seis quilômetros para a frente, não tem esquerda, jogador. Para um lado só dá tratamento de esgoto, para o outro só tem …"
+      },
+      {
+        "recommendationid": "234669369",
+        "game": "eFootball™",
+        "voted_up": false,
+        "review": "esse jogo depois que ficou famoso ficou uma merda, mais merda do que já era, server lixo, jogador que não tem tesão em pegar a bola, goleiro frangueiro, 80 chutes vs 1 chute, jogador de 2 metros que se recusam em cabecear a bola, cabeçada nesse jogo é impossível, ou é pra fora ou é broxa, o tempo p…"
+      },
+      {
+        "recommendationid": "236230722",
+        "game": "Hollow Knight",
+        "voted_up": true,
+        "review": "jogador, tu falou pra mim que mora a primeira esquerda depois do tratamento de esgoto, jogador. pelo amor de deus, maluco. cade essa esquerda que eu nao acho, mano. já pedalei seis quilometros pra frente nao tem esquerda, jogador. Pum lado só dá tratamento de esgotos, pro outro só tem mata e se eu …"
+      },
+      {
+        "recommendationid": "187227422",
+        "game": "Lethal Company",
+        "voted_up": true,
+        "review": "> Desço em um planeta com meus manos > Entro na fábrica > Começo a catar coisas > No meio da busca, ouço passos > Olho pra trás e encontro a merda de um boneco atrás de mim, parado > Decido correr pq n sabia oq fazer > Sou brutalmente morto pelo boneco > Um amigo meu morre pra uma torreta metralhad…"
+      }
+    ]
+  },
+  {
+    "topic": 8,
+    "share_of_reviews": 0.097,
+    "coherence_npmi": 0.294,
+    "top_words": [
+      {
+        "word": "historia",
+        "weight": 1722.3154
+      },
+      {
+        "word": "personagens",
+        "weight": 1178.588
+      },
+      {
+        "word": "souls",
+        "weight": 1163.76
+      },
+      {
+        "word": "mundo",
+        "weight": 1057.6031
+      },
+      {
+        "word": "experiencia",
+        "weight": 963.4679
+      },
+      {
+        "word": "persona",
+        "weight": 920.9868
+      },
+      {
+        "word": "vida",
+        "weight": 904.2959
+      },
+      {
+        "word": "dark",
+        "weight": 862.8284
+      },
+      {
+        "word": "trilha",
+        "weight": 841.1264
+      },
+      {
+        "word": "sonora",
+        "weight": 810.8426
+      },
+      {
+        "word": "trilha sonora",
+        "weight": 802.4866
+      },
+      {
+        "word": "dark souls",
+        "weight": 800.5171
+      },
+      {
+        "word": "incrivel",
+        "weight": 763.0076
+      },
+      {
+        "word": "arte",
+        "weight": 736.1768
+      },
+      {
+        "word": "the",
+        "weight": 696.4968
+      }
+    ],
+    "top_games": [
+      {
+        "game": "Persona 5 Royal",
+        "share_of_topic": 0.1803
+      },
+      {
+        "game": "DARK SOULS™ III",
+        "share_of_topic": 0.1589
+      },
+      {
+        "game": "Cyberpunk 2077",
+        "share_of_topic": 0.139
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "234468411",
+        "game": "Cyberpunk 2077",
+        "voted_up": true,
+        "review": "★★★★★ Vamos lá ! 93 horas. 93 horas vivendo uma vida que, de certa forma, parecia mais real do que eu esperava. Comecei Cyberpunk 2077 querendo jogar um RPG. Terminei sentindo que tinha me despedido de pessoas que nunca existiram. A história de V me pegou de um jeito que eu não esperava. Cada escol…"
+      },
+      {
+        "recommendationid": "213083614",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "Tendo jogado há mais de um ano Persona 5 Royal e feito 100% após quase 200 horas de gameplay, me deparo com a grave falha de não ter escrito uma análise a cerca deste jogo. Jogo? Perdão, mais apropriado seria chamá-lo de obra-prima. Poderia tecer muitos e muitos elogios, mas para além disso que já …"
+      },
+      {
+        "recommendationid": "195554280",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "Persona 5 Royal... O jogo que te deixa feliz DE VERDADE. um jogo viciante, que faz você mergulhar por HORAS seguidas. uma experiência que te leva à tristeza, felicidade, raiva, arrepios... e muito mais. e no final? Você chora. chora por saber que acabou. chora por lembrar de cada momento incrível. …"
+      },
+      {
+        "recommendationid": "238780741",
+        "game": "Cyberpunk 2077",
+        "voted_up": true,
+        "review": "Cyberpunk 2077 virou um dos melhores jogos que eu já joguei na minha vida, que jogo ABSURDO. A imersão que esse jogo passa é surreal, você começa a jogar e, quando percebe, já tá completamente envolvido com a história, com os personagens e com Night City. E o mais foda é lembrar de tudo que esse jo…"
+      },
+      {
+        "recommendationid": "195028272",
+        "game": "DARK SOULS™ III",
+        "voted_up": true,
+        "review": "Dark Souls III é, sem exagero, uma obra-prima absoluta. É o tipo de jogo que machuca, mas você agradece. A dificuldade não é injusta, é uma linguagem própria, um convite à superação. Cada morte, cada tentativa, cada vitória tem peso, tem alma. É sofrimento com propósito. A ambientação é simplesment…"
+      }
+    ]
+  },
+  {
+    "topic": 9,
+    "share_of_reviews": 0.0159,
+    "coherence_npmi": 0.3179,
+    "top_words": [
+      {
+        "word": "facil",
+        "weight": 621.583
+      },
+      {
+        "word": "historia",
+        "weight": 614.3347
+      },
+      {
+        "word": "bugs",
+        "weight": 572.3016
+      },
+      {
+        "word": "jogabilidade",
+        "weight": 385.5134
+      },
+      {
+        "word": "pc",
+        "weight": 381.9285
+      },
+      {
+        "word": "dificil",
+        "weight": 378.4154
+      },
+      {
+        "word": "ruim",
+        "weight": 326.8148
+      },
+      {
+        "word": "aceitavel",
+        "weight": 320.8436
+      },
+      {
+        "word": "dificuldade",
+        "weight": 307.8902
+      },
+      {
+        "word": "requisitos",
+        "weight": 268.2832
+      },
+      {
+        "word": "bacana",
+        "weight": 266.9439
+      },
+      {
+        "word": "survival",
+        "weight": 247.0909
+      },
+      {
+        "word": "frame",
+        "weight": 247.0909
+      },
+      {
+        "word": "dinheiro",
+        "weight": 228.4332
+      },
+      {
+        "word": "preco",
+        "weight": 228.2185
+      }
+    ],
+    "top_games": [
+      {
+        "game": "ARK: Survival Ascended",
+        "share_of_topic": 0.0996
+      },
+      {
+        "game": "STAR WARS Jedi: Survivor™",
+        "share_of_topic": 0.0505
+      },
+      {
+        "game": "DARK SOULS™ III",
+        "share_of_topic": 0.044
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "199370069",
+        "game": "ARK: Survival Ascended",
+        "voted_up": true,
+        "review": "===Gráficos=== 🔲 Atari 🔲 Paint 🔲 Aceitável 🔲 Bom ✅ Ótimo 🔲 The Witcher 3 🔲 Red Dead Redemption II 🔲 Cada frame foi pintado por Da Vinci ===Requisitos=== 🔲 Qualquer coisa que conduza energia 🔲 Uma calculadora com 1 pilha 🔲 PC da XUXA ou HOTWHEELS 🔲 PC de entrada 🔲 PC Gamer 🔲 PC Master Race ✅ PC com …"
+      },
+      {
+        "recommendationid": "187685141",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "ACABEI DE PLATINAR ESSE JOGO DELICIOSO!! ===Gráficos=== 🔲 Atari 🔲 Paint 🔲 Aceitável 🔲 Bom 🔲 Ótimo 🔲The Witcher 3 🔲 Red Dead Redemption II ✅ Cada frame foi pintado por Da Vinci ===Requisitos=== 🔲 Qualquer coisa que conduza energia 🔲 Uma calculadora com 1 pilha 🔲 Um celular 🔲 PC de entrada ✅ PC Gamer…"
+      },
+      {
+        "recommendationid": "195278657",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "===Gráficos=== 🔲 Atari 🔲 240p 🔲 Aceitável ✅ Bom 🔲 Ótimo 🔲 The Witcher 3 🔲 Red Dead Redemption II 🔲 Cada frame foi pintado por Da Vinci ===Requisitos=== 🔲 Qualquer coisa que conduza energia 🔲 Uma calculadora com 1 pilha 🔲 Batata gamer ✅ Um Pentium com uma GTX 1050 🔲 No minímo uma RX 570 🔲 Pc com Ryz…"
+      },
+      {
+        "recommendationid": "210515726",
+        "game": "Persona 5 Royal",
+        "voted_up": true,
+        "review": "~Mucho texto para digitar, até o fim do ano termino minha análise :v ===Gráficos=== 🔲 Atari 🔲 Paint 🔲 Aceitável 🔲 Bom ✅ Ótimo 🔲The Witcher 3 🔲 Red Dead Redemption II 🔲 Cada frame foi pintado por Da Vinci ===Requisitos=== 🔲 Qualquer coisa que conduza energia 🔲 Uma calculadora com 1 pilha 🔲 Um celula…"
+      },
+      {
+        "recommendationid": "237626768",
+        "game": "Stardew Valley",
+        "voted_up": true,
+        "review": "Está ai um jogo que eu tinha subestimado muito antes de jogar, não conseguia me ver jogando um jogo de \"Fazendinha\" só que quando vc entra nesse mundo, é um caminho sem volta... tenho vários saves solo e com amigos, pra mim é uma experiência Incrível jogar esse game.. apenas jogue vale a pena! ===G…"
+      }
+    ]
+  },
+  {
+    "topic": 10,
+    "share_of_reviews": 0.086,
+    "coherence_npmi": 0.2047,
+    "top_words": [
+      {
+        "word": "historia",
+        "weight": 3872.0937
+      },
+      {
+        "word": "graficos",
+        "weight": 1433.1768
+      },
+      {
+        "word": "jogabilidade",
+        "weight": 1307.4042
+      },
+      {
+        "word": "gameplay",
+        "weight": 1187.397
+      },
+      {
+        "word": "recomendo",
+        "weight": 891.6449
+      },
+      {
+        "word": "incrivel",
+        "weight": 890.6533
+      },
+      {
+        "word": "gostei",
+        "weight": 881.9289
+      },
+      {
+        "word": "excelente",
+        "weight": 802.6563
+      },
+      {
+        "word": "star",
+        "weight": 794.1258
+      },
+      {
+        "word": "personagens",
+        "weight": 780.3033
+      },
+      {
+        "word": "wars",
+        "weight": 762.0909
+      },
+      {
+        "word": "star wars",
+        "weight": 753.0909
+      },
+      {
+        "word": "combate",
+        "weight": 664.2313
+      },
+      {
+        "word": "otima",
+        "weight": 566.8373
+      },
+      {
+        "word": "experiencia",
+        "weight": 566.7708
+      }
+    ],
+    "top_games": [
+      {
+        "game": "STAR WARS Jedi: Survivor™",
+        "share_of_topic": 0.2704
+      },
+      {
+        "game": "Hogwarts Legacy",
+        "share_of_topic": 0.1107
+      },
+      {
+        "game": "Cyberpunk 2077",
+        "share_of_topic": 0.0536
+      }
+    ],
+    "examples": [
+      {
+        "recommendationid": "221823017",
+        "game": "STAR WARS Jedi: Survivor™",
+        "voted_up": true,
+        "review": "Star Wars Jedi: Survivor é facilmente um dos jogos mais divertidos que joguei nos últimos tempos. O combate é muito viciante, com várias posturas de sabre que realmente mudam a forma de jogar, e isso deixa as lutas muito mais dinâmicas. A movimentação também é excelente, então explorar os mapas, fa…"
+      },
+      {
+        "recommendationid": "216749425",
+        "game": "STAR WARS Jedi: Survivor™",
+        "voted_up": true,
+        "review": "Star Wars Jedi Survivor supera seu antecessor, sendo um game de ação e aventura maravilhoso ambientado no período imperial da galáxia. Cal Kestis está mais maduro, mais experiente, possuindo novas habilidades e variados estilos de combate com o sabre de luz. A narrativa profunda e empolgante inicia…"
+      },
+      {
+        "recommendationid": "192874667",
+        "game": "STAR WARS Jedi: Survivor™",
+        "voted_up": true,
+        "review": "Análise: STAR WARS Jedi: SurvivorTM PRÓS: Por ser uma continuação, nosso personagem herda as habilidades do primeiro jogo, oq é MUITO BOM. Conseguiram trazer um equilíbrio com as habilidades já adquiridas com as habilibidades que desbloqueamos ao longo do jogo. O sistema de combate é incrível, bem …"
+      },
+      {
+        "recommendationid": "192706842",
+        "game": "STAR WARS Jedi: Survivor™",
+        "voted_up": true,
+        "review": "Foi uma excelente experiência a continuação de Star Wars Jedi: Fallen Order. Nesse novo jogo, eles trouxeram muitas novidades, como um novo sistema de posturas para o sabre de luz, além de uma árvore de talentos e habilidades bem mais extensa. O mapa está bem grande, com muitos locais para explorar…"
+      },
+      {
+        "recommendationid": "224862525",
+        "game": "STAR WARS Jedi: Survivor™",
+        "voted_up": true,
+        "review": "Jogo top! Pegaram tudo que deu certo no Fallen Order e melhoraram. Mais mecânicas de combate, habilidades, história cativante, ambientação muito bem feita e fiel ao universo Star Wars, da mesma forma que foi o 1o jogo. Alguns \"colecionáveis\" foram desnecessários, como jardinagem, aquário, entre out…"
+      }
+    ]
+  }
+]

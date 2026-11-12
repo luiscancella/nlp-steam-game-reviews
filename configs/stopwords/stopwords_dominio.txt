@@ -1,0 +1,74 @@
+# Stopwords escolhidas pelo projeto para a modelagem de tópicos, complementando
+# stopwords_iso_pt.txt. Palavras que aparecem em reviews de qualquer jogo e não
+# indicam assunto. Uma palavra por linha; linhas iniciadas por # são ignoradas.
+# Revisada a partir das palavras mais frequentes que sobram no treino depois da
+# lista base (PROJETO.md D012).
+
+# domínio: presentes em quase toda review
+jogo
+jogos
+game
+games
+steam
+jogar
+jogando
+joguei
+jogado
+
+# abreviações e escrita informal da internet
+vc
+vcs
+pq
+tb
+tbm
+tmb
+mt
+mto
+mta
+msm
+pra
+pras
+pro
+pros
+ta
+ne
+eh
+oq
+td
+tds
+kk
+kkk
+kkkk
+kkkkk
+kkkkkk
+
+# palavras de apoio ausentes da lista base: entre as mais frequentes no treino depois
+# dela (snapshot 20261109-205719_v1) e sem indicar assunto. Palavras de avaliação
+# genérica (melhor, recomendo, ruim, divertido) foram mantidas de propósito: formam o
+# tópico de opinião sem aspecto.
+porem
+simplesmente
+realmente
+extremamente
+principalmente
+apesar
+disso
+mim
+acho
+vou
+fica
+ficar
+deixa
+coisas
+coisa
+muita
+muitas
+quase
+feito
+consegue
+precisa
+passar
+falar
+cara
+joga
+cheio
