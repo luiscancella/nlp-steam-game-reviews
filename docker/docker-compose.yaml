@@ -1,5 +1,6 @@
-# MongoDB do projeto. Uso, a partir da raiz:
-#   docker compose -f docker/docker-compose.yaml --env-file .env up -d
+# MongoDB e Label Studio do projeto. Uso, a partir da raiz:
+#   docker compose -f docker/docker-compose.yaml --env-file .env up -d                 # os dois
+#   docker compose -f docker/docker-compose.yaml --env-file .env up -d label-studio    # só a anotação
 #   docker compose -f docker/docker-compose.yaml --env-file .env stop
 services:
   mongodb:
@@ -18,6 +19,21 @@ services:
       timeout: 5s
       retries: 5
 
+  label-studio:
+    image: heartexlabs/label-studio:1.23.2
+    container_name: steam-nlp-label-studio
+    ports:
+      - "127.0.0.1:${LABEL_STUDIO_PORT:-8080}:8080"   # acessível só a partir desta máquina
+    environment:
+      # Usuário criado na primeira execução (login da interface web).
+      LABEL_STUDIO_USERNAME: ${LABEL_STUDIO_USERNAME:?defina LABEL_STUDIO_USERNAME no .env}
+      LABEL_STUDIO_PASSWORD: ${LABEL_STUDIO_PASSWORD:?defina LABEL_STUDIO_PASSWORD no .env}
+      LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK: "true"
+    volumes:
+      - label_studio_data:/label-studio/data
+
 volumes:
   mongo_data:
     name: steam_nlp_mongo_data
+  label_studio_data:
+    name: steam_nlp_label_studio_data
