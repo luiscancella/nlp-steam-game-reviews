@@ -12,12 +12,21 @@ Comandos:
     python -m steam_nlp.cli export                        # banco -> data/raw/<snapshot>/
     python -m steam_nlp.cli preprocess                    # raw mais recente -> data/processed/
     python -m steam_nlp.cli preprocess --raw-snapshot 20261104-153000
+    python -m steam_nlp.cli topics                        # LDA e NMF no treino -> results/topic_modeling/
+    python -m steam_nlp.cli sentiment-baseline            # TF-IDF + LR/SVM/NB sobre voted_up
+    python -m steam_nlp.cli irony                         # discordância texto × voted_up (e ironia anotada)
+    python -m steam_nlp.cli aspects                       # aspectos no ouro: palavras-chave, LLM, TF-IDF na prata
+    python -m steam_nlp.cli annotation-sample --stage piloto            # amostra + arquivos do Label Studio
+    python -m steam_nlp.cli annotation-import --stage piloto --file exportacao.json
+    python -m steam_nlp.cli annotation-agreement --first ouro --second reanotacao
+    python -m steam_nlp.cli llm-label --stage ouro                      # rótulos do LLM local (Ollama)
 """
 
 import argparse
 import json
 import logging
 import sys
+from pathlib import Path
 
 from steam_nlp.config import load_config
 
@@ -112,14 +121,188 @@ def preprocess(args):
     snapshots.verify_snapshot(output_dir)
 
 
+def topics(args):
+    from steam_nlp.experiments import topics as topic_experiment
+    from steam_nlp.storage import export as snapshots
+
+    try:
+        output_dir = topic_experiment.run(load_config("experiments"), processed_snapshot=args.processed_snapshot)
+    except (FileNotFoundError, FileExistsError, ValueError) as error:
+        print(f"modelagem de tópicos não realizada: {error}", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"\nresultados: {output_dir}")
+    print(f"{'método':<7} {'tópicos':>7} {'NPMI':>7} {'diversidade':>11}")
+    for row in snapshots.read_json(output_dir, "metrics"):
+        print(f"{row['method']:<7} {row['number_of_topics']:>7} {row['coherence_npmi']:>7.3f} {row['diversity']:>11.3f}")
+    print("\npara classificar os tópicos, abra os arquivos topicos_<método>_k<número>.md")
+
+
+def sentiment_baseline(args):
+    from steam_nlp.experiments import sentiment
+    from steam_nlp.storage import export as snapshots
+
+    try:
+        output_dir = sentiment.run(load_config("experiments"), processed_snapshot=args.processed_snapshot)
+    except (FileNotFoundError, FileExistsError, ValueError) as error:
+        print(f"baseline de sentimento não realizado: {error}", file=sys.stderr)
+        sys.exit(1)
+
+    results = snapshots.read_json(output_dir, "metrics")
+    print(f"\nresultados: {output_dir}")
+    print(f"{'modelo':<20} {'hiperparâmetros':<16} {'F1 macro val':>12} {'F1 macro teste':>14} {'revocação neg.':>14}")
+    for name, result in results.items():
+        test = result["test"]
+        print(f"{name:<20} {str(result['parameters']):<16} {result['validation']['f1_macro']:>12} "
+              f"{test['f1_macro']:>14} {test['per_class']['negativa']['recall']:>14}")
+
+
+def irony(args):
+    from steam_nlp.experiments import irony as irony_experiment
+    from steam_nlp.storage import export as snapshots
+
+    try:
+        output_dir = irony_experiment.run(load_config("experiments"), processed_snapshot=args.processed_snapshot)
+    except (FileNotFoundError, FileExistsError, ValueError) as error:
+        print(f"experimento de ironia não realizado: {error}", file=sys.stderr)
+        sys.exit(1)
+
+    results = snapshots.read_json(output_dir, "metrics")
+    part_a = results["part_a"]
+    print(f"\nresultados: {output_dir}")
+    print(f"{part_a['reviews']} reviews; F1 macro contra voted_up: fora do domínio "
+          f"{part_a['out_of_domain']['f1_macro']}, baseline do domínio {part_a['in_domain']['f1_macro']}")
+    print(f"discordância com voted_up: fora do domínio {part_a['disagreement']['out_of_domain']}, "
+          f"domínio {part_a['disagreement']['in_domain']}")
+    for row in part_a["disagreement_by_funny_votes"]:
+        print(f"  votos de engraçada {row['funny_votes']:<10} n={row['reviews']:<6} discordância fora do domínio "
+              f"{row['out_of_domain']}  domínio {row['in_domain']}")
+    if results["part_b"]:
+        part_b = results["part_b"]
+        print(f"ouro: {part_b['annotated_reviews']} anotadas, {part_b['irony_reviews']} irônicas")
+        for model in ("out_of_domain", "in_domain"):
+            print(f"  {model}: F1 irônicas {part_b[model]['irony_reviews']['f1_macro']} × "
+                  f"não irônicas {part_b[model]['non_irony_reviews']['f1_macro']}")
+    else:
+        print("ouro ainda não importado: parte B não calculada")
+
+
+def aspects(args):
+    from steam_nlp.experiments import aspects as aspect_experiment
+    from steam_nlp.storage import export as snapshots
+
+    try:
+        output_dir = aspect_experiment.run(load_config("experiments"), load_config("aspects"),
+                                           processed_snapshot=args.processed_snapshot)
+    except (FileNotFoundError, FileExistsError, ValueError) as error:
+        print(f"avaliação de aspectos não realizada: {error}", file=sys.stderr)
+        sys.exit(1)
+
+    results = snapshots.read_json(output_dir, "metrics")
+    print(f"\nresultados: {output_dir}")
+    print(f"ouro anotado: {results['annotated_reviews']} reviews ({results['irony_reviews']} irônicas); "
+          f"prata: {results['silver_reviews']} reviews")
+    print(f"{'abordagem':<14} {'F1 menção':>9} {'irônicas':>9} {'não irônicas':>12}")
+    for approach in aspect_experiment.APPROACHES:
+        result = results[approach]
+        print(f"{approach:<14} {str(result['all']['mention_f1_macro']):>9} {str(result['irony_reviews']['mention_f1_macro']):>9} "
+              f"{str(result['non_irony_reviews']['mention_f1_macro']):>12}")
+    print(f"concordância LLM × humano: Kappa médio de menção {results['llm_human_agreement']['mean_mention_kappa']}, "
+          f"ironia {results['llm_human_agreement']['irony_kappa']}")
+
+
+def annotation_sample(args):
+    from steam_nlp.annotation import workflow
+    from steam_nlp.storage import export as snapshots
+
+    try:
+        output_dir = workflow.create_sample(load_config("annotation"), load_config("aspects"), args.stage,
+                                            processed_snapshot=args.processed_snapshot)
+    except (FileNotFoundError, FileExistsError, ValueError) as error:
+        print(f"amostra não criada: {error}", file=sys.stderr)
+        sys.exit(1)
+
+    manifest = snapshots.read_manifest(output_dir)
+    print(f"\namostra: {output_dir}")
+    for stratum in manifest["strata"]:
+        print(f"  {stratum['stratum']:<28} {stratum['selected']:>4} escolhidas de {stratum['available']} disponíveis")
+    print("por jogo: " + ", ".join(f"{game} {count}" for game, count in manifest["reviews_by_game"].items()))
+    print(f"\nno Label Studio: crie um projeto, cole {output_dir / 'label_config.xml'} em Settings > Labeling "
+          f"Interface > Code e importe {output_dir / 'tasks.json'} (passo a passo em docs/guia_anotacao.md)")
+
+
+def annotation_import(args):
+    from steam_nlp.annotation import workflow
+    from steam_nlp.storage import export as snapshots
+
+    try:
+        output_dir = workflow.import_annotations(load_config("aspects"), args.stage, Path(args.file),
+                                                 processed_snapshot=args.processed_snapshot)
+    except (FileNotFoundError, FileExistsError, ValueError) as error:
+        print(f"importação não realizada: {error}", file=sys.stderr)
+        sys.exit(1)
+
+    report = snapshots.read_json(output_dir, "report")
+    print(f"\nimportado em: {output_dir}")
+    print(f"{report['annotated']} de {report['sample_size']} reviews anotadas; faltam {report['missing']}")
+    for problem in report["problems"]:
+        print(f"  - {problem}")
+
+
+def annotation_agreement(args):
+    from steam_nlp.annotation import workflow
+    from steam_nlp.storage import export as snapshots
+
+    try:
+        output_dir = workflow.agreement(load_config("aspects"), args.first, args.second,
+                                        processed_snapshot=args.processed_snapshot)
+    except (FileNotFoundError, FileExistsError, ValueError) as error:
+        print(f"concordância não calculada: {error}", file=sys.stderr)
+        sys.exit(1)
+
+    result = snapshots.read_json(output_dir, "agreement")
+    summary = result["summary"]
+    print(f"\n{result['first']} × {result['second']}: {summary['reviews_in_common']} reviews em comum")
+    print(f"ironia: concordância {summary['irony_agreement']}, Kappa {summary['irony_kappa']}")
+    print(f"Kappa médio de menção dos aspectos: {summary['mean_mention_kappa']}")
+    print(f"{'aspecto':<13} {'menção (κ)':>10} {'polaridade (κ)':>14} {'ambos marcaram':>14}")
+    for row in result["aspects"]:
+        print(f"{row['aspect']:<13} {str(row['mention_kappa']):>10} {str(row['polarity_kappa']):>14} {row['both_mentioned']:>14}")
+    print(f"\nresultado: {output_dir}")
+
+
+def llm_label(args):
+    from steam_nlp.annotation import workflow
+    from steam_nlp.storage import export as snapshots
+
+    try:
+        output_dir = workflow.label_with_llm(load_config("annotation"), load_config("aspects"), args.stage,
+                                             limit=args.limit, processed_snapshot=args.processed_snapshot)
+    except (FileNotFoundError, FileExistsError, ValueError) as error:
+        print(f"rotulagem não realizada: {error}", file=sys.stderr)
+        sys.exit(1)
+    except KeyboardInterrupt:
+        print("\ninterrompido; as respostas já recebidas estão salvas e a próxima execução continua delas.",
+              file=sys.stderr)
+        sys.exit(130)
+    if output_dir is None:
+        print("\nainda faltam reviews; rode o comando de novo para continuar")
+        return
+    report = snapshots.read_json(output_dir, "report")
+    print(f"\nrótulos: {output_dir}")
+    print(f"{report['labeled']} de {report['sample_size']} rotuladas; {report['errors']} com erro; tentativas: {report['attempts']}")
+
+
 def _connect_storage():
     from steam_nlp.storage.mongodb import MongoStorage
 
     try:
         return MongoStorage()
     except Exception as error:  # noqa: BLE001 - qualquer falha de conexão vira a mesma orientação
-        print(f"não foi possível conectar ao MongoDB: {error}\n"
-              "suba o banco com: docker compose -f docker/docker-compose.yaml --env-file .env up -d",
+        detail = str(error).split(" (configured timeouts")[0]   # o resto é a topologia interna do pymongo
+        print(f"não foi possível conectar ao MongoDB ({detail}).\n"
+              "Verifique se o Docker Desktop está aberto (docker info) e suba o banco com:\n"
+              "  docker compose -f docker/docker-compose.yaml --env-file .env up -d",
               file=sys.stderr)
         sys.exit(1)
 
@@ -144,6 +327,45 @@ def build_parser() -> argparse.ArgumentParser:
     preprocess_parser = commands.add_parser("preprocess", help="processa um snapshot raw para data/processed")
     preprocess_parser.add_argument("--raw-snapshot", help="nome do snapshot em data/raw (padrão: o mais recente)")
     preprocess_parser.set_defaults(handler=preprocess)
+
+    topics_parser = commands.add_parser("topics", help="modelagem de tópicos (LDA e NMF) para validar a taxonomia")
+    topics_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
+    topics_parser.set_defaults(handler=topics)
+
+    sentiment_parser = commands.add_parser("sentiment-baseline", help="baseline de sentimento (voted_up) com TF-IDF")
+    sentiment_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
+    sentiment_parser.set_defaults(handler=sentiment_baseline)
+
+    irony_parser = commands.add_parser("irony", help="experimento de ironia (discordância texto × voted_up)")
+    irony_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
+    irony_parser.set_defaults(handler=irony)
+
+    aspects_parser = commands.add_parser("aspects", help="avaliação de aspectos no ouro anotado")
+    aspects_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
+    aspects_parser.set_defaults(handler=aspects)
+
+    sample_parser = commands.add_parser("annotation-sample", help="amostra de anotação e arquivos do Label Studio")
+    sample_parser.add_argument("--stage", required=True, help="etapa de configs/annotation.yaml (piloto, ouro, reanotacao)")
+    sample_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
+    sample_parser.set_defaults(handler=annotation_sample)
+
+    import_parser = commands.add_parser("annotation-import", help="importa a exportação JSON do Label Studio")
+    import_parser.add_argument("--stage", required=True, help="etapa da amostra anotada")
+    import_parser.add_argument("--file", required=True, help="arquivo JSON exportado do Label Studio")
+    import_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
+    import_parser.set_defaults(handler=annotation_import)
+
+    llm_parser = commands.add_parser("llm-label", help="rotula a amostra de uma etapa com o LLM local (Ollama)")
+    llm_parser.add_argument("--stage", required=True, help="etapa de configs/annotation.yaml (ex.: ouro, prata)")
+    llm_parser.add_argument("--limit", type=int, help="rotula no máximo N reviews nesta execução (para testes)")
+    llm_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
+    llm_parser.set_defaults(handler=llm_label)
+
+    agreement_parser = commands.add_parser("annotation-agreement", help="concordância entre duas etapas anotadas")
+    agreement_parser.add_argument("--first", required=True, help="primeira etapa (ex.: ouro)")
+    agreement_parser.add_argument("--second", required=True, help="segunda etapa (ex.: reanotacao)")
+    agreement_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
+    agreement_parser.set_defaults(handler=annotation_agreement)
     return parser
 
 
