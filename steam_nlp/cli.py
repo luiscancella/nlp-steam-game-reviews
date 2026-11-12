@@ -15,7 +15,8 @@ Comandos:
     python -m steam_nlp.cli topics                        # LDA e NMF no treino -> results/topic_modeling/
     python -m steam_nlp.cli sentiment-baseline            # TF-IDF + LR/SVM/NB sobre voted_up
     python -m steam_nlp.cli irony                         # discordância texto × voted_up (e ironia anotada)
-    python -m steam_nlp.cli aspects                       # aspectos no ouro: palavras-chave, LLM, TF-IDF na prata
+    python -m steam_nlp.cli bertimbau                     # fine-tuning na prata, previsões no teste
+    python -m steam_nlp.cli aspects                       # aspectos no ouro: palavras-chave, LLM, TF-IDF e BERTimbau
     python -m steam_nlp.cli annotation-sample --stage piloto            # amostra + arquivos do Label Studio
     python -m steam_nlp.cli annotation-import --stage piloto --file exportacao.json
     python -m steam_nlp.cli annotation-agreement --first ouro --second reanotacao
@@ -202,13 +203,34 @@ def aspects(args):
     print(f"\nresultados: {output_dir}")
     print(f"ouro anotado: {results['annotated_reviews']} reviews ({results['irony_reviews']} irônicas); "
           f"prata: {results['silver_reviews']} reviews")
-    print(f"{'abordagem':<14} {'F1 menção':>9} {'irônicas':>9} {'não irônicas':>12}")
-    for approach in aspect_experiment.APPROACHES:
+    print(f"{'abordagem':<17} {'F1 menção':>9} {'irônicas':>9} {'não irônicas':>12}")
+    for approach in results["approaches"]:
         result = results[approach]
-        print(f"{approach:<14} {str(result['all']['mention_f1_macro']):>9} {str(result['irony_reviews']['mention_f1_macro']):>9} "
+        print(f"{approach:<17} {str(result['all']['mention_f1_macro']):>9} {str(result['irony_reviews']['mention_f1_macro']):>9} "
               f"{str(result['non_irony_reviews']['mention_f1_macro']):>12}")
     print(f"concordância LLM × humano: Kappa médio de menção {results['llm_human_agreement']['mean_mention_kappa']}, "
           f"ironia {results['llm_human_agreement']['irony_kappa']}")
+
+
+def bertimbau(args):
+    from steam_nlp.experiments import bertimbau as bertimbau_experiment
+    from steam_nlp.storage import export as snapshots
+
+    try:
+        output_dir = bertimbau_experiment.run(load_config("experiments"), load_config("aspects"),
+                                              processed_snapshot=args.processed_snapshot)
+    except (FileNotFoundError, FileExistsError, ValueError) as error:
+        print(f"treino do BERTimbau não realizado: {error}", file=sys.stderr)
+        sys.exit(1)
+
+    results = snapshots.read_json(output_dir, "metrics")
+    print(f"\nresultados: {output_dir}")
+    print(f"prata: {results['fit_reviews']} reviews no treino, {results['validation_reviews']} na validação")
+    for model in ("mention", "polarity"):
+        history = results[model]["history"]
+        scores = ", ".join(f"{row['validation_f1_macro']}" for row in history)
+        print(f"{model}: F1 macro na validação por época [{scores}]; melhor época {results[model]['best_epoch']}")
+    print(f"previsões em {results['predicted_reviews']} reviews; rode `aspects` para avaliar no ouro")
 
 
 def annotation_sample(args):
@@ -343,6 +365,10 @@ def build_parser() -> argparse.ArgumentParser:
     aspects_parser = commands.add_parser("aspects", help="avaliação de aspectos no ouro anotado")
     aspects_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
     aspects_parser.set_defaults(handler=aspects)
+
+    bertimbau_parser = commands.add_parser("bertimbau", help="fine-tuning do BERTimbau na prata e previsões no teste")
+    bertimbau_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
+    bertimbau_parser.set_defaults(handler=bertimbau)
 
     sample_parser = commands.add_parser("annotation-sample", help="amostra de anotação e arquivos do Label Studio")
     sample_parser.add_argument("--stage", required=True, help="etapa de configs/annotation.yaml (piloto, ouro, reanotacao)")

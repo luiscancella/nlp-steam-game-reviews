@@ -1,0 +1,67 @@
+{
+  "silver_reviews": 1472,
+  "fit_reviews": 1142,
+  "validation_reviews": 330,
+  "validation_games": [
+    553850,
+    1404210,
+    1599340,
+    1966720,
+    2399830
+  ],
+  "fit_polarity_pairs": 2692,
+  "validation_polarity_pairs": 714,
+  "predicted_reviews": 7720,
+  "predicted_mentions": 28706,
+  "mention": {
+    "best_epoch": 4,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.0881,
+        "validation_f1_macro": 0.3886
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.9602,
+        "validation_f1_macro": 0.4529
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.8561,
+        "validation_f1_macro": 0.4827
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.8072,
+        "validation_f1_macro": 0.4938
+      }
+    ]
+  },
+  "polarity": {
+    "best_epoch": 3,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.937,
+        "validation_f1_macro": 0.6505
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6612,
+        "validation_f1_macro": 0.6549
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.4952,
+        "validation_f1_macro": 0.695
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.3906,
+        "validation_f1_macro": 0.6873
+      }
+    ]
+  },
+  "device": "mps"
+}

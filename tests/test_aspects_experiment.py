@@ -91,6 +91,33 @@ def test_aspects_are_evaluated_for_each_approach(setup):
         <= set(predictions.columns)
 
 
+def test_bertimbau_predictions_are_evaluated_when_present(setup):
+    test_ids = [f"test-{copy}-{index}" for copy in range(2) for index in range(len(TEXTS))]
+    test_texts = [text for _ in range(2) for text in TEXTS]
+    stored = labels_table(test_ids, test_texts)[["recommendationid", "aspect_BUGS", "aspect_PRECO"]]
+    with snapshots.create_snapshot_dir(setup["results_dir"] / "bertimbau", "20261111-000000") as output_dir:
+        snapshots.write_table(stored, output_dir, "predictions")
+        snapshots.write_manifest(output_dir, {"input": {
+            "processed_snapshot": "20261109-000000_v1",
+            "silver": {"dir": "20261109-000000_v1/prata/llm/modelo_20261110-000000"}}})
+
+    results = snapshots.read_json(aspects.run(CONFIG, ASPECTS_CONFIG, **setup), "metrics")
+
+    assert results["approaches"] == [*aspects.APPROACHES, "bertimbau_silver"]
+    assert results["bertimbau_silver"]["all"]["mention_f1_macro"] == 1.0
+
+
+def test_bertimbau_from_other_silver_labels_is_ignored(setup):
+    with snapshots.create_snapshot_dir(setup["results_dir"] / "bertimbau", "20261111-000000") as output_dir:
+        snapshots.write_table(pd.DataFrame({"recommendationid": []}), output_dir, "predictions")
+        snapshots.write_manifest(output_dir, {"input": {"processed_snapshot": "20261109-000000_v1",
+                                                        "silver": {"dir": "outra/prata"}}})
+
+    results = snapshots.read_json(aspects.run(CONFIG, ASPECTS_CONFIG, **setup), "metrics")
+
+    assert results["approaches"] == list(aspects.APPROACHES)
+
+
 def test_missing_gold_annotations_are_reported(setup, tmp_path):
     import shutil
     shutil.rmtree(setup["annotations_dir"] / "20261109-000000_v1" / "ouro" / "imports")

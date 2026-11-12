@@ -91,3 +91,20 @@ aspect_classification:
   # Mínimo de reviews da prata com o aspecto (ou com cada polaridade) para treinar o
   # classificador; abaixo disso, o aspecto fica sem previsão (ou com a polaridade mais comum).
   min_examples: 5
+
+# Fine-tuning do BERTimbau nos rótulos prata do LLM (PROJETO.md D019): menção multirrótulo
+# e polaridade com o aspecto na entrada. Avaliado no ouro pelo experimento `aspects`.
+# Parâmetros de partida do plano.
+bertimbau:
+  model: neuralmind/bert-base-portuguese-cased
+  model_revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa   # commit fixo no Hugging Face
+  max_length: 256                   # ~94% das reviews cabem (EDA)
+  batch_size: 16
+  learning_rate: 2.0e-5
+  epochs: 4
+  warmup_share: 0.1                 # fração dos passos com aquecimento linear da taxa
+  # Não há rótulos de aspecto na validação: uma parte dos jogos da prata fica de fora
+  # do treino para escolher a melhor época (F1 macro contra os rótulos do LLM).
+  validation_share: 0.15
+  mention_threshold: 0.5
+  predict_split: test               # previsões gravadas para todo o teste; o ouro sai daí

@@ -10,7 +10,10 @@ O que faz:
       - TF-IDF + Regressão Logística treinada nos rótulos prata (llm-label na etapa
         `prata`, do treino): por aspecto, um classificador de menção e, nas reviews
         com o aspecto, um de polaridade. Aspecto com menos de `min_examples` reviews
-        na prata fica sem previsão; polaridade com classes raras usa a mais comum.
+        na prata fica sem previsão; polaridade com classes raras usa a mais comum;
+      - BERTimbau treinado na mesma prata (experimento `bertimbau`), quando há uma
+        execução feita com o mesmo snapshot e os mesmos rótulos prata: só lê as
+        previsões já gravadas, sem treinar.
     Métricas por aspecto contra o humano: precisão, revocação e F1 da menção, e
     acurácia e F1 macro da polaridade nas reviews em que os dois marcaram o aspecto;
     F1 macro de menção entre os aspectos; e o mesmo nas reviews irônicas e não
@@ -40,12 +43,14 @@ from steam_nlp.annotation.label_studio import MISSING_POLARITY
 from steam_nlp.config import (ANNOTATIONS_DATA_DIR, FEATURES_DATA_DIR, PROCESSED_DATA_DIR, PROJECT_ROOT,
                               RESULTS_DIR)
 from steam_nlp.evaluation import agreement
+from steam_nlp.experiments import bertimbau as bertimbau_experiment
 from steam_nlp.experiments import feature_sets
 from steam_nlp.storage import export as snapshots
 
 logger = logging.getLogger(__name__)
 
-APPROACHES = ("keywords", "llm", "tfidf_silver")
+APPROACHES = ("keywords", "llm", "tfidf_silver")   # sempre avaliadas
+OPTIONAL_APPROACHES = ("bertimbau_silver",)         # avaliada se houver previsões gravadas
 
 
 def run(config: dict, aspects_config: dict, processed_snapshot: str | None = None,
@@ -75,12 +80,18 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
     silver = silver[silver["irony"].notna()]           # descarta reviews em que o LLM falhou
     predictions["tfidf_silver"], training = silver_model_predictions(
         feature_dir, silver, gold_ids, codes, settings)
+    bertimbau_dir = bertimbau_experiment.latest_run(results_dir, processed_snapshot_dir.name,
+                                                    str(inputs["silver"].relative_to(annotations_dir)))
+    if bertimbau_dir is not None:
+        predictions["bertimbau_silver"] = (snapshots.read_table(bertimbau_dir, "predictions")
+                                           .set_index("recommendationid").loc[gold_ids])
+    approaches = list(predictions)
 
     human = human.set_index("recommendationid")
     irony = human["irony"].fillna(False).astype(bool)
     results = {"annotated_reviews": len(gold_ids), "irony_reviews": int(irony.sum()),
-               "silver_reviews": len(silver), "silver_training": training}
-    for approach in APPROACHES:
+               "silver_reviews": len(silver), "silver_training": training, "approaches": approaches}
+    for approach in approaches:
         predicted = predictions[approach]
         results[approach] = {
             "all": evaluate(human, predicted, codes, polarity=approach != "keywords"),
@@ -91,7 +102,7 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
     results["llm_human_agreement"] = llm_summary
 
     table = human[[f"aspect_{c}" for c in codes] + ["irony"]].add_prefix("human_")
-    for approach in APPROACHES:
+    for approach in approaches:
         table = table.join(predictions[approach][[f"aspect_{c}" for c in codes]].add_prefix(f"{approach}_"))
     timestamp = (now or datetime.now(timezone.utc)).strftime(snapshots.SNAPSHOT_TIME_FORMAT)
     with snapshots.create_snapshot_dir(results_dir / "aspects", timestamp) as output_dir:
@@ -101,6 +112,9 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
             "experiment": "aspects",
             "input": {name: {"dir": str(path.relative_to(annotations_dir)),
                              "files": snapshots.read_manifest(path)["files"]} for name, path in inputs.items()},
+            "bertimbau": ({"dir": str(bertimbau_dir.relative_to(results_dir)),
+                           "files": snapshots.read_manifest(bertimbau_dir)["files"]}
+                          if bertimbau_dir is not None else None),
             "features": str(feature_dir.relative_to(features_dir)),
             "aspect_classification_config": settings,
             "aspects_version": aspects_config["version"],
