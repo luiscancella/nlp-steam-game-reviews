@@ -87,11 +87,13 @@ memória das próprias respostas infla o Kappa.
 
 ## Fine-tuning do BERTimbau
 
-**Situação:** previsto no plano como modelo principal (aspectos multirrótulo e polaridade com o
-aspecto na entrada) e deixado de fora pelo prazo (PROJETO.md D017). Parâmetros de partida do plano:
-lr 2e-5, batch 16, 4 épocas, `max_len` 256, early stopping pelo F1 macro de validação, `pos_weight`
-por classe. Pela estimativa da EDA, 256 tokens cobrem cerca de 94% das reviews. Requer rótulos de
-aspecto em quantidade (a prata) e algumas horas de treino no M4 (MPS) ou uma GPU.
+**Situação:** implementado com os parâmetros do plano e treinado nos 1.472 rótulos prata
+(PROJETO.md D019). Na primeira execução marcou aspectos demais (3,7 por review, contra 1,8 do
+anotador) e ficou abaixo do TF-IDF no ouro. Próximos passos, em ordem:
+- limiar de menção por aspecto escolhido na validação da prata, em vez de 0,5 fixo (reportar junto
+  com a execução de limiar fixo, porque a ideia veio depois de ver o ouro);
+- mais épocas: o F1 de menção na validação ainda subia na 4ª;
+- prata maior (as 3.000 do plano) e validação com rótulo humano, se o piloto for anotado.
 
 ## Sumarização por jogo (camada 3)
 

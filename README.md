@@ -126,11 +126,15 @@ python -m steam_nlp.cli irony                   # modelo de tweets × voted_up; 
 ollama serve &                                   # LLM local (Qwen2.5-7B via Ollama)
 python -m steam_nlp.cli llm-label --stage ouro   # rótulos do LLM no ouro (comparação) e na prata (treino)
 python -m steam_nlp.cli llm-label --stage prata
-python -m steam_nlp.cli aspects                 # aspectos no ouro: palavras-chave, LLM, TF-IDF treinado na prata
+python -m steam_nlp.cli bertimbau               # fine-tuning do BERTimbau na prata, previsões no teste
+python -m steam_nlp.cli aspects                 # aspectos no ouro: palavras-chave, LLM, TF-IDF e BERTimbau
 ```
 
 `llm-label` grava cada resposta assim que chega e continua de onde parou se for interrompido.
 `irony` (parte B) e `aspects` usam a importação mais recente do ouro anotado.
+`bertimbau` treina uma vez (alguns minutos no MPS) e grava as previsões de todo o teste; o
+`aspects` só as lê. Depois de importar mais anotações do ouro, basta rodar `irony` e `aspects`:
+o BERTimbau só precisa ser treinado de novo se os rótulos prata mudarem.
 
 ## Análise exploratória
 

@@ -720,6 +720,50 @@ na amostra, sem anotação, e o LLM já as rotulou (os rótulos do LLM nas 500 f
 **Estado:**
 Válida.
 
+### Decisão D019 — BERTimbau treinado na prata, avaliado no ouro sem novo treino
+
+**Contexto:**
+O fine-tuning do BERTimbau, modelo principal do plano, tinha ficado para trabalhos futuros
+(D017). O autor pediu para adiantar o que pudesse ser feito com os dados atuais e reavaliado
+quando houver mais reviews do ouro anotadas (12/11/2026).
+
+**Decisão:**
+- **Dois modelos** (`steam_nlp/models/bertimbau.py`), cada um partindo do
+  `neuralmind/bert-base-portuguese-cased` (revisão fixa `94d69c9`, licença MIT):
+  - menção: uma saída por aspecto (multirrótulo), perda BCE com `pos_weight` por aspecto
+    (negativos / positivos), limiar 0,5;
+  - polaridade: o par (nome do aspecto, review) como duas sentenças, NEG/NEU/POS, perda com
+    peso por classe.
+- **Parâmetros do plano:** lr 2e-5, batch 16, 4 épocas, 256 tokens, aquecimento linear em 10%
+  dos passos, seed 42 (`configs/experiments.yaml`, seção `bertimbau`).
+- **Validação:** não há rótulo humano de aspecto fora do teste. 15% dos jogos da prata (5 de 31)
+  ficam fora do treino para escolher a melhor época, pelo F1 macro contra os rótulos do LLM.
+- **Treinar uma vez, avaliar sempre:** o comando `bertimbau` grava as previsões de todo o teste
+  (`results/bertimbau/`); o `aspects` só as lê, como quarta abordagem, quando a execução usou o
+  mesmo snapshot e os mesmos rótulos prata. Mais anotações do ouro não exigem novo treino.
+- **Disco:** os pesos treinados não são gravados, só as previsões.
+
+**Observação (primeira execução, `results/bertimbau/20261112-215618`, MPS, ~1 h):**
+- Prata: 1.142 reviews no treino, 330 na validação. Menção: F1 macro na validação 0,39 → 0,49,
+  ainda subindo na 4ª época (melhor época 4). Polaridade: 0,65 → 0,70 (melhor época 3).
+- No ouro (100 reviews, `results/aspects/20261112-215715`): F1 macro de menção **0,47**, abaixo de
+  TF-IDF na prata (0,52), LLM (0,57) e palavras-chave (0,74, favorecidas pela amostra, D018).
+- O motivo é excesso de menções: 3,7 por review no teste, contra 1,8 do anotador no ouro.
+  Revocação alta (0,6 a 0,9 em quase todos os aspectos) e precisão baixa (0,05 a 0,7). O
+  `pos_weight` desloca as probabilidades para cima e o limiar 0,5 não compensa.
+- Polaridade boa quando o aspecto está certo: acurácia de 0,72 a 1,0 em 10 dos 12 aspectos.
+- Na primeira carga, o transformers baixou em segundo plano a conversão para safetensors de
+  outra revisão (`refs/pr/5`), sem usá-la; o cache foi limpo e a carga passou a usar
+  `use_safetensors=False`.
+
+**Consequência:**
+O resultado fica registrado como está, sem ajuste olhando o ouro. Escolher o limiar de cada
+aspecto na validação da prata é o ajuste natural, mas a ideia veio depois de ver o resultado no
+ouro: se for feito, as duas execuções devem ser reportadas.
+
+**Estado:**
+Válida.
+
 ## Experimentos e observações
 
 ### Observação O001 — Causa do falso "histórico esgotado" na coleta antiga
