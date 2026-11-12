@@ -77,6 +77,83 @@ Saída em `data/processed/<snapshot raw>_<version>/`: `reviews.parquet`,
 (remoções por regra e retenção por jogo) e `manifest.json`. Para processar o mesmo
 raw com outros parâmetros, mude `version` no config.
 
+## Modelagem de tópicos e taxonomia de aspectos
+
+Parâmetros em `configs/experiments.yaml`; stopwords em `configs/stopwords/`.
+
+```bash
+python -m steam_nlp.cli topics                                         # snapshot processado mais recente
+python -m steam_nlp.cli topics --processed-snapshot 20261109-205719_v1
+```
+
+Roda LDA (sobre contagens) e NMF (sobre TF-IDF) só nas reviews de treino, para cada
+número de tópicos configurado. As features são gravadas uma vez em
+`data/features/<snapshot processado>/<conjunto>/` e reaproveitadas; se os parâmetros
+ou as stopwords de um conjunto mudarem, é preciso dar outro nome a ele. Os resultados
+vão para `results/topic_modeling/<AAAAMMDD-HHMMSS>/`: `metrics.json` (coerência NPMI e
+diversidade), os tópicos em JSON e, para leitura humana, `topicos_<método>_k<k>.md`
+com palavras, jogos que mais contribuem e exemplos de cada tópico.
+
+A taxonomia de aspectos usada na anotação e nos modelos está em `configs/aspects.yaml`
+(versão 2: os 11 aspectos do plano mais SUPORTE). As evidências que a fundamentam estão
+em `notebooks/02_taxonomia.ipynb`, e as decisões em `PROJETO.md` (D013, O004).
+
+## Anotação (Label Studio)
+
+Parâmetros em `configs/annotation.yaml`; aspectos em `configs/aspects.yaml`; regras e passo a
+passo em `docs/guia_anotacao.md`.
+
+```bash
+docker compose -f docker/docker-compose.yaml --env-file .env up -d label-studio   # http://localhost:8080
+python -m steam_nlp.cli annotation-sample --stage piloto        # piloto, ouro ou reanotacao
+python -m steam_nlp.cli annotation-import --stage piloto --file <exportação JSON do Label Studio>
+python -m steam_nlp.cli annotation-agreement --first ouro --second reanotacao
+```
+
+Cada etapa gera em `data/annotations/<snapshot processado>/<etapa>/` a interface
+(`label_config.xml`) e as tarefas (`tasks.json`) para o Label Studio, sem `voted_up` nem votos
+de "engraçada" (anotação cega). As importações guardam a exportação sem alteração e uma tabela
+com uma linha por review anotada. A concordância vai para `results/annotation_agreement/`.
+
+## Experimentos
+
+Parâmetros em `configs/experiments.yaml` (modelos) e `configs/annotation.yaml` (LLM).
+Resultados em `results/<experimento>/<AAAAMMDD-HHMMSS>/`, cada um com manifest.
+
+```bash
+python -m steam_nlp.cli sentiment-baseline      # TF-IDF + LR/SVM/NB prevendo voted_up (teste e por jogo)
+python -m steam_nlp.cli irony                   # modelo de tweets × voted_up; com o ouro, ironia anotada
+ollama serve &                                   # LLM local (Qwen2.5-7B via Ollama)
+python -m steam_nlp.cli llm-label --stage ouro   # rótulos do LLM no ouro (comparação) e na prata (treino)
+python -m steam_nlp.cli llm-label --stage prata
+python -m steam_nlp.cli aspects                 # aspectos no ouro: palavras-chave, LLM, TF-IDF treinado na prata
+```
+
+`llm-label` grava cada resposta assim que chega e continua de onde parou se for interrompido.
+`irony` (parte B) e `aspects` usam a importação mais recente do ouro anotado.
+
+## Análise exploratória
+
+`notebooks/01_eda.ipynb` descreve a base processada mais recente (ou a indicada em
+`EDA_PROCESSED_SNAPSHOT`): coleta por jogo, o que a limpeza removeu, polaridade, tamanho
+dos textos, divisão treino/validação/teste e sinais auxiliares.
+
+```bash
+python -m ipykernel install --sys-prefix --name steam-nlp --display-name "steam-nlp (.venv)"  # uma vez
+jupyter lab notebooks/01_eda.ipynb                                           # abrir
+jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb   # reexecutar e salvar
+```
+
+`notebooks/02_taxonomia.ipynb` reúne as evidências da taxonomia de aspectos: tópicos do
+LDA e frequência e coocorrência de cada aspecto por palavra-chave, só no treino.
+
+`notebooks/03_resultados.ipynb` mostra em tabelas e gráficos a execução mais recente de
+`sentiment-baseline`, `irony` e `aspects`, com as limitações ao lado dos números. Não treina nada:
+depois de importar mais anotações do ouro, rode `irony` e `aspects` e reexecute o notebook.
+
+O kernel `steam-nlp` fica registrado dentro do `.venv` (`--sys-prefix`), sem alterar os
+kernels do usuário. Rode o Jupyter do próprio `.venv`, que é quem enxerga esse kernel.
+
 ## Testes
 
 ```bash

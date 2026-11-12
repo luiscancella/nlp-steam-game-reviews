@@ -356,6 +356,370 @@ colunas preenchidas e os tipos esperados.
 **Estado:**
 Válida.
 
+### Decisão D011 — Manter a divisão atual e registrar a composição do teste como limitação
+
+**Contexto:**
+Na primeira base real (O003), a divisão da D009 deixou o teste com 4 jogos (11,7% das reviews),
+todos RPGs de ação (Dragon's Dogma 2, Elden Ring, Hades, New World), sem jogo sem PT-BR e com o
+New World respondendo por 66% das negativas do teste.
+
+**Alternativas consideradas:**
+- Manter a divisão e registrar a limitação.
+- Fixar critérios estruturais antes de qualquer modelo (por exemplo, pelo menos 6 jogos e um jogo
+  sem PT-BR no teste) e usar a primeira seed que os cumpra.
+- Dividir por grupos de jogos (mistos, sem PT-BR) com uma divisão própria.
+
+**Decisão:**
+Manter a divisão da D009 (`preprocessing.yaml` v1), por decisão do autor.
+
+**Consequência:**
+Limitações a reportar na avaliação e no relatório:
+- O conjunto ouro, que sai só do teste, não terá reviews de jogo sem PT-BR; o aspecto
+  LOCALIZACAO não terá avaliação no ouro.
+- Os resultados na classe negativa refletem sobretudo o New World; a avaliação deve trazer os
+  números por jogo do teste, para que isso fique visível.
+- O teste não tem jogos de tiro, esporte ou simulação; resultados não devem ser generalizados para
+  esses gêneros sem ressalva.
+- Com 4 jogos, a comparação por jogo tem pouca base para detectar memorização do vocabulário do
+  jogo.
+
+**Estado:**
+Válida.
+
+### Decisão D012 — Modelagem de tópicos: técnicas, stopwords e features
+
+**Contexto:**
+Pelo plano, antes da anotação é preciso verificar se os 11 aspectos cobrem o que aparece nas
+reviews. A modelagem de tópicos agrupa as reviews por palavras que aparecem juntas, sem rótulos;
+uma pessoa classifica cada tópico como aspecto, "não é aspecto" ou candidato a aspecto novo.
+
+**Alternativas consideradas:**
+- Técnicas: LDA, NMF e BERTopic. BERTopic lida melhor com textos curtos (mediana de 19
+  palavras), mas exige PyTorch e um modelo de embeddings.
+- Stopwords: Snowball/NLTK (~200 palavras), spaCy (~400, exige o pacote) e stopwords-iso
+  (560, um arquivo JSON). Nenhuma cobre escrita sem acento, abreviações de internet ("vc",
+  "pq", "pra") nem palavras do domínio ("jogo", "steam").
+- Acentos: gerar variantes sem acento das stopwords, ou remover acentos de texto e stopwords.
+
+**Decisão:**
+- LDA (sobre contagens) e NMF (sobre TF-IDF), no scikit-learn, com 8, 11, 15 e 20 tópicos;
+  BERTopic só se os tópicos ficarem pouco interpretáveis.
+- Só as reviews de treino: nada de validação e teste orienta a taxonomia.
+- stopwords-iso como base, por decisão do autor, versionada em `configs/stopwords/` (commit
+  84249b7, licença MIT), mais uma lista do projeto (`stopwords_dominio.txt`) com palavras do
+  domínio, abreviações e palavras de apoio que sobraram entre as mais frequentes do treino
+  depois da base. Palavras de avaliação genérica (melhor, recomendo, ruim, divertido) foram
+  mantidas: formam o tópico de opinião sem aspecto, que o guia de anotação prevê ("jogo ruim"
+  não tem aspecto).
+- Acentos removidos do texto e das stopwords dentro do vetorizador (`strip_accents`), o que
+  também junta grafias de palavras de conteúdo ("otimização"/"otimizacao"). Os tópicos mostram
+  as palavras sem acento.
+- Só palavras de 2 ou mais letras, sem números; palavras e pares; termo em pelo menos 20 reviews
+  e em no máximo 50%. Vocabulário e IDF ajustados só no treino.
+- As stopwords valem só para os tópicos: a stopwords-iso inclui "não", "bom", "mal" e "nada",
+  que carregam polaridade e não devem ser removidas nos modelos de sentimento.
+- Coerência NPMI e diversidade implementadas no projeto (alternativa descartada: a biblioteca
+  gensim só para isso). Servem de apoio; a escolha do número de tópicos é humana.
+- Nova pasta `steam_nlp/experiments/`: coordena cada experimento (lê snapshots, gera ou
+  reaproveita features, roda modelos, grava resultados), como o `pipeline.py` faz no
+  processamento. `models/` e `features/` não leem nem gravam arquivos.
+- Conjuntos de features gravados em `data/features/<snapshot processado>/<nome>/` e
+  reaproveitados; se parâmetros ou arquivos de stopwords mudarem, a execução para e exige outro
+  nome. Resultados em `results/topic_modeling/<data-hora>/`, com manifest.
+
+**Revisão (10/11/2026):**
+Depois de uma execução completa (LDA e NMF com 8, 11, 15 e 20 tópicos no treino), o autor decidiu
+não fazer a modelagem de tópicos neste trabalho e seguir com a taxonomia do plano. Foi removido
+tudo o que esta decisão criou: `configs/experiments.yaml`, `configs/stopwords/`, o conteúdo de
+`features/tfidf.py` (voltou a ser o arquivo vazio do esqueleto), `models/topic_modeling.py`,
+`steam_nlp/experiments/`, o comando `topics`, os testes, as features em `data/features` e os
+resultados em `results/`. A etapa, o que foi observado nessa execução e quando retomá-la estão
+em `docs/trabalhos_futuros.md`.
+
+**Revisão (10/11/2026, retomada):**
+No mesmo dia, o autor pediu a volta da etapa para revisar os aspectos antes da anotação: mudar a
+taxonomia depois de anotar exige reanotar (D013). O código foi restaurado sem mudanças; a nova
+execução (`results/topic_modeling/20261110-140024`) reproduziu exatamente as métricas da primeira.
+
+**Estado:**
+Válida (retomada). Achados em O004; decisões sobre os aspectos em D013.
+
+### Decisão D013 — Taxonomia de aspectos versão 2: os 11 do plano mais SUPORTE
+
+**Contexto:**
+O plano define 11 aspectos para a anotação multirrótulo. Mudar a taxonomia depois da anotação
+exige reanotar: adicionar um aspecto obriga a reler todas as reviews, porque não marcar um aspecto
+também é informação ("não fala disso"). A revisão foi feita antes da anotação, com duas evidências
+do treino: os tópicos do LDA (O004) e a frequência e coocorrência de cada aspecto por palavra-chave
+(`notebooks/02_taxonomia.ipynb`).
+
+**Observação (palavras-chave de `configs/aspects.yaml`, treino, 48.641 reviews):**
+
+| aspecto | % reviews | % negativas | jogos com 1%+ (de 31) |
+|---|---|---|---|
+| NARRATIVA | 15,5 | 13,8 | 29 |
+| JOGABILIDADE | 14,5 | 19,1 | 31 |
+| DESEMPENHO | 14,0 | 41,3 | 30 |
+| COMUNIDADE | 13,8 | 33,7 | 31 |
+| ARTE | 11,2 | 15,6 | 31 |
+| BUGS | 9,2 | 46,6 | 30 |
+| DIFICULDADE | 8,8 | 19,7 | 31 |
+| PRECO | 8,4 | 30,5 | 31 |
+| CONTEUDO | 8,0 | 26,4 | 30 |
+| SUPORTE | 5,7 | 52,5 | 30 |
+| MONETIZACAO | 4,3 | 37,1 | 27 |
+| LOCALIZACAO | 1,8 | 32,7 | 14 |
+
+46,4% das reviews não têm palavra-chave de nenhum aspecto. Maior sobreposição entre aspectos
+(Jaccard): JOGABILIDADE × NARRATIVA 0,32, JOGABILIDADE × ARTE 0,29, NARRATIVA × ARTE 0,25,
+DESEMPENHO × BUGS 0,19. A base de comparação é de 21,4% de negativas no treino.
+
+**Decisões por aspecto:**
+
+- **Criado: SUPORTE (suporte e decisões da desenvolvedora).** O maior tópico do LDA com 15
+  tópicos (12% das reviews) reúne reclamações contra a empresa: decisões da desenvolvedora,
+  launcher obrigatório da EA, suporte que não resolve, banimento injusto, abandono, "só pensam em
+  dinheiro". Com 20 tópicos, aparecem também banimentos do VAC e "jogo arruinado pela
+  desenvolvedora em busca de lucro". Nenhum dos 11 aspectos cobre isso: MONETIZACAO é cobrança
+  concreta, BUGS e DESEMPENHO são o problema técnico em si. Por palavra-chave, 5,7% das reviews e
+  52,5% de negativas, o aspecto mais negativo, presente em 30 dos 31 jogos. Ficaram de fora das
+  palavras-chave os nomes de empresa (quase sempre elogio ou citação neutra, 33% de negativas
+  numa amostra) e "atualização" (mistura conteúdo novo, falta de atualização e BIOS).
+- **NARRATIVA e ARTE: mantidos separados, embora juntos nos tópicos.** Os tópicos 13 e 10 do LDA
+  misturam história, personagens, gráficos e trilha sonora porque as reviews elogiosas listam tudo
+  junto. É coocorrência de vocabulário, não confusão de conceito: o Jaccard de 0,25 fica abaixo de
+  JOGABILIDADE × NARRATIVA (0,32), que ninguém propõe juntar, e a polaridade por aspecto do plano
+  depende da separação ("os gráficos salvam esse desastre" é ARTE positiva numa review negativa).
+- **DESEMPENHO e BUGS: mantidos separados, com regra de fronteira.** 40% das reviews com palavra
+  de BUGS também têm palavra de DESEMPENHO, e "trava" é ambíguo. Mas o Jaccard é 0,19, os dois são
+  frequentes (14,0% e 9,2%) e indicam ações diferentes (otimizar × corrigir). Regra: lentidão,
+  queda de FPS e travamento momentâneo são DESEMPENHO; o jogo fechar, dar erro ou quebrar a
+  progressão é BUGS; "trava" sem outra pista é DESEMPENHO.
+- **PRECO e MONETIZACAO: mantidos separados.** Jaccard 0,11; objetos diferentes (o preço do jogo
+  base × cobranças dentro do jogo).
+- **LOCALIZACAO: mantido, apesar de raro.** Não virou tópico, tem 1,8% das reviews e só 14 jogos
+  com 1% ou mais, e o teste não tem jogo sem PT-BR (D011). Fica porque é uma das motivações
+  centrais do plano e há 886 reviews de treino com palavra-chave, o que permite sobreamostrar para
+  rótulos prata e treino. A avaliação no ouro continua limitada (D011).
+- **DIFICULDADE: mantido.** O tópico próprio é pequeno (1,1%), mas o tópico de chefes e Dark Souls
+  e as palavras-chave (8,8%, presente nos 31 jogos) mostram o tema. As palavras "fácil" e "difícil"
+  superestimam a frequência ("fácil de aprender").
+- **JOGABILIDADE, CONTEUDO, COMUNIDADE e MONETIZACAO: mantidos, com definição ajustada.**
+  COMUNIDADE passa a incluir explicitamente a experiência de jogar com amigos (os tópicos de
+  cooperação são grandes e majoritariamente positivos), além de servidores, matchmaking, cheaters
+  e toxicidade. CONTEUDO inclui mods e o conteúdo trazido por atualizações. DESEMPENHO inclui
+  requisitos impostos pelo anti-cheat (TPM, secure boot). Anti-cheat ineficaz (cheaters) é
+  COMUNIDADE; banimento injusto ou política de anti-cheat é SUPORTE.
+- **Nenhum aspecto removido nem fundido.** Nenhum par passou de 0,32 de Jaccard e todos aparecem
+  em pelo menos 1,8% das reviews.
+
+**Decisão:**
+Taxonomia versão 2 em `configs/aspects.yaml`: 12 aspectos, cada um com nome, o que abrange,
+regras de fronteira e palavras-chave. As palavras-chave servem para sobreamostrar a amostra de
+anotação, não como rótulo. O arquivo é a fonte única para o guia de anotação, a amostragem, o
+prompt do LLM e os modelos.
+
+**Consequência:**
+- O guia de anotação precisa de três regras além das fronteiras do arquivo: reviews em formato de
+  checklist (marcam vários aspectos com caixinhas; a opção marcada indica a polaridade); letras de
+  música, hinos e histórias inventadas não têm aspecto, mas são candidatas a linguagem não literal;
+  opinião genérica ("jogo ruim", "recomendo demais") não tem aspecto.
+- A taxonomia pode ser revista até o fim da rodada de calibração da anotação. Sinais para rever:
+  Kappa abaixo de 0,4 com divergência sobre em qual aspecto um comentário entra, muitas reviews
+  com conteúdo concreto anotadas sem aspecto, ou aspecto sem exemplos suficientes na amostra.
+  Depois da calibração, mudar aspectos exige reanotar.
+
+**Estado:**
+Válida.
+
+### Decisão D014 — Anotação por um anotador, no Label Studio
+
+**Contexto:**
+O plano previa três anotadores, com concordância medida por Kappa de Cohen e Alfa de
+Krippendorff, para validar o guia e o conjunto ouro.
+
+**Decisão:**
+Por decisão do autor, a anotação é feita por uma pessoa só, no Label Studio. A anotação com três
+pessoas foi registrada em `docs/trabalhos_futuros.md`.
+
+**Consequência:**
+- Não há concordância entre pessoas para medir a confiabilidade do ouro; a limitação deve constar
+  do relatório.
+- A rodada de calibração continua útil como piloto: serve para ajustar o guia e, até o fim dela,
+  a taxonomia (D013).
+- O ouro também serve de referência para validar os rótulos prata do LLM; sem a concordância
+  humano-humano, a comparação perde o termo de referência que o plano usava.
+
+**Estado:**
+Válida.
+
+### Decisão D015 — Desenho da anotação: amostras, interface e controle de qualidade
+
+**Contexto:**
+Com a taxonomia versão 2 (D013), um anotador (D014) e o Label Studio escolhidos, faltava o desenho
+das amostras, da interface e do fluxo de arquivos. Aprovado pelo autor em 10/11/2026.
+
+**Decisão:**
+- **Label Studio 1.23.2 via Docker**, no mesmo `docker-compose.yaml`, acessível só em
+  `127.0.0.1:8080`. Alternativa descartada: instalar pelo pip no `.venv`, que traz muitas
+  dependências e arrisca as versões fixadas.
+- **Fluxo pela interface, sem API.** O Label Studio 1.23 desativa por padrão os tokens de API
+  antigos (`LABEL_STUDIO_USER_TOKEN` passou a dar 401), e o fluxo não precisa deles: o projeto gera
+  `label_config.xml` e `tasks.json`, o anotador importa e exporta pela interface, e
+  `annotation-import` lê a exportação JSON. O token foi retirado do compose e do `.env`.
+- **Interface gerada do `configs/aspects.yaml`:** aspectos em múltipla escolha, polaridade
+  (POS/NEG/NEU) visível só para o aspecto marcado, ironia (sim/não, obrigatória) e campo livre
+  "não coube em nenhum aspecto". O aspecto é gravado pelo código (`alias`) e mostrado com o nome.
+- **Anotação cega:** tarefas e amostras não levam `voted_up` nem votos de "engraçada".
+- **Amostras** (`configs/annotation.yaml`, seed 42): piloto de 100 reviews da validação (ajusta o
+  guia e, até o fim dele, a taxonomia, sem usar o teste); ouro de 500 do teste; reanotação de 50
+  sorteadas do ouro. Piloto e ouro: 60% sorteadas de forma proporcional a jogo × voted_up e 40% de
+  cota dividida igualmente entre LOCALIZACAO, MONETIZACAO, SUPORTE e BUGS (por palavra-chave) e
+  reviews com votos de "engraçada" (exemplos de ironia); o que faltar numa categoria vai para o
+  sorteio. Cada review guarda o estrato, e o manifest guarda escolhidas e disponíveis por estrato,
+  para corrigir o desvio da cota ao estimar a frequência dos aspectos.
+- **Reviews com mais de 300 palavras ficam fora das amostras** (3,7% do teste), para a anotação ser
+  viável, com o custo de um pequeno viés contra reviews negativas, que são mais longas.
+- **Controle de qualidade com um anotador:** reanotação cega das 50 reviews pelo menos uma semana
+  depois do ouro, com Kappa de Cohen intra-anotador por menção de aspecto, polaridade e ironia
+  (`evaluation/agreement.py`), que depois serve também para comparar humano × LLM.
+- **Arquivos:** amostras em `data/annotations/<snapshot processado>/<etapa>/`, nunca sobrescritas;
+  importações em `<etapa>/imports/<data-hora>/` com a exportação guardada sem alteração; se a
+  taxonomia mudar entre a amostra e a importação, a importação avisa.
+
+**Observação:**
+- Validação com o Label Studio real: a interface gerada passou na validação dele, as 100 tarefas
+  do piloto foram importadas, e uma exportação de teste foi lida sem problemas. Por padrão, a
+  exportação JSON só traz as tarefas já anotadas; a importação compara com a amostra e informa as
+  que faltam. A exportação de teste (textos fictícios) virou fixture dos testes.
+- Amostras do snapshot `20261109-205719_v1`: o ouro tem 40 reviews de LOCALIZACAO (de 91
+  disponíveis no teste com até 300 palavras, apesar de o teste não ter jogo sem PT-BR, D011) e
+  ficou com New World 168, Dragon's Dogma 2 146, Hades 105, Elden Ring 81: as cotas de SUPORTE e
+  MONETIZACAO puxam reviews do New World.
+
+**Consequência:**
+O guia (`docs/guia_anotacao.md`) acrescenta duas regras que o plano não tinha, a revisar no piloto:
+polaridade equilibrada no mesmo aspecto vira `NEU` com comentário, e em review irônica a polaridade
+segue a intenção do autor, não o sentido literal. Cerca de 650 reviews para um anotador (100 + 500
++ 50).
+
+**Estado:**
+Válida.
+
+### Decisão D016 — Sem reanotação, por prazo
+
+**Contexto:**
+A entrega (anotação, modelos e resultados) passou a ser no dia seguinte, 11/11/2026. A reanotação
+da D015 exigia pelo menos uma semana de intervalo depois do ouro.
+
+**Alternativas consideradas:**
+- Não reanotar e registrar a limitação.
+- Reanotar no mesmo dia, ao fim do ouro: o Kappa sairia inflado pela memória das próprias
+  respostas, e custaria cerca de 40 minutos.
+
+**Decisão:**
+Não reanotar, por decisão do autor. Registrado em `docs/trabalhos_futuros.md`. A amostra
+`reanotacao` e o comando `annotation-agreement` continuam no projeto (este último também serve para
+comparar humano × LLM).
+
+**Consequência:**
+Com um anotador (D014) e sem reanotação, não há medida da confiabilidade dos rótulos ouro; a
+limitação deve constar do relatório.
+
+**Estado:**
+Válida.
+
+### Decisão D017 — Recorte por prazo e desenho dos experimentos
+
+**Contexto:**
+Entrega no dia seguinte (11/11/2026) com anotação, modelos e resultados (D016). O plano previa
+ainda rótulos prata de 3.000 reviews, BERTimbau e sumarização. Aprovado pelo autor em 10/11/2026.
+
+**Decisão:**
+- **Recorte:** fine-tuning do BERTimbau e sumarização (camada 3) foram para trabalhos futuros; a
+  prata caiu para 1.500 reviews. O piloto ficou com as 100 reviews (o autor preferiu não reduzir)
+  e a taxonomia foi congelada (D013), para não refazer o projeto do ouro.
+- **Ouro entregue aos poucos:** a amostra já está embaralhada, então as reviews anotadas na ordem
+  das tarefas formam um subconjunto com a mesma composição; os experimentos usam a importação mais
+  recente.
+- **Baseline de sentimento** (`sentiment-baseline`): prever o voted_up com TF-IDF e Regressão
+  Logística, SVM linear e Naive Bayes (ComplementNB), `class_weight` balanceado. Vocabulário próprio,
+  sem stopwords e com palavras de uma letra e números, porque "não", "nada", "mal", o "n" de
+  "n recomendo" e "10/10" carregam polaridade. Hiperparâmetro pelo F1 macro na validação, modelo
+  treinado no treino, avaliado uma vez no teste e por jogo.
+- **LLM local:** Ollama 0.40 com Qwen2.5-7B-Instruct (quantizado, 4,7 GB), instalado pelo Homebrew
+  com aprovação do autor; o servidor roda como processo da sessão, não como serviço do sistema.
+  Prompt montado do `aspects.yaml` e das regras do guia, quatro exemplos fictícios, saída restrita
+  por schema JSON, temperatura 0 e seed fixa. Cada aspecto precisa vir com o trecho da review que o
+  menciona, e aspecto sem trecho no texto é descartado. A resposta é limitada a 400 tokens.
+  Rótulos gravados a cada review, com retomada.
+- **Experimento de ironia** (`irony`): modelo de sentimento treinado em tweets
+  (`pysentimiento/bertweet-pt-sentiment`, commit fixo 7266128, uso acadêmico) aplicado ao teste;
+  discordância com o voted_up comparada com a do baseline de domínio, por votos de "engraçada" e por
+  jogo; com o ouro, ironia anotada × discordância e desempenho nas reviews irônicas.
+- **Aspectos** (`aspects`): palavras-chave, LLM direto no ouro e TF-IDF + Regressão Logística
+  treinada na prata (menção e polaridade por aspecto, C = 1 fixo por falta de validação com
+  rótulos de aspecto), avaliados contra o ouro por aspecto e nas reviews irônicas.
+
+**Observação:**
+- Primeira versão do prompt, testada em 5 reviews do ouro: o LLM listava aspectos não citados como
+  NEU (numa review, seis aspectos). Essas 5 respostas foram descartadas e o ajuste do prompt passou
+  a usar o piloto (validação), para não ajustar o LLM no conjunto em que ele é avaliado. Uma regra
+  explícita ("nunca use NEU para aspecto não citado") reduziu, mas não eliminou, o problema; exigir
+  o trecho de evidência eliminou os aspectos inventados nas 10 reviews do piloto testadas.
+- A primeira execução completa parou após 24 reviews: uma requisição passou de 180 s, porque o
+  modelo, sem limite de tamanho, repetia texto até encher o contexto. Correção: limite de 400 tokens
+  e estouro de tempo contado como tentativa falha. Velocidade real: ~10 s por review no ouro
+  (reviews longas e resposta com trechos), contra 3,7 s no teste inicial.
+- Na prata, a execução parou na review 635 (`227514163`): o modelo entrou em repetição e o Ollama
+  0.40.16 abortou a resposta com HTTP 500 (`prediction aborted, token repeat limit reached`), erro
+  que o rotulador não tratava. Correção: erro do servidor conta como tentativa falha, como o estouro
+  de tempo. Com temperatura 0 a repetição se repete nas tentativas, e a review fica registrada como
+  erro no `report.json` e fora da prata.
+- O modelo de tweets normalizava emojis com a biblioteca `emoji`, que não foi instalada; aqui os
+  emojis passam sem conversão.
+
+**Consequência:**
+Os resultados de aspectos e a parte B da ironia dependem de quanto do ouro estiver anotado na
+entrega; o número de reviews anotadas acompanha cada resultado.
+
+**Estado:**
+Válida.
+
+### Decisão D018 — Resultados com 100 das 500 reviews do ouro, por prazo
+
+**Contexto:**
+Na véspera da entrega (10/11/2026) o autor tinha anotado 100 das 500 reviews do ouro (importação
+`ouro/imports/20261110-232510`, sem problemas). Anotar as outras 400 não cabia no prazo.
+
+**Decisão:**
+Os resultados de aspectos e a parte B da ironia usam só essas 100 reviews. As outras 400 continuam
+na amostra, sem anotação, e o LLM já as rotulou (os rótulos do LLM nas 500 ficam guardados, mas só as
+100 com rótulo humano entram na avaliação). Decisão do autor, por tempo.
+
+**Verificação do subconjunto:**
+- São as tarefas 1 a 100 na ordem do Label Studio, sem pulos. Como a amostra foi embaralhada (D015),
+  elas formam um subconjunto da amostra sem escolha do anotador.
+- Composição próxima da amostra inteira: 56% proporcional e 44% de cotas (BUGS 10, MONETIZACAO 11,
+  SUPORTE 11, LOCALIZACAO 5, votos de engraçada 7), contra 61% e 39% nas outras 400.
+- 13 irônicas, 24 sem aspecto; todo aspecto tem de 5 (LOCALIZACAO) a 23 menções.
+
+**Consequência:**
+- As métricas por aspecto têm muita variância: com 5 menções, cada review muda a revocação em 20
+  pontos. Comparações entre abordagens só valem quando a diferença é grande e consistente entre
+  aspectos.
+- A parte B da ironia se apoia em 13 reviews irônicas: indica a direção do efeito, não o tamanho.
+- Sinais para desconfiar desta decisão estão em `docs/trabalhos_futuros.md`, seção "Completar o
+  conjunto ouro".
+- A abordagem de palavras-chave é favorecida: 44 das 100 reviews entraram pelas cotas de
+  palavra-chave. Por decisão do autor, os aspectos são reportados por enquanto só nas 100 reviews, com
+  essa limitação escrita junto do resultado; separar as 56 proporcionais fica como alternativa.
+- O piloto (100 reviews da validação) não foi anotado. Serviu só para ajustar o prompt do LLM
+  (D017); o guia não foi calibrado num piloto humano antes do ouro.
+
+**Estado:**
+Válida.
+
 ## Experimentos e observações
 
 ### Observação O001 — Causa do falso "histórico esgotado" na coleta antiga
@@ -435,3 +799,88 @@ Processamento em 17 s.
 **Conclusão:**
 A reimplementação é equivalente à limpeza antiga validada na EDA; a única mudança
 de comportamento é a intencional.
+
+### Observação O003 — Primeira base real e EDA (09/11/2026)
+
+**Contexto:**
+Coleta completa pelo GetAppReviews (D010) com a lista de 42 jogos e teto de 3.000; export
+`20261109-205719` e processamento `20261109-205719_v1`. Análise em `notebooks/01_eda.ipynb`.
+
+**Observação:**
+- Coleta: 116.445 reviews; 35 jogos no teto e 7 coletados por inteiro (menos reviews em PT-BR
+  que o teto); nenhum jogo `interrupted`. 20,5% das reviews mantidas são de chave externa,
+  preservadas pelo `purchase_type=1`.
+- Limpeza: 65.867 mantidas (56,6%); tamanho mínimo removeu 39%; idioma estrangeiro 1,3%, com
+  amostras conferidas (inglês de fato, inclusive na faixa 0,90 a 0,95 de confiança).
+- Polaridade: 21,8% negativas, contra 7,6% na base antiga. Por jogo, de 2% (Hades) a 62% (New
+  World).
+- A base tem as reviews mais recentes: em 8 jogos ela tem pelo menos 10 pontos a menos de
+  positivas que o score da Steam (New World −39, Lost Ark −32).
+- Tamanho: mediana 19 palavras (positivas 17, negativas 29); ~6% passariam de 256 tokens pela
+  aproximação de 1,5 token por palavra.
+- Sinais: 2 a 5 votos de "engraçada" → 49% negativas (20% sem votos); menos de 2 h de jogo → 61%;
+  reembolso → 74%; acima de 200 h a fração de negativas volta a subir (29%).
+- Divisão (D009): o teste ficou com 4 jogos e 11,7% das reviews (Dragon's Dogma 2, Elden Ring,
+  Hades, New World), todos RPGs de ação, sem jogo sem PT-BR; o New World responde por 66% das
+  negativas do teste. A validação tem 7 jogos.
+
+**Consequência:**
+A composição do teste limita a anotação ouro, que sai só do teste: LOCALIZACAO não teria
+exemplos, e a avaliação da classe negativa dependeria sobretudo de um jogo. Fica pendente decidir,
+antes da anotação, se a divisão muda e com quais critérios (definidos antes de olhar resultados de
+modelos). O kernel de Jupyter do projeto foi registrado dentro do `.venv` (`steam-nlp`), porque o
+kernel `python3` do usuário aponta para o ambiente de outro projeto.
+
+**Estado:**
+Composição do teste decidida na D011 (mantida como limitação).
+
+### Observação O004 — Tópicos do treino e classificação (10/11/2026)
+
+**Contexto:**
+Execução `results/topic_modeling/20261110-140024` (D012): LDA e NMF com 8, 11, 15 e 20 tópicos nas
+48.641 reviews de treino do snapshot `20261109-205719_v1`, vocabulário de 7.023 termos.
+
+**Observação:**
+- LDA foi bem mais interpretável que NMF (NPMI 0,20 a 0,24 contra 0,02 a 0,06). O NMF fragmentou a
+  opinião genérica em vários tópicos ("melhor", "legal", "top", "ruim") e juntou o resto em dois
+  tópicos de 31% e 22% das reviews. A classificação abaixo usa o LDA com 15 tópicos (maior
+  coerência), complementado pelo de 20.
+- Classificação do LDA com 15 tópicos (feita pelo assistente, a pedido do autor, para revisão):
+
+| tópico | % | palavras principais | classificação |
+|---|---|---|---|
+| 14 | 12,0 | lixo, online, dinheiro, ea, empresa, pior | SUPORTE (com MONETIZACAO e raiva genérica) → base da criação de SUPORTE |
+| 12 | 10,7 | recomendo, foda, legal, perfeito, viciante, ruim | não é aspecto: opinião genérica |
+| 13 | 9,6 | história, personagens, incrível, trilha sonora | NARRATIVA e ARTE |
+| 7 | 9,2 | partida, time, raiva, matar, perder | COMUNIDADE (competitivo) |
+| 11 | 8,5 | pc, fps, otimização, desempenho, roda | DESEMPENHO |
+| 1 | 7,5 | amigos, divertido, mods, comunidade, conteúdo, bugs | COMUNIDADE (cooperação), CONTEUDO, BUGS |
+| 6 | 7,1 | carros, forza, corrida, fazenda | não é aspecto: vocabulário de jogos e letras de música |
+| 10 | 7,0 | história, gráficos, jogabilidade, star wars | NARRATIVA, ARTE e JOGABILIDADE (análises completas) |
+| 0 | 6,3 | experiência, mundo, hogwarts, missões | não é aspecto: análises gerais e vocabulário de jogos |
+| 3 | 5,6 | vale a pena, comprar, promoção, preço, centavo | PRECO |
+| 4 | 5,1 | personagens, inimigos, armas, missões, repetitivo | JOGABILIDADE e CONTEUDO |
+| 8 | 3,6 | dark souls, boss, chefes | DIFICULDADE, com vocabulário de Dark Souls |
+| 5 | 3,4 | monster hunter, franquia, monstros | não é aspecto: vocabulário de jogo |
+| 2 | 3,4 | starfield, nave, planetas, exploração | não é aspecto: vocabulário de jogo |
+| 9 | 1,1 | fácil, difícil, bugs, dificuldade | modelo de review em checklist (vários aspectos) |
+
+- O LDA com 20 tópicos separou ainda: DESEMPENHO (18), servidores e problemas do multijogador
+  (1, COMUNIDADE e SUPORTE), modo online da Rockstar com hacks (17, COMUNIDADE), banimentos do VAC
+  dentro do tópico de opinião (12, SUPORTE) e histórias inventadas tipo meme (16).
+- Nenhum tópico isolou BUGS (espalhado entre tópicos negativos), MONETIZACAO nem LOCALIZACAO; a
+  frequência deles foi medida por palavra-chave (D013).
+- Qualidade dos dados, vista nos exemplos: 37 reviews (0,06% da base) repetem uma frase dezenas
+  de vezes ("lixo lixo lixo…"); há reviews em formato de checklist ("===Gráficos=== 🔲 Atari ✅
+  Ótimo") e letras de música e hinos copiados, que variam o bastante para escapar da deduplicação
+  exata. Nenhum dos casos justificou uma regra de limpeza; os exemplos dos tópicos pulam as
+  reviews repetitivas (D012).
+
+**Consequência:**
+Base das decisões da D013. A classificação dos tópicos foi feita pelo assistente e pode ser
+revista pelo autor ou pelos anotadores; os tópicos completos, com exemplos, estão nos arquivos
+`topicos_lda_k15.md` e `topicos_lda_k20.md` da execução.
+
+**Estado:**
+Válida.
+
