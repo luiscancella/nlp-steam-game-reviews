@@ -1,0 +1,185 @@
+[
+  {
+    "id": 1,
+    "annotations": [
+      {
+        "id": 1,
+        "completed_by": 1,
+        "result": [
+          {
+            "from_name": "aspectos",
+            "to_name": "review",
+            "type": "choices",
+            "value": {
+              "choices": [
+                "DESEMPENHO",
+                "SUPORTE"
+              ]
+            }
+          },
+          {
+            "from_name": "polaridade_DESEMPENHO",
+            "to_name": "review",
+            "type": "choices",
+            "value": {
+              "choices": [
+                "POS"
+              ]
+            }
+          },
+          {
+            "from_name": "polaridade_SUPORTE",
+            "to_name": "review",
+            "type": "choices",
+            "value": {
+              "choices": [
+                "NEG"
+              ]
+            }
+          },
+          {
+            "from_name": "ironia",
+            "to_name": "review",
+            "type": "choices",
+            "value": {
+              "choices": [
+                "nao"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false,
+        "created_at": "2026-11-10T15:06:15.548888Z",
+        "updated_at": "2026-11-10T15:06:15.548895Z",
+        "draft_created_at": null,
+        "lead_time": null,
+        "prediction": {},
+        "result_count": 1,
+        "unique_id": "82f6eb7a-925b-400a-a083-969f50d1fbff",
+        "import_id": null,
+        "last_action": null,
+        "bulk_created": false,
+        "task": 1,
+        "project": 1,
+        "updated_by": 1,
+        "parent_prediction": null,
+        "parent_annotation": null,
+        "last_created_by": null
+      }
+    ],
+    "drafts": [],
+    "predictions": [],
+    "data": {
+      "recommendationid": "111",
+      "game": "Jogo A",
+      "review": "Roda liso, mas o suporte abandonou o jogo.",
+      "order": 1
+    },
+    "meta": {},
+    "created_at": "2026-11-10T15:06:15.505154Z",
+    "updated_at": "2026-11-10T15:06:15.564193Z",
+    "allow_skip": true,
+    "inner_id": 1,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 0,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": 1,
+    "comment_authors": []
+  },
+  {
+    "id": 2,
+    "annotations": [
+      {
+        "id": 2,
+        "completed_by": 1,
+        "result": [
+          {
+            "from_name": "aspectos",
+            "to_name": "review",
+            "type": "choices",
+            "value": {
+              "choices": [
+                "LOCALIZACAO"
+              ]
+            }
+          },
+          {
+            "from_name": "polaridade_LOCALIZACAO",
+            "to_name": "review",
+            "type": "choices",
+            "value": {
+              "choices": [
+                "NEG"
+              ]
+            }
+          },
+          {
+            "from_name": "ironia",
+            "to_name": "review",
+            "type": "choices",
+            "value": {
+              "choices": [
+                "sim"
+              ]
+            }
+          },
+          {
+            "from_name": "nao_coube",
+            "to_name": "review",
+            "type": "textarea",
+            "value": {
+              "text": [
+                "nota irônica"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false,
+        "created_at": "2026-11-10T15:06:15.581265Z",
+        "updated_at": "2026-11-10T15:06:15.581271Z",
+        "draft_created_at": null,
+        "lead_time": null,
+        "prediction": {},
+        "result_count": 1,
+        "unique_id": "f3c5cb5a-46ea-44fa-b0a7-b0bbf70aab2c",
+        "import_id": null,
+        "last_action": null,
+        "bulk_created": false,
+        "task": 2,
+        "project": 1,
+        "updated_by": 1,
+        "parent_prediction": null,
+        "parent_annotation": null,
+        "last_created_by": null
+      }
+    ],
+    "drafts": [],
+    "predictions": [],
+    "data": {
+      "recommendationid": "222",
+      "game": "Jogo B",
+      "review": "Dublagem em português horrível kkk 10/10",
+      "order": 2
+    },
+    "meta": {},
+    "created_at": "2026-11-10T15:06:15.505182Z",
+    "updated_at": "2026-11-10T15:06:15.596472Z",
+    "allow_skip": true,
+    "inner_id": 2,
+    "total_annotations": 1,
+    "cancelled_annotations": 0,
+    "total_predictions": 0,
+    "comment_count": 0,
+    "unresolved_comment_count": 0,
+    "last_comment_updated_at": null,
+    "project": 1,
+    "updated_by": 1,
+    "comment_authors": []
+  }
+]

@@ -1,0 +1,48 @@
+# Configuração da anotação (steam_nlp.annotation). Desenho aprovado em 10/11/2026
+# (PROJETO.md D015). A taxonomia vem de configs/aspects.yaml.
+
+seed: 42
+
+# Reviews mais longas que isto ficam fora das amostras, para a anotação ser viável
+# (no teste, 289 reviews ou 3,7%; as negativas tendem a ser mais longas).
+max_words: 300
+
+# Parte da amostra reservada para temas raros, escolhidos por palavra-chave do
+# aspects.yaml, e para reviews com votos de "engraçada" (exemplos de ironia). A cota é
+# dividida igualmente entre as categorias; o que faltar numa categoria vai para o sorteio.
+quota_share: 0.4
+quota_aspects: [LOCALIZACAO, MONETIZACAO, SUPORTE, BUGS]
+quota_funny_votes: true          # categoria de reviews com votes_funny >= 1
+
+stages:
+  # Piloto: ajusta o guia e, até o fim dele, a taxonomia (D013). Sai da validação para
+  # que o ajuste do guia não use reviews do teste.
+  piloto:
+    split: validation
+    size: 100
+  # Ouro: só para avaliação. Sai do teste.
+  ouro:
+    split: test
+    size: 500
+  # Reanotação cega de parte do ouro, depois de pelo menos uma semana, para medir a
+  # estabilidade do anotador (Kappa intra-anotador), já que há um anotador só (D014).
+  reanotacao:
+    source_stage: ouro
+    size: 50
+  # Prata: rótulos do LLM para treinar os classificadores de aspecto (D017). Sai do treino,
+  # com as mesmas cotas de temas raros, para os classificadores terem exemplos deles.
+  prata:
+    split: train
+    size: 1500
+
+# LLM local (Ollama) para os rótulos prata e para a comparação no ouro (D017).
+llm:
+  model: qwen2.5:7b
+  url: http://127.0.0.1:11434
+  temperature: 0
+  seed: 42
+  timeout_seconds: 120
+  max_attempts: 3
+  # Limite da resposta: o JSON esperado tem bem menos; sem limite, o modelo às vezes
+  # repetia texto até encher o contexto e a requisição estourava o tempo.
+  max_response_tokens: 400
