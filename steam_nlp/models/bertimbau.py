@@ -4,7 +4,8 @@ O que faz:
     - menção: uma saída por aspecto (multirrótulo, sigmoide). Perda BCE com
       `pos_weight` por aspecto (negativos / positivos no treino), para que aspectos
       raros não sejam ignorados. Um aspecto é previsto quando a probabilidade passa
-      de `mention_threshold`;
+      do limiar dele: `mention_threshold` para todos, ou um limiar por aspecto
+      escolhido na validação (choose_thresholds);
     - polaridade: o par (nome do aspecto, review) entra como duas sentenças e o
       modelo escolhe NEG, NEU ou POS. Perda com peso por classe (inverso da
       frequência), porque NEU é rara;
@@ -21,7 +22,9 @@ O que espera:
 
 O que produz:
     fit_*: (modelo no melhor estado, histórico por época, melhor época).
-    predict_*: matriz booleana de menções ou lista de polaridades.
+    mention_probabilities: matriz de probabilidades (reviews × aspectos).
+    choose_thresholds: um limiar por aspecto.
+    predict_polarity: lista de polaridades.
 """
 
 import math
@@ -47,14 +50,32 @@ def fit_mention(model, tokenizer, texts: list[str], labels: np.ndarray, validati
     targets = torch.tensor(labels, dtype=torch.float32)
 
     def score(logits):
-        return f1_score(validation_labels, _mentions(logits, settings), average="macro", zero_division=0)
+        predicted = _sigmoid(logits) > settings["mention_threshold"]
+        return f1_score(validation_labels, predicted, average="macro", zero_division=0)
 
     return _train(model, tokenizer, texts, None, targets, loss_function,
                   (validation_texts, None), score, settings, seed, device)
 
 
-def predict_mention(model, tokenizer, texts: list[str], settings: dict, device: str) -> np.ndarray:
-    return _mentions(_logits(model, tokenizer, texts, None, settings, device), settings)
+def mention_probabilities(model, tokenizer, texts: list[str], settings: dict, device: str) -> np.ndarray:
+    return _sigmoid(_logits(model, tokenizer, texts, None, settings, device))
+
+
+def choose_thresholds(probabilities: np.ndarray, labels: np.ndarray, candidates: list[float],
+                      default: float) -> np.ndarray:
+    """Por aspecto, o candidato de maior F1; empate fica com o mais próximo de `default`.
+    Aspecto sem nenhuma menção nos rótulos fica com `default`."""
+    labels = np.asarray(labels, dtype=bool)
+    thresholds = np.full(labels.shape[1], default, dtype=float)
+    for column in range(labels.shape[1]):
+        if not labels[:, column].any():
+            continue
+        scores = [f1_score(labels[:, column], probabilities[:, column] > candidate, zero_division=0)
+                  for candidate in candidates]
+        best = max(scores)
+        thresholds[column] = min((c for c, s in zip(candidates, scores) if s == best),
+                                 key=lambda candidate: abs(candidate - default))
+    return thresholds
 
 
 def fit_polarity(model, tokenizer, aspect_names: list[str], texts: list[str], labels: list[str],
@@ -79,8 +100,8 @@ def predict_polarity(model, tokenizer, aspect_names: list[str], texts: list[str]
     return [POLARITIES[index] for index in logits.argmax(axis=1)]
 
 
-def _mentions(logits: np.ndarray, settings: dict) -> np.ndarray:
-    return 1 / (1 + np.exp(-logits)) > settings["mention_threshold"]
+def _sigmoid(logits: np.ndarray) -> np.ndarray:
+    return 1 / (1 + np.exp(-logits))
 
 
 def _encode(tokenizer, first: list[str], second: list[str] | None, settings: dict):

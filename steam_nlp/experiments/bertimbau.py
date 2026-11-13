@@ -7,6 +7,8 @@ O que faz:
       a melhor época, porque não há rótulo humano de aspecto fora do teste;
     - faz o fine-tuning do modelo de menção e depois o de polaridade
       (models.bertimbau), cada um partindo do BERTimbau original;
+    - com `tune_mention_threshold`, escolhe o limiar de menção de cada aspecto nessa
+      mesma validação da prata (nunca no ouro);
     - prevê aspectos e polaridades em todas as reviews da parte `predict_split`
       (teste). A avaliação contra o ouro fica no experimento `aspects`, que lê estas
       previsões: anotar mais reviews do ouro não exige treinar de novo.
@@ -17,8 +19,10 @@ O que espera:
 
 O que produz:
     results/bertimbau/<AAAAMMDD-HHMMSS>/ com predictions.parquet (uma linha por
-    review do teste, colunas aspect_<CÓDIGO> com POS/NEG/NEU ou vazio), metrics.json
-    (divisão da prata e histórico de treino por época) e manifest.json.
+    review do teste, colunas aspect_<CÓDIGO> com POS/NEG/NEU ou vazio),
+    mention_probabilities.parquet (probabilidade de menção de cada aspecto, para
+    estudar limiares sem treinar de novo), metrics.json (divisão da prata, histórico
+    de treino por época e limiar de cada aspecto) e manifest.json.
 """
 
 import gc
@@ -39,11 +43,15 @@ logger = logging.getLogger(__name__)
 
 
 def load_pretrained(settings: dict, num_labels: int):
+    import os
+
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+    # A revisão só tem pytorch_model.bin (lido com weights_only pelo torch). Ao carregar um .bin, o
+    # transformers abre uma thread que baixa a conversão para safetensors de outra revisão
+    # (refs/pr/5, ~440 MB, nunca usada); a variável abaixo desliga essa thread.
+    os.environ.setdefault("DISABLE_SAFETENSORS_CONVERSION", "1")
     tokenizer = AutoTokenizer.from_pretrained(settings["model"], revision=settings["model_revision"])
-    # A revisão só tem pytorch_model.bin (lido com weights_only pelo torch). use_safetensors=False
-    # evita que o transformers baixe, em segundo plano, a conversão de outra revisão (refs/pr/5).
     model = AutoModelForSequenceClassification.from_pretrained(
         settings["model"], revision=settings["model_revision"], num_labels=num_labels, use_safetensors=False)
     return model, tokenizer
@@ -76,7 +84,15 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
     mention_model, mention_history, mention_epoch = bertimbau.fit_mention(
         model, tokenizer, fit["review"].tolist(), mention_matrix(fit, codes),
         validation["review"].tolist(), mention_matrix(validation, codes), settings, seed, device)
-    mentioned = bertimbau.predict_mention(mention_model, tokenizer, target["review"].tolist(), settings, device)
+    if settings["tune_mention_threshold"]:
+        validation_probabilities = bertimbau.mention_probabilities(
+            mention_model, tokenizer, validation["review"].tolist(), settings, device)
+        thresholds = bertimbau.choose_thresholds(validation_probabilities, mention_matrix(validation, codes),
+                                                 settings["mention_threshold_candidates"], settings["mention_threshold"])
+    else:
+        thresholds = np.full(len(codes), settings["mention_threshold"], dtype=float)
+    probabilities = bertimbau.mention_probabilities(mention_model, tokenizer, target["review"].tolist(), settings, device)
+    mentioned = probabilities > thresholds
     del model, mention_model
     _free_memory(device)
 
@@ -102,13 +118,17 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
         "validation_games": sorted(int(appid) for appid in validation["appid"].unique()),
         "fit_polarity_pairs": len(fit_pairs), "validation_polarity_pairs": len(validation_pairs),
         "predicted_reviews": len(target), "predicted_mentions": int(mentioned.sum()),
-        "mention": {"best_epoch": mention_epoch, "history": mention_history},
+        "mention": {"best_epoch": mention_epoch, "history": mention_history,
+                    "thresholds": {code: round(float(t), 2) for code, t in zip(codes, thresholds)}},
         "polarity": {"best_epoch": polarity_epoch, "history": polarity_history},
         "device": device,
     }
     timestamp = (now or datetime.now(timezone.utc)).strftime(snapshots.SNAPSHOT_TIME_FORMAT)
     with snapshots.create_snapshot_dir(results_dir / "bertimbau", timestamp) as output_dir:
         snapshots.write_table(predictions.reset_index(), output_dir, "predictions")
+        snapshots.write_table(pd.DataFrame(probabilities, index=target.index,
+                                           columns=[f"probability_{code}" for code in codes]).reset_index(),
+                              output_dir, "mention_probabilities")
         snapshots.write_json(results, output_dir, "metrics")
         snapshots.write_manifest(output_dir, {
             "experiment": "bertimbau",

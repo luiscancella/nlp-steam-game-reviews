@@ -1,0 +1,85 @@
+{
+  "experiment": "bertimbau",
+  "input": {
+    "processed_snapshot": "20261109-205719_v1",
+    "silver": {
+      "dir": "20261109-205719_v1/prata/llm/qwen2.5-7b_20261111-013707",
+      "files": {
+        "annotations.parquet": {
+          "bytes": 22767,
+          "sha256": "41fc88abdb97592335214088ceaecb480549099cee58923540a60400f78dabf0",
+          "rows": 1500
+        },
+        "prompt.txt": {
+          "bytes": 6897,
+          "sha256": "9dd6d93f34a456651521c9122db02ce204eba1d8b6e229c4971bd7098ab178ce"
+        },
+        "report.json": {
+          "bytes": 1736,
+          "sha256": "f16495abd61718bbe5538e461819bcad475cdcaa7f3f043b4c9749ca2b84dc6e"
+        },
+        "responses.jsonl": {
+          "bytes": 1226229,
+          "sha256": "c278fc1743258ee65565a6013f36861dbd124e44ed0453e16b0cbe78aab9e1d6"
+        }
+      }
+    }
+  },
+  "bertimbau_config": {
+    "model": "neuralmind/bert-base-portuguese-cased",
+    "model_revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+    "max_length": 256,
+    "batch_size": 16,
+    "learning_rate": 2e-05,
+    "epochs": 4,
+    "warmup_share": 0.1,
+    "validation_share": 0.15,
+    "mention_threshold": 0.5,
+    "tune_mention_threshold": true,
+    "mention_threshold_candidates": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "predict_split": "test"
+  },
+  "seed": 42,
+  "aspects_version": 2,
+  "created_at": "2026-11-13T00:20:30+00:00",
+  "code": {
+    "git_commit": "94b1a8af3f7cedc1f9f12379d62cb563b399461b",
+    "uncommitted_changes": true
+  },
+  "files": {
+    "mention_probabilities.parquet": {
+      "bytes": 530806,
+      "sha256": "fb5e43e3dcd12bd67d1b75dc7508b552c62db3879493b35243579b641dbcf1de",
+      "rows": 7720
+    },
+    "metrics.json": {
+      "bytes": 1596,
+      "sha256": "0c98f3dfafa9375a5d9c50073f3ed8e9a820c370cafc06125646b8786b78dc56"
+    },
+    "predictions.parquet": {
+      "bytes": 67819,
+      "sha256": "0f58c2d739dbd545cce34f7855409df434d81711c61b6e903ac3c4d71dbf025c",
+      "rows": 7720
+    }
+  }
+}

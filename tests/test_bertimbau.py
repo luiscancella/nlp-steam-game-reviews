@@ -15,7 +15,8 @@ WORDS = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "muito", "bug", "crash", 
          "defeitos", "custo"]
 SETTINGS = {"model": "bert/minusculo", "model_revision": "abc", "max_length": 16, "batch_size": 4,
             "learning_rate": 1e-3, "epochs": 2, "warmup_share": 0.1, "validation_share": 0.3,
-            "mention_threshold": 0.5, "predict_split": "test"}
+            "mention_threshold": 0.5, "tune_mention_threshold": True,
+            "mention_threshold_candidates": [0.1, 0.3, 0.5, 0.7, 0.9], "predict_split": "test"}
 ASPECTS_CONFIG = {"version": 2, "aspects": {
     "BUGS": {"name": "defeitos", "covers": "-", "boundaries": "-", "keywords": ["bug"]},
     "PRECO": {"name": "custo", "covers": "-", "boundaries": "-", "keywords": ["caro"]},
@@ -38,10 +39,10 @@ def test_mention_and_polarity_models_train_and_predict():
 
     model, history, best_epoch = bertimbau.fit_mention(model, tokenizer, texts, labels, texts, labels,
                                                        SETTINGS, seed=1, device="cpu")
-    predicted = bertimbau.predict_mention(model, tokenizer, ["jogo caro", "muito bug"], SETTINGS, "cpu")
+    probabilities = bertimbau.mention_probabilities(model, tokenizer, ["jogo caro", "muito bug"], SETTINGS, "cpu")
 
     assert [row["epoch"] for row in history] == [1, 2] and best_epoch in (1, 2)
-    assert predicted.shape == (2, 2) and predicted.dtype == bool
+    assert probabilities.shape == (2, 2) and ((probabilities >= 0) & (probabilities <= 1)).all()
 
     model, tokenizer = tiny(SETTINGS, 3)
     names, reviews, polarities = ["custo", "defeitos", "custo"], ["jogo caro", "muito bug", "bom preço"], \
@@ -49,6 +50,25 @@ def test_mention_and_polarity_models_train_and_predict():
     model, history, _ = bertimbau.fit_polarity(model, tokenizer, names, reviews, polarities,
                                                (names, reviews, polarities), SETTINGS, seed=1, device="cpu")
     assert set(bertimbau.predict_polarity(model, tokenizer, names, reviews, SETTINGS, "cpu")) <= set(bertimbau.POLARITIES)
+
+
+def test_thresholds_are_chosen_per_aspect_on_validation():
+    # aspecto 0: menções com probabilidade alta, ruído até 0,6 -> o limiar sobe para 0,7
+    # aspecto 1: menções com probabilidade baixa (0,2 a 0,3) -> o limiar desce para 0,1
+    # aspecto 2: nenhuma menção nos rótulos -> fica o padrão
+    probabilities = np.array([[0.9, 0.3, 0.8], [0.8, 0.2, 0.1], [0.6, 0.05, 0.9], [0.55, 0.0, 0.2]])
+    labels = np.array([[1, 1, 0], [1, 1, 0], [0, 0, 0], [0, 0, 0]])
+
+    thresholds = bertimbau.choose_thresholds(probabilities, labels, [0.1, 0.3, 0.5, 0.7, 0.9], default=0.5)
+
+    assert thresholds.tolist() == [0.7, 0.1, 0.5]
+
+
+def test_threshold_ties_stay_closest_to_default():
+    probabilities = np.array([[0.95], [0.05]])
+    labels = np.array([[1], [0]])
+
+    assert bertimbau.choose_thresholds(probabilities, labels, [0.1, 0.3, 0.5, 0.7, 0.9], 0.5).tolist() == [0.5]
 
 
 @pytest.fixture
@@ -92,6 +112,9 @@ def test_experiment_writes_test_predictions_from_silver(setup):
     assert results["fit_reviews"] + results["validation_reviews"] == 12
     assert len(results["validation_games"]) == 1                    # a validação é feita de jogos inteiros
     assert len(results["mention"]["history"]) == SETTINGS["epochs"]
+    assert set(results["mention"]["thresholds"]) == {"BUGS", "PRECO"}
+    probabilities = snapshots.read_table(output_dir, "mention_probabilities")
+    assert list(probabilities.columns) == ["recommendationid", "probability_BUGS", "probability_PRECO"]
     silver = "20261109-000000_v1/prata/llm/modelo_20261110-000000"
     assert bertimbau_experiment.latest_run(setup["results_dir"], "20261109-000000_v1", silver) == output_dir
     assert bertimbau_experiment.latest_run(setup["results_dir"], "20261109-000000_v1", "outra/prata") is None
