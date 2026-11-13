@@ -89,11 +89,13 @@ memória das próprias respostas infla o Kappa.
 
 **Situação:** implementado com os parâmetros do plano e treinado nos 1.472 rótulos prata
 (PROJETO.md D019). Na primeira execução marcou aspectos demais (3,7 por review, contra 1,8 do
-anotador) e ficou abaixo do TF-IDF no ouro. Próximos passos, em ordem:
-- limiar de menção por aspecto escolhido na validação da prata, em vez de 0,5 fixo (reportar junto
-  com a execução de limiar fixo, porque a ideia veio depois de ver o ouro);
-- mais épocas: o F1 de menção na validação ainda subia na 4ª;
-- prata maior (as 3.000 do plano) e validação com rótulo humano, se o piloto for anotado.
+anotador) e ficou abaixo do TF-IDF no ouro. O limiar por aspecto, escolhido na validação da prata,
+não mudou o F1 (0,464 × 0,464 nas mesmas probabilidades): o modelo aprende a densidade de menções
+do LLM (2,3 a 2,5 por review), maior que a do anotador. Próximos passos, em ordem:
+- rótulos de treino mais próximos do humano: anotar o piloto (100 reviews da validação) e usá-lo
+  para escolher época e limiares, ou ajustar o prompt do LLM para marcar só menções explícitas;
+- prata maior (as 3.000 do plano);
+- mais épocas: o F1 de menção na validação ainda subia na 4ª.
 
 ## Sumarização por jogo (camada 3)
 

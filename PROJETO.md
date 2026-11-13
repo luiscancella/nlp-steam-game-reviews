@@ -756,10 +756,30 @@ quando houver mais reviews do ouro anotadas (12/11/2026).
   outra revisão (`refs/pr/5`), sem usá-la; o cache foi limpo e a carga passou a usar
   `use_safetensors=False`.
 
+**Segunda execução: limiar por aspecto (`results/bertimbau/20261113-002030`, aprovada pelo autor):**
+- O limiar de menção de cada aspecto passou a ser escolhido na validação da prata (o maior F1
+  entre 0,05 e 0,95; empate fica com o mais próximo de 0,5), nunca no ouro. A ideia veio depois de
+  ver a primeira execução no ouro, por isso as duas ficam reportadas. As probabilidades do teste
+  passaram a ser gravadas, para estudar limiares sem treinar de novo.
+- Limiares escolhidos entre 0,45 (COMUNIDADE) e 0,75 (NARRATIVA, BUGS).
+- O treino não é idêntico ao da primeira execução (o MPS não é determinístico: F1 de validação
+  por época um pouco diferente). Para isolar o efeito do limiar, as duas regras foram comparadas
+  nas mesmas probabilidades: F1 macro de menção no ouro 0,464 com limiar fixo e 0,464 por aspecto.
+  A precisão sobe (0,36 → 0,41) e a revocação cai (0,74 → 0,62); menções por review no ouro
+  4,2 → 3,2, contra 1,9 do anotador. No `aspects` (`results/aspects/20261113-002051`): **0,46**.
+- O limite parece estar na prata: o LLM marca 2,3 aspectos por review na prata e 2,5 no ouro,
+  contra 1,9 do anotador, e o BERTimbau aprende essa densidade; limiares escolhidos contra os
+  rótulos do LLM a reproduzem. O teto do modelo treinado na prata é a concordância LLM × humano
+  (Kappa 0,48).
+- O download em segundo plano da conversão para safetensors continuou com `use_safetensors=False`:
+  ele vem de uma thread que o transformers abre ao carregar um `.bin`. A carga passou a definir
+  `DISABLE_SAFETENSORS_CONVERSION`; os pesos usados nas duas execuções são os do `pytorch_model.bin`
+  da revisão fixa (o carregamento pelo PR só ocorre na revisão `main`).
+
 **Consequência:**
-O resultado fica registrado como está, sem ajuste olhando o ouro. Escolher o limiar de cada
-aspecto na validação da prata é o ajuste natural, mas a ideia veio depois de ver o resultado no
-ouro: se for feito, as duas execuções devem ser reportadas.
+O BERTimbau fica como a quarta abordagem do `aspects`, com a execução mais recente (limiar por
+aspecto). Melhorar o modelo depende de rótulos de treino mais próximos do humano, não de ajuste de
+limiar (docs/trabalhos_futuros.md).
 
 **Estado:**
 Válida.
