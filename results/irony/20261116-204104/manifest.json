@@ -1,0 +1,58 @@
+{
+  "experiment": "irony",
+  "input": {
+    "processed_snapshot": "20261109-205719_v1",
+    "sentiment_scores": {
+      "dir": "20261109-205719_v1/sentiment_pysentimiento-bertweet-pt-sentiment_test",
+      "files": {
+        "scores.parquet": {
+          "bytes": 172372,
+          "sha256": "8a11877f643eae0a41eb3032516e2a8b9863f29391dd9182608c73b0a55b12e4",
+          "rows": 7720
+        }
+      }
+    },
+    "sentiment_baseline": {
+      "dir": "sentiment_baseline/20261110-210452",
+      "files": {
+        "metrics.json": {
+          "bytes": 8125,
+          "sha256": "f6462972c98919384c7604ddeeaae5cbdaf99de3989ee08606e3b1f61757df97"
+        },
+        "predictions.parquet": {
+          "bytes": 53255,
+          "sha256": "3e4a0cdd8b59c367e1a9cf13da943c7bb1be8bba31bafeed0cfe5ab3f3a7c4c7",
+          "rows": 7720
+        },
+        "top_terms.json": {
+          "bytes": 3093,
+          "sha256": "667179d032d97432b5431cfc280d1feb82d7c508b62c343709e9caaf5851da48"
+        }
+      }
+    },
+    "gold_import": "20261109-205719_v1/ouro/imports/20261116-204053"
+  },
+  "irony_config": {
+    "sentiment_model": "pysentimiento/bertweet-pt-sentiment",
+    "model_revision": "726612815d49447cbfe3f55bbfc2993c1f5fad10",
+    "max_length": 128,
+    "batch_size": 32,
+    "split": "test"
+  },
+  "created_at": "2026-11-16T20:41:04+00:00",
+  "code": {
+    "git_commit": "0518029e92d0a5ce5189f980f44e3357e406aaaa",
+    "uncommitted_changes": true
+  },
+  "files": {
+    "metrics.json": {
+      "bytes": 6583,
+      "sha256": "5e14b3a922a3ff60def117ef766dbf985f722307cc29ba8f65d0fada958c0fd5"
+    },
+    "predictions.parquet": {
+      "bytes": 192470,
+      "sha256": "1b386d505ff4ef5d7fc975641867efcf91e4be88db83bd9ef85770c1f6fdbb60",
+      "rows": 7720
+    }
+  }
+}
