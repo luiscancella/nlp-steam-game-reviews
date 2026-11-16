@@ -717,8 +717,13 @@ na amostra, sem anotação, e o LLM já as rotulou (os rótulos do LLM nas 500 f
 - O piloto (100 reviews da validação) não foi anotado. Serviu só para ajustar o prompt do LLM
   (D017); o guia não foi calibrado num piloto humano antes do ouro.
 
+**Atualização (16/11/2026):**
+O autor continuou anotando depois da entrega: os resultados passaram a usar a importação
+`ouro/imports/20261116-204053`, com 399 reviews (O005). As regras desta decisão continuam valendo
+(resultados na importação mais recente, palavras-chave reportadas no ouro inteiro com a limitação).
+
 **Estado:**
-Válida.
+Válida, com o ouro atualizado (O005).
 
 ### Decisão D019 — BERTimbau treinado na prata, avaliado no ouro sem novo treino
 
@@ -948,3 +953,35 @@ revista pelo autor ou pelos anotadores; os tópicos completos, com exemplos, est
 **Estado:**
 Válida.
 
+
+### Observação O005 — Resultados com 399 reviews do ouro e queda da ironia marcada (16/11/2026)
+
+**Contexto:**
+Importação `ouro/imports/20261116-204053`: 399 de 500 reviews anotadas, sem problemas. São as
+tarefas 1 a 400, menos a 398 (`188771852`), pulada. 41% vieram de cotas (palavras-chave ou votos
+de engraçada), como na amostra. Execuções: `results/irony/20261116-204104` e
+`results/aspects/20261116-204109`; o BERTimbau não foi treinado de novo (D019).
+
+**Observação:**
+- Ironia (parte B): 23 irônicas, 19 recomendadas e 4 negativas. Quando o modelo de tweets discorda
+  do voto, 11,7% das reviews são irônicas; quando concorda, 4,3% (2,7 vezes; com 100 reviews eram
+  29% × 10%). Acurácia nas irônicas × não irônicas: tweets 0,61 × 0,82; domínio 0,83 × 0,89.
+- Aspectos (F1 macro de menção): palavras-chave 0,71, LLM 0,55, TF-IDF na prata 0,46, BERTimbau
+  na prata 0,46. A ordem é a mesma das 100 primeiras. Menções por review: anotador 1,67, LLM 2,5,
+  TF-IDF 2,86, BERTimbau 3,47. Kappa LLM × humano: 0,46 na menção, 0,22 na ironia. Todo aspecto
+  tem agora pelo menos 24 menções humanas (antes, LOCALIZACAO tinha 5).
+- **Queda da ironia ao longo da anotação.** Por bloco de 100 tarefas (a amostra é embaralhada, então
+  os blocos deveriam ser parecidos): irônicas 13, 5, 4 e 1; reviews sem aspecto 24, 22, 29 e 35;
+  menções por review 1,87, 1,80, 1,52 e 1,51. A diferença na ironia entre as 100 primeiras e as 299
+  seguintes não parece acaso (teste exato de Fisher, p = 0,0009); a de reviews sem aspecto é menor
+  (p = 0,09). Os votos de engraçada no bloco não explicam a queda (a cota de engraçadas é maior no
+  último bloco). As 100 primeiras foram anotadas em 10/11 e as demais entre 13/11 e 16/11.
+
+**Conclusão:**
+O critério de ironia (e, em menor grau, o de menção) mudou durante a anotação: ou as primeiras
+reviews foram marcadas com critério mais largo, ou as últimas com critério mais estrito. É o sinal
+"viés de ordem" previsto em docs/trabalhos_futuros.md. Os resultados de aspectos são estáveis entre
+100 e 399 reviews; os de ironia dependem do critério e devem ser lidos com essa ressalva.
+
+**Estado:**
+Aberta: falta decidir se as marcações de ironia serão revistas.

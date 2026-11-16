@@ -118,10 +118,10 @@ biblioteca `emoji`, que não foi instalada (D017). Repetir o experimento de iron
 conversão (ou com o pré-processamento da biblioteca pysentimiento) e ver se a discordância muda.
 
 
-## Completar o conjunto ouro (400 reviews não anotadas)
+## Completar o conjunto ouro
 
-**Situação:** o ouro previa 500 reviews do teste; os resultados da entrega usam só as 100 primeiras
-anotadas (PROJETO.md D018). A decisão foi por tempo, na véspera da entrega, não por um critério
+**Situação:** o ouro previa 500 reviews do teste; os resultados da entrega usaram só as 100 primeiras
+anotadas (PROJETO.md D018), e o autor continuou anotando depois (399 em 16/11/2026). A decisão foi por tempo, na véspera da entrega, não por um critério
 estatístico. As outras 400 continuam na amostra `ouro` e no mesmo projeto do Label Studio.
 
 **Por que 100 é pouco:**
@@ -146,9 +146,22 @@ estatístico. As outras 400 continuam na amostra `ouro` e no mesmo projeto do La
   aprendido (por exemplo, a regra de DLC foi decidida durante a anotação). Discordâncias
   concentradas nas primeiras tarefas apontam para isso.
 
+**Atualização (16/11/2026, PROJETO.md O005):** o ouro chegou a 399 reviews. O que os sinais acima
+mostraram:
+- **Confirmado: viés de ordem na ironia.** Irônicas por bloco de 100 tarefas: 13, 5, 4 e 1
+  (p = 0,0009 entre as 100 primeiras e as seguintes); reviews sem aspecto também sobem (24 → 35). O
+  critério de ironia mudou durante a anotação.
+- **Não confirmado nos aspectos:** a ordem das abordagens é a mesma com 100 e com 399 reviews, e o
+  aspecto mais raro tem agora 24 menções. Palavras-chave continuam favorecidas (41% do ouro de
+  cotas).
+
+**Próximos passos para a ironia:** reler, sem olhar as respostas anteriores, as reviews das 100
+primeiras tarefas (ou todas as 23 irônicas e uma amostra das não irônicas) com um critério escrito
+no guia; ou reportar a parte B separando as 100 primeiras das demais.
+
 **Como completar depois:**
-- Continuar no mesmo projeto do Label Studio a partir da tarefa 101, sem olhar os rótulos do LLM
-  (`data/annotations/<snapshot>/ouro/llm/`).
+- Continuar no mesmo projeto do Label Studio, sem olhar os rótulos do LLM
+  (`data/annotations/<snapshot>/ouro/llm/`). Faltam 101 tarefas, incluindo a 398, que ficou pulada.
 - Exportar o projeto inteiro e importar com `annotation-import --stage ouro`; rodar de novo
   `irony` e `aspects`. A importação anterior continua guardada, então dá para comparar os
   resultados com 100 e com 500.
