@@ -719,7 +719,8 @@ na amostra, sem anotação, e o LLM já as rotulou (os rótulos do LLM nas 500 f
 
 **Atualização (16/11/2026):**
 O autor continuou anotando depois da entrega: os resultados passaram a usar a importação
-`ouro/imports/20261116-204053`, com 399 reviews (O005). As regras desta decisão continuam valendo
+`ouro/imports/20261116-204053`, com 399 reviews, e depois a `ouro/imports/20261116-214808`, com 400
+reviews e marcações revistas (O005). As regras desta decisão continuam valendo
 (resultados na importação mais recente, palavras-chave reportadas no ouro inteiro com a limitação).
 
 **Estado:**
@@ -983,5 +984,23 @@ reviews foram marcadas com critério mais largo, ou as últimas com critério ma
 "viés de ordem" previsto em docs/trabalhos_futuros.md. Os resultados de aspectos são estáveis entre
 100 e 399 reviews; os de ironia dependem do critério e devem ser lidos com essa ressalva.
 
+**Revisão do autor (importação `ouro/imports/20261116-214808`, 16/11/2026):**
+- Depois de saber da queda, o autor revisou marcações no Label Studio e anotou a tarefa 398: 400
+  reviews, 30 marcações mudaram em 25 reviews. Ironia: 15 mudanças (11 marcadas, 4 desmarcadas),
+  de 23 para 27 irônicas (20 recomendadas, 7 negativas). Aspectos: 15 mudanças, quase todas de
+  polaridade (POS → NEG em 8). Os rótulos do LLM não foram consultados.
+- Irônicas por bloco de 100 tarefas: 10, 9, 4 e 4 (antes 13, 5, 4 e 1). 100 primeiras × demais:
+  p = 0,17; primeira metade × segunda: 19 × 8, p = 0,04. Reviews sem aspecto continuam subindo
+  (24, 22, 29, 35; p = 0,06 entre as metades).
+- Execuções: `results/irony/20261116-214840` e `results/aspects/20261116-214845`.
+  - Ironia: quando o modelo de tweets discorda do voto, 14,3% das reviews são irônicas; quando
+    concorda, 5,0% (2,9 vezes). Acurácia irônicas × não irônicas: tweets 0,59 × 0,82 (9 das 20
+    irônicas recomendadas lidas como negativas); domínio 0,81 × 0,89.
+  - Aspectos (F1 macro de menção): palavras-chave 0,71, LLM 0,54, TF-IDF 0,46, BERTimbau 0,46.
+    Kappa LLM × humano: 0,46 na menção, 0,26 na ironia. Menções por review: anotador 1,7, LLM 2,5,
+    TF-IDF 2,9, BERTimbau 3,5.
+
 **Estado:**
-Aberta: falta decidir se as marcações de ironia serão revistas.
+Parcialmente resolvida: a revisão reduziu a diferença entre o início e o fim da anotação, mas a
+segunda metade ainda tem menos ironia marcada que a primeira. Os resultados de ironia seguem com
+essa ressalva.

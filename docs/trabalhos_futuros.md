@@ -150,14 +150,16 @@ estatístico. As outras 400 continuam na amostra `ouro` e no mesmo projeto do La
 mostraram:
 - **Confirmado: viés de ordem na ironia.** Irônicas por bloco de 100 tarefas: 13, 5, 4 e 1
   (p = 0,0009 entre as 100 primeiras e as seguintes); reviews sem aspecto também sobem (24 → 35). O
-  critério de ironia mudou durante a anotação.
-- **Não confirmado nos aspectos:** a ordem das abordagens é a mesma com 100 e com 399 reviews, e o
-  aspecto mais raro tem agora 24 menções. Palavras-chave continuam favorecidas (41% do ouro de
+  critério de ironia mudou durante a anotação. O autor revisou as marcações no mesmo dia (400
+  reviews, 27 irônicas): por bloco ficaram 10, 9, 4 e 4, e a diferença entre as metades ainda
+  aparece (19 × 8, p = 0,04).
+- **Não confirmado nos aspectos:** a ordem das abordagens é a mesma com 100 e com 400 reviews, e o
+  aspecto mais raro tem agora 25 menções. Palavras-chave continuam favorecidas (40% do ouro de
   cotas).
 
-**Próximos passos para a ironia:** reler, sem olhar as respostas anteriores, as reviews das 100
-primeiras tarefas (ou todas as 23 irônicas e uma amostra das não irônicas) com um critério escrito
-no guia; ou reportar a parte B separando as 100 primeiras das demais.
+**Próximos passos para a ironia:** escrever no guia um critério de ironia com exemplos reais e
+reler às cegas uma amostra das duas metades (sem ver as marcações anteriores), medindo a
+concordância com a marcação original; ou reportar a parte B separando as metades.
 
 **Como completar depois:**
 - Continuar no mesmo projeto do Label Studio, sem olhar os rótulos do LLM
