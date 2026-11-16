@@ -14,7 +14,8 @@ ASPECTS_CONFIG = {"version": 2, "aspects": {
 CONFIG = {
     "seed": 42, "max_words": 300, "quota_share": 0.4, "quota_aspects": ["BUGS"], "quota_funny_votes": True,
     "stages": {"piloto": {"split": "validation", "size": 10}, "ouro": {"split": "test", "size": 20},
-               "reanotacao": {"source_stage": "ouro", "size": 5}},
+               "reanotacao": {"source_stage": "ouro", "size": 5},
+               "outra": {"split": "test", "size": 15, "exclude_stages": ["ouro"]}},
 }
 
 
@@ -152,3 +153,27 @@ def test_unknown_stage_and_missing_import_are_reported(directories):
     with pytest.raises(FileNotFoundError, match="annotation-import"):
         workflow.agreement(ASPECTS_CONFIG, "ouro", "reanotacao", processed_dir=directories["processed_dir"],
                            annotations_dir=directories["annotations_dir"], results_dir=directories["results_dir"])
+
+
+def test_excluded_stages_stay_out_of_the_new_sample(directories):
+    gold = set(snapshots.read_table(create("ouro", directories), "sample")["recommendationid"])
+
+    other = set(snapshots.read_table(create("outra", directories), "sample")["recommendationid"])
+
+    assert len(other) == 15 and not other & gold          # 40 do teste: 20 no ouro, 15 dos 20 restantes
+
+
+def test_silver_labels_join_stages_and_reject_repeated_reviews(directories):
+    for stage, ids in (("ouro", ["1", "2"]), ("outra", ["3"])):
+        create(stage, directories)
+        stage_dir = directories["annotations_dir"] / "20261109-000000_v1" / stage
+        with snapshots.create_snapshot_dir(stage_dir / "llm", "modelo_20261110-000000") as output_dir:
+            snapshots.write_table(pd.DataFrame({"recommendationid": ids, "irony": False}), output_dir, "annotations")
+            snapshots.write_manifest(output_dir, {"layer": "annotations"})
+    arguments = (directories["processed_dir"], directories["annotations_dir"])
+
+    labels, sources = workflow.silver_labels(["ouro", "outra"], None, *arguments)
+
+    assert sorted(labels["recommendationid"]) == ["1", "2", "3"] and [s.parent.parent.name for s in sources] == ["ouro", "outra"]
+    with pytest.raises(ValueError, match="mais de uma etapa"):
+        workflow.silver_labels(["ouro", "ouro"], None, *arguments)

@@ -2,8 +2,9 @@
 
 O que faz:
     - create_sample: monta a amostra de uma etapa do configs/annotation.yaml
-      (piloto, ouro ou reanotacao) a partir do snapshot processado, usando
-      sampling, e grava os arquivos para o Label Studio.
+      (piloto, ouro, reanotacao, prata...) a partir do snapshot processado, usando
+      sampling, e grava os arquivos para o Label Studio. Com `exclude_stages`, as
+      reviews das etapas indicadas ficam de fora do sorteio.
     - import_annotations: lê a exportação JSON do Label Studio, confere com a
       amostra da etapa e grava as anotações em formato tabular. A exportação é
       guardada exatamente como recebida.
@@ -12,6 +13,8 @@ O que faz:
     - label_with_llm: rotula a amostra de uma etapa com o LLM local (llm_labeler),
       gravando cada resposta assim que chega; se for interrompido, continua de onde
       parou na próxima execução.
+    - silver_labels: junta os rótulos do LLM mais recentes de várias etapas (a prata
+      usada no treino).
     Não implementa a amostragem, a conversão nem o cálculo: só os coordena e grava.
 
 O que espera:
@@ -77,6 +80,11 @@ def create_sample(config: dict, aspects_config: dict, stage: str, processed_snap
     else:
         reviews = snapshots.read_table(processed_snapshot_dir, "reviews")
         part = reviews[reviews["split"] == stage_config["split"]]
+        excluded = set()
+        for other in stage_config.get("exclude_stages", []):
+            other_dir = find_stage_dir(other, processed_snapshot, processed_dir, annotations_dir)
+            excluded |= set(snapshots.read_table(other_dir, "sample")["recommendationid"])
+        part = part[~part["recommendationid"].isin(excluded)]
         sample, strata = sampling.select(
             part, aspects, stage_config["size"], config["quota_share"], config["quota_aspects"],
             config["quota_funny_votes"], config["max_words"], config["seed"])
@@ -254,6 +262,19 @@ def _stage_config(config: dict, stage: str) -> dict:
     if stage not in config["stages"]:
         raise ValueError(f"etapa {stage!r} não está em configs/annotation.yaml; etapas: {sorted(config['stages'])}")
     return config["stages"][stage]
+
+
+def silver_labels(stages: list[str], processed_snapshot: str | None, processed_dir: Path,
+                  annotations_dir: Path) -> tuple[pd.DataFrame, list[Path]]:
+    """Rótulos do LLM mais recentes de cada etapa, juntos. Erro se alguma review se repetir."""
+    directories = [latest_llm_labels(find_stage_dir(stage, processed_snapshot, processed_dir, annotations_dir))
+                   for stage in stages]
+    labels = pd.concat([snapshots.read_table(directory, "annotations") for directory in directories],
+                       ignore_index=True)
+    repeated = labels["recommendationid"][labels["recommendationid"].duplicated()]
+    if len(repeated):
+        raise ValueError(f"reviews em mais de uma etapa da prata: {repeated.head().tolist()}")
+    return labels, directories
 
 
 def find_stage_dir(stage: str, processed_snapshot: str | None, processed_dir: Path, annotations_dir: Path) -> Path:

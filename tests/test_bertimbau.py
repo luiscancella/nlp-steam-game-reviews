@@ -100,7 +100,7 @@ def setup(tmp_path):
 
 
 def test_experiment_writes_test_predictions_from_silver(setup):
-    output_dir = bertimbau_experiment.run({"seed": 42, "bertimbau": SETTINGS}, ASPECTS_CONFIG, load=tiny,
+    output_dir = bertimbau_experiment.run({"seed": 42, "silver_stages": ["prata"], "bertimbau": SETTINGS}, ASPECTS_CONFIG, load=tiny,
                                           device="cpu", now=datetime(2026, 11, 12, tzinfo=timezone.utc), **setup)
 
     predictions = snapshots.read_table(output_dir, "predictions")
@@ -116,5 +116,5 @@ def test_experiment_writes_test_predictions_from_silver(setup):
     probabilities = snapshots.read_table(output_dir, "mention_probabilities")
     assert list(probabilities.columns) == ["recommendationid", "probability_BUGS", "probability_PRECO"]
     silver = "20261109-000000_v1/prata/llm/modelo_20261110-000000"
-    assert bertimbau_experiment.latest_run(setup["results_dir"], "20261109-000000_v1", silver) == output_dir
-    assert bertimbau_experiment.latest_run(setup["results_dir"], "20261109-000000_v1", "outra/prata") is None
+    assert bertimbau_experiment.latest_run(setup["results_dir"], "20261109-000000_v1", [silver]) == output_dir
+    assert bertimbau_experiment.latest_run(setup["results_dir"], "20261109-000000_v1", [silver, "outra/prata"]) is None

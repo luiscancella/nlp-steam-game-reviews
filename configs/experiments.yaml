@@ -5,6 +5,9 @@
 # Seed de todos os modelos com aleatoriedade.
 seed: 42
 
+# Etapas de rótulos prata (LLM) usadas juntas para treinar os modelos de aspecto (D020).
+silver_stages: [prata, prata_extra]
+
 # Conjuntos de features. Cada um é gravado em data/features/<snapshot processado>/<nome>/
 # e nunca sobrescrito: para mudar parâmetros, crie um conjunto com outro nome.
 # O vocabulário e os pesos IDF são ajustados só no treino e aplicados às outras partes.

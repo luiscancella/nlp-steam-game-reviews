@@ -1,8 +1,8 @@
 """BERTimbau treinado nos rótulos prata: previsões de aspecto e polaridade.
 
 O que faz:
-    - lê os rótulos prata mais recentes (llm-label na etapa `prata`, do treino) e
-      descarta as reviews em que o LLM falhou;
+    - lê os rótulos prata mais recentes de cada etapa de `silver_stages` (llm-label,
+      do treino), juntos, e descarta as reviews em que o LLM falhou;
     - separa uma parte dos jogos da prata (`validation_share`, por jogo) para escolher
       a melhor época, porque não há rótulo humano de aspecto fora do teste;
     - faz o fine-tuning do modelo de menção e depois o de polaridade
@@ -70,9 +70,8 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
     processed_snapshot_dir = snapshots.resolve_snapshot_dir(processed_dir, processed_snapshot)
     snapshots.verify_snapshot(processed_snapshot_dir)
     reviews = snapshots.read_table(processed_snapshot_dir, "reviews").set_index("recommendationid")
-    silver_dir = annotation_workflow.latest_llm_labels(
-        annotation_workflow.find_stage_dir("prata", processed_snapshot, processed_dir, annotations_dir))
-    silver = snapshots.read_table(silver_dir, "annotations")
+    silver, silver_dirs = annotation_workflow.silver_labels(config["silver_stages"], processed_snapshot,
+                                                            processed_dir, annotations_dir)
     silver = silver[silver["irony"].notna()].join(reviews[["review", "appid"]], on="recommendationid")
     fit, validation = split_by_game(silver, settings["validation_share"], seed)
     target = reviews[reviews["split"] == settings["predict_split"]]
@@ -133,8 +132,9 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
         snapshots.write_manifest(output_dir, {
             "experiment": "bertimbau",
             "input": {"processed_snapshot": processed_snapshot_dir.name,
-                      "silver": {"dir": str(silver_dir.relative_to(annotations_dir)),
-                                 "files": snapshots.read_manifest(silver_dir)["files"]}},
+                      "silver": [{"dir": str(directory.relative_to(annotations_dir)),
+                                  "files": snapshots.read_manifest(directory)["files"]}
+                                 for directory in silver_dirs]},
             "bertimbau_config": settings,
             "seed": seed,
             "aspects_version": aspects_config["version"],
@@ -158,11 +158,15 @@ def polarity_pairs(labels: pd.DataFrame, codes: list[str], names: dict) -> pd.Da
     return pd.DataFrame(pairs, columns=["aspect_name", "review", "label"])
 
 
-def latest_run(results_dir: Path, processed_snapshot: str, silver_dir: str) -> Path | None:
+def latest_run(results_dir: Path, processed_snapshot: str, silver_dirs: list[str]) -> Path | None:
     """Execução mais recente feita com o mesmo snapshot processado e os mesmos rótulos prata."""
+    def silver_of(manifest):
+        silver = manifest["input"]["silver"]
+        return [silver["dir"]] if isinstance(silver, dict) else [item["dir"] for item in silver]   # dict: execuções antigas
+
     runs = [run for run in snapshots.list_snapshots(results_dir / "bertimbau")
             if (manifest := snapshots.read_manifest(results_dir / "bertimbau" / run))["input"]["processed_snapshot"]
-            == processed_snapshot and manifest["input"]["silver"]["dir"] == silver_dir]
+            == processed_snapshot and silver_of(manifest) == list(silver_dirs)]
     return results_dir / "bertimbau" / runs[-1] if runs else None
 
 

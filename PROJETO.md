@@ -790,6 +790,34 @@ limiar (docs/trabalhos_futuros.md).
 **Estado:**
 Válida.
 
+### Decisão D020 — Prata com 3.000 reviews: etapa `prata_extra`
+
+**Contexto:**
+O plano previa 3.000 reviews na prata, reduzidas a 1.500 (D017). O autor pediu para verificar se
+mais rótulos prata e um novo treino eram necessários e, se fossem, fazê-los (16/11/2026).
+
+**Evidência (sem usar o ouro):**
+Curva de aprendizado do TF-IDF + Regressão Logística na prata, avaliada nos mesmos 5 jogos de
+validação da D019, contra os rótulos do LLM (F1 macro de menção): 25% da prata 0,19; 50% 0,32;
+75% 0,39; 100% (1.142 reviews) 0,43. A curva ainda sobe, e o F1 de menção do BERTimbau na
+validação subia até a última época. Mais prata deve aproximar os modelos treinados do próprio LLM
+(0,54 no ouro, contra 0,46 dos modelos). Não deve passar do LLM: o teto continua sendo a
+concordância LLM × humano.
+
+**Decisão:**
+- Nova etapa `prata_extra` (`configs/annotation.yaml`): 1.500 reviews do treino, com as mesmas
+  regras de amostragem e cotas, excluindo as reviews da `prata` (`exclude_stages`). A amostra
+  original fica intacta e os 1.472 rótulos dela são reaproveitados.
+- `silver_stages: [prata, prata_extra]` em `configs/experiments.yaml`: `aspects` e `bertimbau`
+  juntam os rótulos das duas etapas (`workflow.silver_labels`, que recusa review repetida).
+- Mesmo LLM, prompt e parâmetros da prata original (`configs/annotation.yaml`, seção `llm`).
+- O BERTimbau é treinado de novo na prata combinada; a validação continua sendo de 15% dos jogos.
+  A execução anterior (prata de 1.500) continua em `results/bertimbau/`, e o `aspects` só usa uma
+  execução feita com as mesmas etapas da prata.
+
+**Estado:**
+Válida.
+
 ## Experimentos e observações
 
 ### Observação O001 — Causa do falso "histórico esgotado" na coleta antiga

@@ -12,6 +12,7 @@ ASPECTS_CONFIG = {"version": 2, "aspects": {
 }}
 CONFIG = {
     "seed": 42,
+    "silver_stages": ["prata"],
     "feature_sets": {"sentiment_tfidf": {"representation": "tfidf", "lowercase": True, "strip_accents": False,
                                          "token_pattern": r"(?u)\b\w+\b", "ngram_range": [1, 1],
                                          "min_df": 1, "max_df": 1.0}},

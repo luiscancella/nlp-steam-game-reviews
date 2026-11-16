@@ -34,6 +34,13 @@ stages:
   prata:
     split: train
     size: 1500
+  # Prata extra (D020): mais 1.500 reviews do treino pelas mesmas regras, sem repetir as da
+  # prata, para chegar às 3.000 do plano. Os experimentos usam as duas juntas
+  # (silver_stages em configs/experiments.yaml).
+  prata_extra:
+    split: train
+    size: 1500
+    exclude_stages: [prata]
 
 # LLM local (Ollama) para os rótulos prata e para a comparação no ouro (D017).
 llm:

@@ -7,8 +7,8 @@ O que faz:
         dele (configs/aspects.yaml); não prevê polaridade;
       - LLM: os rótulos do LLM local direto no ouro (os mais recentes de llm-label
         na etapa `ouro`), sem treino;
-      - TF-IDF + Regressão Logística treinada nos rótulos prata (llm-label na etapa
-        `prata`, do treino): por aspecto, um classificador de menção e, nas reviews
+      - TF-IDF + Regressão Logística treinada nos rótulos prata (llm-label nas etapas
+        de `silver_stages`, do treino): por aspecto, um classificador de menção e, nas reviews
         com o aspecto, um de polaridade. Aspecto com menos de `min_examples` reviews
         na prata fica sem previsão; polaridade com classes raras usa a mais comum;
       - BERTimbau treinado na mesma prata (experimento `bertimbau`), quando há uma
@@ -62,10 +62,11 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
     codes = list(aspects)
     processed_snapshot_dir = snapshots.resolve_snapshot_dir(processed_dir, processed_snapshot)
     gold_dir = annotation_workflow.find_stage_dir("ouro", processed_snapshot, processed_dir, annotations_dir)
-    silver_dir = annotation_workflow.find_stage_dir("prata", processed_snapshot, processed_dir, annotations_dir)
     inputs = {"human": annotation_workflow.latest_import(gold_dir),
-              "llm": annotation_workflow.latest_llm_labels(gold_dir),
-              "silver": annotation_workflow.latest_llm_labels(silver_dir)}
+              "llm": annotation_workflow.latest_llm_labels(gold_dir)}
+    silver, silver_dirs = annotation_workflow.silver_labels(config["silver_stages"], processed_snapshot,
+                                                            processed_dir, annotations_dir)
+    silver_names = [str(directory.relative_to(annotations_dir)) for directory in silver_dirs]
 
     human = snapshots.read_table(inputs["human"], "annotations")
     # reviews com aspecto marcado sem polaridade ficam de fora (a importação já as aponta como problema)
@@ -76,12 +77,10 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
     predictions = {"keywords": keyword_predictions(reviews.loc[gold_ids, "review"], aspects),
                    "llm": snapshots.read_table(inputs["llm"], "annotations").set_index("recommendationid").loc[gold_ids]}
     feature_dir = feature_sets.ensure(config, settings["features"], processed_snapshot_dir, features_dir, root)
-    silver = snapshots.read_table(inputs["silver"], "annotations")
     silver = silver[silver["irony"].notna()]           # descarta reviews em que o LLM falhou
     predictions["tfidf_silver"], training = silver_model_predictions(
         feature_dir, silver, gold_ids, codes, settings)
-    bertimbau_dir = bertimbau_experiment.latest_run(results_dir, processed_snapshot_dir.name,
-                                                    str(inputs["silver"].relative_to(annotations_dir)))
+    bertimbau_dir = bertimbau_experiment.latest_run(results_dir, processed_snapshot_dir.name, silver_names)
     if bertimbau_dir is not None:
         predictions["bertimbau_silver"] = (snapshots.read_table(bertimbau_dir, "predictions")
                                            .set_index("recommendationid").loc[gold_ids])
@@ -112,6 +111,8 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
             "experiment": "aspects",
             "input": {name: {"dir": str(path.relative_to(annotations_dir)),
                              "files": snapshots.read_manifest(path)["files"]} for name, path in inputs.items()},
+            "silver": [{"dir": name, "files": snapshots.read_manifest(directory)["files"]}
+                       for name, directory in zip(silver_names, silver_dirs)],
             "bertimbau": ({"dir": str(bertimbau_dir.relative_to(results_dir)),
                            "files": snapshots.read_manifest(bertimbau_dir)["files"]}
                           if bertimbau_dir is not None else None),
