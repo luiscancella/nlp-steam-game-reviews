@@ -1,0 +1,304 @@
+{
+  "part_a": {
+    "reviews": 7720,
+    "out_of_domain_three_classes": {
+      "positiva": 4491,
+      "negativa": 2151,
+      "neutra": 1078
+    },
+    "out_of_domain_vs_voted_up": {
+      "negativa": {
+        "negativa": 1508,
+        "neutra": 258,
+        "positiva": 166
+      },
+      "positiva": {
+        "negativa": 643,
+        "neutra": 820,
+        "positiva": 4325
+      }
+    },
+    "out_of_domain": {
+      "examples": 7720,
+      "accuracy": 0.8425,
+      "f1_macro": 0.8111,
+      "per_class": {
+        "negativa": {
+          "precision": 0.6356,
+          "recall": 0.8685,
+          "f1": 0.734,
+          "support": 1932
+        },
+        "positiva": {
+          "precision": 0.95,
+          "recall": 0.8338,
+          "f1": 0.8881,
+          "support": 5788
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "negativa",
+          "positiva"
+        ],
+        "rows_true_columns_predicted": [
+          [
+            1678,
+            254
+          ],
+          [
+            962,
+            4826
+          ]
+        ]
+      }
+    },
+    "in_domain": {
+      "examples": 7720,
+      "accuracy": 0.9,
+      "f1_macro": 0.8673,
+      "per_class": {
+        "negativa": {
+          "precision": 0.7968,
+          "recall": 0.8059,
+          "f1": 0.8013,
+          "support": 1932
+        },
+        "positiva": {
+          "precision": 0.935,
+          "recall": 0.9314,
+          "f1": 0.9332,
+          "support": 5788
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "negativa",
+          "positiva"
+        ],
+        "rows_true_columns_predicted": [
+          [
+            1557,
+            375
+          ],
+          [
+            397,
+            5391
+          ]
+        ]
+      }
+    },
+    "disagreement": {
+      "out_of_domain": 0.1575,
+      "in_domain": 0.1,
+      "out_of_domain_positive_reviews_read_as_negative": 0.1662,
+      "out_of_domain_negative_reviews_read_as_positive": 0.1315
+    },
+    "disagreement_by_funny_votes": [
+      {
+        "funny_votes": "0",
+        "reviews": 6858,
+        "out_of_domain": 0.1483,
+        "in_domain": 0.0876
+      },
+      {
+        "funny_votes": "1",
+        "reviews": 542,
+        "out_of_domain": 0.2232,
+        "in_domain": 0.1956
+      },
+      {
+        "funny_votes": "2 a 5",
+        "reviews": 254,
+        "out_of_domain": 0.2402,
+        "in_domain": 0.2244
+      },
+      {
+        "funny_votes": "6 ou mais",
+        "reviews": 66,
+        "out_of_domain": 0.2576,
+        "in_domain": 0.1212
+      }
+    ],
+    "disagreement_by_game": [
+      {
+        "game": "Dragon's Dogma 2",
+        "reviews": 2202,
+        "out_of_domain": 0.203,
+        "in_domain": 0.1099
+      },
+      {
+        "game": "ELDEN RING",
+        "reviews": 1630,
+        "out_of_domain": 0.1331,
+        "in_domain": 0.0491
+      },
+      {
+        "game": "Hades",
+        "reviews": 1830,
+        "out_of_domain": 0.0923,
+        "in_domain": 0.0448
+      },
+      {
+        "game": "New World: Aeternum",
+        "reviews": 2058,
+        "out_of_domain": 0.1861,
+        "in_domain": 0.1788
+      }
+    ],
+    "truncated_reviews_estimate": 0.1819
+  },
+  "part_b": {
+    "annotated_reviews": 400,
+    "irony_reviews": 27,
+    "out_of_domain": {
+      "irony_share_when_disagreeing": 0.1429,
+      "irony_share_when_agreeing": 0.0495,
+      "irony_reviews": {
+        "examples": 27,
+        "accuracy": 0.5926,
+        "f1_macro": 0.5714,
+        "per_class": {
+          "negativa": {
+            "precision": 0.3571,
+            "recall": 0.7143,
+            "f1": 0.4762,
+            "support": 7
+          },
+          "positiva": {
+            "precision": 0.8462,
+            "recall": 0.55,
+            "f1": 0.6667,
+            "support": 20
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "negativa",
+            "positiva"
+          ],
+          "rows_true_columns_predicted": [
+            [
+              5,
+              2
+            ],
+            [
+              9,
+              11
+            ]
+          ]
+        }
+      },
+      "non_irony_reviews": {
+        "examples": 373,
+        "accuracy": 0.8231,
+        "f1_macro": 0.8124,
+        "per_class": {
+          "negativa": {
+            "precision": 0.6687,
+            "recall": 0.9008,
+            "f1": 0.7676,
+            "support": 121
+          },
+          "positiva": {
+            "precision": 0.9429,
+            "recall": 0.7857,
+            "f1": 0.8571,
+            "support": 252
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "negativa",
+            "positiva"
+          ],
+          "rows_true_columns_predicted": [
+            [
+              109,
+              12
+            ],
+            [
+              54,
+              198
+            ]
+          ]
+        }
+      }
+    },
+    "in_domain": {
+      "irony_share_when_disagreeing": 0.1111,
+      "irony_share_when_agreeing": 0.062,
+      "irony_reviews": {
+        "examples": 27,
+        "accuracy": 0.8148,
+        "f1_macro": 0.7146,
+        "per_class": {
+          "negativa": {
+            "precision": 0.75,
+            "recall": 0.4286,
+            "f1": 0.5455,
+            "support": 7
+          },
+          "positiva": {
+            "precision": 0.8261,
+            "recall": 0.95,
+            "f1": 0.8837,
+            "support": 20
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "negativa",
+            "positiva"
+          ],
+          "rows_true_columns_predicted": [
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              19
+            ]
+          ]
+        }
+      },
+      "non_irony_reviews": {
+        "examples": 373,
+        "accuracy": 0.8928,
+        "f1_macro": 0.8819,
+        "per_class": {
+          "negativa": {
+            "precision": 0.7914,
+            "recall": 0.9091,
+            "f1": 0.8462,
+            "support": 121
+          },
+          "positiva": {
+            "precision": 0.953,
+            "recall": 0.8849,
+            "f1": 0.9177,
+            "support": 252
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "negativa",
+            "positiva"
+          ],
+          "rows_true_columns_predicted": [
+            [
+              110,
+              11
+            ],
+            [
+              29,
+              223
+            ]
+          ]
+        }
+      }
+    },
+    "gold_import": "20261109-205719_v1/ouro/imports/20261116-214808"
+  }
+}
