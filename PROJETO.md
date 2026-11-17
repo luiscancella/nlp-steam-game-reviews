@@ -842,6 +842,39 @@ concordância LLM × humano.
 **Estado:**
 Válida.
 
+### Decisão D021 — BERTimbau com 8 épocas
+
+**Contexto:**
+Com a prata combinada (D020), o F1 de menção na validação da prata ainda subia na 4ª época
+(0,40 → 0,54), assim como na D019. O autor aprovou treinar com mais épocas (17/11/2026).
+
+**Decisão:**
+- `epochs: 8` em `configs/experiments.yaml` (seção `bertimbau`), no lugar das 4 do plano. Os demais
+  parâmetros ficam iguais; o aquecimento continua em 10% dos passos, agora de 8 épocas.
+- A melhor época continua sendo escolhida na validação da prata (os mesmos 5 jogos), contra os
+  rótulos do LLM, então épocas a mais não pioram o modelo escolhido.
+- A execução de 4 épocas (`results/bertimbau/20261117-015506`) fica guardada; o `aspects` usa a mais
+  recente feita com a mesma prata.
+
+**Observação (`results/bertimbau/20261117-195830`, MPS, ~4 h):**
+- Menção: F1 macro na validação por época 0,41; 0,48; 0,55; 0,59; 0,59; 0,59; 0,59; 0,60 (melhor
+  época 8, mas quase estável a partir da 5ª). Com 4 épocas tinha chegado a 0,54. Polaridade: 0,65 →
+  0,75 (antes 0,73).
+- No ouro (400 reviews, `results/aspects/20261117-195856`), F1 macro de menção **0,54** (antes 0,50),
+  empatado com o LLM (0,54) e acima do TF-IDF (0,50). Sobe muito em BUGS (0,51 → 0,65), LOCALIZACAO
+  (0,57 → 0,68), SUPORTE (0,47 → 0,55) e NARRATIVA (0,69 → 0,76); nos outros fica a ±0,04. Passa o
+  LLM em JOGABILIDADE, NARRATIVA, BUGS e LOCALIZACAO.
+- Acurácia média de polaridade quando o aspecto coincide: 0,84 (antes 0,83; LLM 0,88; TF-IDF 0,75).
+- Continua marcando aspectos demais: 3,3 por review, contra 1,7 do anotador (precisão média 0,45,
+  revocação 0,77).
+- O MPS não é determinístico (D019), então parte da diferença pode ser variação de treino; a
+  subida também aparece na validação da prata, que não usa o ouro.
+- Mais épocas devem ajudar pouco: a validação já estava quase estável. O BERTimbau chegou ao nível
+  do LLM que gerou seus rótulos, o teto esperado para quem treina na prata.
+
+**Estado:**
+Válida.
+
 ## Experimentos e observações
 
 ### Observação O001 — Causa do falso "histórico esgotado" na coleta antiga
@@ -1050,7 +1083,8 @@ reviews foram marcadas com critério mais largo, ou as últimas com critério ma
     irônicas recomendadas lidas como negativas); domínio 0,81 × 0,89.
   - Aspectos (F1 macro de menção): palavras-chave 0,71, LLM 0,54, TF-IDF 0,46, BERTimbau 0,46.
     Kappa LLM × humano: 0,46 na menção, 0,26 na ironia. Menções por review: anotador 1,7, LLM 2,5,
-    TF-IDF 2,9, BERTimbau 3,5. Com a prata combinada (D020), TF-IDF e BERTimbau sobem para 0,50.
+    TF-IDF 2,9, BERTimbau 3,5. Com a prata combinada (D020), TF-IDF e BERTimbau sobem para 0,50; com 8 épocas (D021),
+    o BERTimbau chega a 0,54.
 
 **Estado:**
 Parcialmente resolvida: a revisão reduziu a diferença entre o início e o fim da anotação, mas a

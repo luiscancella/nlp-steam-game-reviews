@@ -88,14 +88,14 @@ memória das próprias respostas infla o Kappa.
 ## Fine-tuning do BERTimbau
 
 **Situação:** implementado com os parâmetros do plano e treinado primeiro nos 1.472 rótulos prata
-(PROJETO.md D019), depois nos 2.951 da prata combinada (D020), que levaram o F1 de menção no ouro
-de 0,46 para 0,50, ainda abaixo do LLM (0,54). Na primeira execução marcou aspectos demais (3,7 por review, contra 1,8 do
+(PROJETO.md D019). Na primeira execução marcou aspectos demais (3,7 por review, contra 1,8 do
 anotador) e ficou abaixo do TF-IDF no ouro. O limiar por aspecto, escolhido na validação da prata,
 não mudou o F1 (0,464 × 0,464 nas mesmas probabilidades): o modelo aprende a densidade de menções
-do LLM (2,3 a 2,5 por review), maior que a do anotador. Próximos passos, em ordem:
-- rótulos de treino mais próximos do humano: anotar o piloto (100 reviews da validação) e usá-lo
-  para escolher época e limiares, ou ajustar o prompt do LLM para marcar só menções explícitas;
-- mais épocas: o F1 de menção na validação ainda subia na 4ª, também com a prata combinada.
+do LLM (2,3 a 2,5 por review), maior que a do anotador. A prata combinada de 2.951 reviews (D020)
+levou o F1 de menção no ouro de 0,46 para 0,50, e 8 épocas (D021) a 0,54, empatado com o LLM; o
+excesso de menções continua (3,3 por review). Próximo passo: rótulos de treino mais próximos do
+humano, anotando o piloto (100 reviews da validação) para escolher época e limiares, ou ajustando
+o prompt do LLM para marcar só menções explícitas.
 
 ## Sumarização por jogo (camada 3)
 
