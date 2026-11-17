@@ -87,15 +87,15 @@ memória das próprias respostas infla o Kappa.
 
 ## Fine-tuning do BERTimbau
 
-**Situação:** implementado com os parâmetros do plano e treinado nos 1.472 rótulos prata
-(PROJETO.md D019). Na primeira execução marcou aspectos demais (3,7 por review, contra 1,8 do
+**Situação:** implementado com os parâmetros do plano e treinado primeiro nos 1.472 rótulos prata
+(PROJETO.md D019), depois nos 2.951 da prata combinada (D020), que levaram o F1 de menção no ouro
+de 0,46 para 0,50, ainda abaixo do LLM (0,54). Na primeira execução marcou aspectos demais (3,7 por review, contra 1,8 do
 anotador) e ficou abaixo do TF-IDF no ouro. O limiar por aspecto, escolhido na validação da prata,
 não mudou o F1 (0,464 × 0,464 nas mesmas probabilidades): o modelo aprende a densidade de menções
 do LLM (2,3 a 2,5 por review), maior que a do anotador. Próximos passos, em ordem:
 - rótulos de treino mais próximos do humano: anotar o piloto (100 reviews da validação) e usá-lo
   para escolher época e limiares, ou ajustar o prompt do LLM para marcar só menções explícitas;
-- prata maior (as 3.000 do plano);
-- mais épocas: o F1 de menção na validação ainda subia na 4ª.
+- mais épocas: o F1 de menção na validação ainda subia na 4ª, também com a prata combinada.
 
 ## Sumarização por jogo (camada 3)
 
@@ -107,8 +107,9 @@ modelo de 7B não cabe na máquina de desenvolvimento (16 GB de RAM).
 
 ## Rótulos prata em escala e qualidade do LLM
 
-**Situação:** a prata foi reduzida para 1.500 reviews pelo prazo (D017), com Qwen2.5-7B a ~10 s
-por review. Próximos passos: as 3.000 do plano, comparar modelos maiores ou mais novos, e usar a
+**Situação:** a prata foi reduzida para 1.500 reviews pelo prazo (D017) e depois completada até as
+3.000 do plano com a etapa `prata_extra` (2.951 rótulos válidos, D020). Próximos passos: comparar
+modelos maiores ou mais novos, e usar a
 concordância LLM × humano no ouro para decidir se a prata serve para treino ou só para pré-treino.
 
 ## Pré-processamento do modelo de tweets

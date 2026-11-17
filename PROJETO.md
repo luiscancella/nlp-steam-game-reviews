@@ -815,6 +815,30 @@ concordância LLM × humano.
   A execução anterior (prata de 1.500) continua em `results/bertimbau/`, e o `aspects` só usa uma
   execução feita com as mesmas etapas da prata.
 
+**Observação (16/11/2026):**
+- Rótulos: 1.479 das 1.500 reviews da `prata_extra` (21 falharam: o modelo entrou em repetição e
+  o Ollama recusou a resposta). Prata combinada: 2.951 reviews.
+- BERTimbau (`results/bertimbau/20261117-015506`, MPS, ~2 h): 2.289 reviews no treino e 662 na
+  validação, nos mesmos 5 jogos da D019. Menção: F1 macro na validação 0,40 → 0,54 (antes 0,49),
+  ainda subindo na 4ª época. Polaridade: 0,65 → 0,73 (antes 0,72). Limiares por aspecto entre
+  0,4 (CONTEUDO) e 0,8 (NARRATIVA).
+- No ouro (400 reviews revisadas, `results/aspects/20261117-015526`), F1 macro de menção:
+
+  | Abordagem | Prata de 1.472 | Prata de 2.951 |
+  |---|---|---|
+  | Palavras-chave | 0,71 | 0,71 |
+  | LLM | 0,54 | 0,54 |
+  | TF-IDF na prata | 0,46 | **0,50** |
+  | BERTimbau na prata | 0,46 | **0,50** |
+
+  O TF-IDF melhora em 11 dos 12 aspectos; o BERTimbau em 8 (cai em CONTEUDO, 0,63 → 0,52).
+  Acurácia média de polaridade quando o aspecto coincide: TF-IDF 0,73 → 0,75, BERTimbau
+  0,80 → 0,83 (LLM 0,88).
+- O excesso de menções continua: 3,2 (TF-IDF) e 3,4 (BERTimbau) aspectos por review no ouro,
+  contra 2,5 do LLM e 1,7 do anotador.
+- A previsão se confirmou: mais prata aproximou os dois modelos do LLM (diferença de 0,08 para
+  0,04), sem passar dele. A diferença restante e a densidade de menções vêm dos rótulos do LLM.
+
 **Estado:**
 Válida.
 
@@ -1026,7 +1050,7 @@ reviews foram marcadas com critério mais largo, ou as últimas com critério ma
     irônicas recomendadas lidas como negativas); domínio 0,81 × 0,89.
   - Aspectos (F1 macro de menção): palavras-chave 0,71, LLM 0,54, TF-IDF 0,46, BERTimbau 0,46.
     Kappa LLM × humano: 0,46 na menção, 0,26 na ironia. Menções por review: anotador 1,7, LLM 2,5,
-    TF-IDF 2,9, BERTimbau 3,5.
+    TF-IDF 2,9, BERTimbau 3,5. Com a prata combinada (D020), TF-IDF e BERTimbau sobem para 0,50.
 
 **Estado:**
 Parcialmente resolvida: a revisão reduziu a diferença entre o início e o fim da anotação, mas a
