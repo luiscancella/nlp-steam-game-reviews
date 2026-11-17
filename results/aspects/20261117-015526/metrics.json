@@ -1,0 +1,1467 @@
+{
+  "annotated_reviews": 400,
+  "irony_reviews": 27,
+  "silver_reviews": 2951,
+  "silver_training": {
+    "DESEMPENHO": {
+      "mentions": 1238,
+      "polarities": {
+        "NEG": 709,
+        "NEU": 438,
+        "POS": 91
+      }
+    },
+    "JOGABILIDADE": {
+      "mentions": 574,
+      "polarities": {
+        "POS": 438,
+        "NEG": 109,
+        "NEU": 27
+      }
+    },
+    "NARRATIVA": {
+      "mentions": 428,
+      "polarities": {
+        "POS": 298,
+        "NEG": 97,
+        "NEU": 33
+      }
+    },
+    "ARTE": {
+      "mentions": 471,
+      "polarities": {
+        "POS": 399,
+        "NEG": 49,
+        "NEU": 23
+      }
+    },
+    "DIFICULDADE": {
+      "mentions": 512,
+      "polarities": {
+        "NEG": 304,
+        "NEU": 124,
+        "POS": 84
+      }
+    },
+    "CONTEUDO": {
+      "mentions": 1042,
+      "polarities": {
+        "POS": 633,
+        "NEG": 325,
+        "NEU": 84
+      }
+    },
+    "PRECO": {
+      "mentions": 678,
+      "polarities": {
+        "NEG": 270,
+        "POS": 233,
+        "NEU": 175
+      }
+    },
+    "BUGS": {
+      "mentions": 483,
+      "polarities": {
+        "NEG": 432,
+        "NEU": 41,
+        "POS": 10
+      }
+    },
+    "COMUNIDADE": {
+      "mentions": 411,
+      "polarities": {
+        "NEG": 305,
+        "POS": 82,
+        "NEU": 24
+      }
+    },
+    "MONETIZACAO": {
+      "mentions": 348,
+      "polarities": {
+        "NEG": 298,
+        "NEU": 34,
+        "POS": 16
+      }
+    },
+    "LOCALIZACAO": {
+      "mentions": 190,
+      "polarities": {
+        "NEG": 143,
+        "POS": 43,
+        "NEU": 4
+      }
+    },
+    "SUPORTE": {
+      "mentions": 443,
+      "polarities": {
+        "NEG": 347,
+        "NEU": 62,
+        "POS": 34
+      }
+    }
+  },
+  "approaches": [
+    "keywords",
+    "llm",
+    "tfidf_silver",
+    "bertimbau_silver"
+  ],
+  "keywords": {
+    "all": {
+      "reviews": 400,
+      "mention_f1_macro": 0.7074,
+      "aspects_with_human_mentions": 12,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 66,
+          "predicted_mentions": 72,
+          "mention_precision": 0.8611,
+          "mention_recall": 0.9394,
+          "mention_f1": 0.8986
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 97,
+          "predicted_mentions": 82,
+          "mention_precision": 0.7927,
+          "mention_recall": 0.6701,
+          "mention_f1": 0.7263
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 66,
+          "predicted_mentions": 74,
+          "mention_precision": 0.8108,
+          "mention_recall": 0.9091,
+          "mention_f1": 0.8571
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 70,
+          "predicted_mentions": 56,
+          "mention_precision": 0.9107,
+          "mention_recall": 0.7286,
+          "mention_f1": 0.8095
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 33,
+          "predicted_mentions": 54,
+          "mention_precision": 0.4444,
+          "mention_recall": 0.7273,
+          "mention_f1": 0.5517
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 88,
+          "predicted_mentions": 54,
+          "mention_precision": 0.7037,
+          "mention_recall": 0.4318,
+          "mention_f1": 0.5352
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 54,
+          "predicted_mentions": 70,
+          "mention_precision": 0.6,
+          "mention_recall": 0.7778,
+          "mention_f1": 0.6774
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 39,
+          "predicted_mentions": 51,
+          "mention_precision": 0.7255,
+          "mention_recall": 0.9487,
+          "mention_f1": 0.8222
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 25,
+          "predicted_mentions": 40,
+          "mention_precision": 0.4,
+          "mention_recall": 0.64,
+          "mention_f1": 0.4923
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 38,
+          "predicted_mentions": 73,
+          "mention_precision": 0.411,
+          "mention_recall": 0.7895,
+          "mention_f1": 0.5405
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 25,
+          "predicted_mentions": 31,
+          "mention_precision": 0.8065,
+          "mention_recall": 1.0,
+          "mention_f1": 0.8929
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 71,
+          "predicted_mentions": 72,
+          "mention_precision": 0.6806,
+          "mention_recall": 0.6901,
+          "mention_f1": 0.6853
+        }
+      ]
+    },
+    "irony_reviews": {
+      "reviews": 27,
+      "mention_f1_macro": 0.8,
+      "aspects_with_human_mentions": 10,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 3,
+          "predicted_mentions": 3,
+          "mention_precision": 0.6667,
+          "mention_recall": 0.6667,
+          "mention_f1": 0.6667
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 2,
+          "predicted_mentions": 1,
+          "mention_precision": 1.0,
+          "mention_recall": 0.5,
+          "mention_f1": 0.6667
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 1,
+          "predicted_mentions": 2,
+          "mention_precision": 0.5,
+          "mention_recall": 1.0,
+          "mention_f1": 0.6667
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 2,
+          "predicted_mentions": 2,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 7,
+          "predicted_mentions": 3,
+          "mention_precision": 1.0,
+          "mention_recall": 0.4286,
+          "mention_f1": 0.6
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 0,
+          "predicted_mentions": 0,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 0,
+          "predicted_mentions": 0,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 2,
+          "predicted_mentions": 2,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 1,
+          "predicted_mentions": 1,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 4,
+          "predicted_mentions": 4,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 1,
+          "predicted_mentions": 1,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 4,
+          "predicted_mentions": 1,
+          "mention_precision": 1.0,
+          "mention_recall": 0.25,
+          "mention_f1": 0.4
+        }
+      ]
+    },
+    "non_irony_reviews": {
+      "reviews": 373,
+      "mention_f1_macro": 0.7032,
+      "aspects_with_human_mentions": 12,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 63,
+          "predicted_mentions": 69,
+          "mention_precision": 0.8696,
+          "mention_recall": 0.9524,
+          "mention_f1": 0.9091
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 95,
+          "predicted_mentions": 81,
+          "mention_precision": 0.7901,
+          "mention_recall": 0.6737,
+          "mention_f1": 0.7273
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 65,
+          "predicted_mentions": 72,
+          "mention_precision": 0.8194,
+          "mention_recall": 0.9077,
+          "mention_f1": 0.8613
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 68,
+          "predicted_mentions": 54,
+          "mention_precision": 0.9074,
+          "mention_recall": 0.7206,
+          "mention_f1": 0.8033
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 26,
+          "predicted_mentions": 51,
+          "mention_precision": 0.4118,
+          "mention_recall": 0.8077,
+          "mention_f1": 0.5455
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 88,
+          "predicted_mentions": 54,
+          "mention_precision": 0.7037,
+          "mention_recall": 0.4318,
+          "mention_f1": 0.5352
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 54,
+          "predicted_mentions": 70,
+          "mention_precision": 0.6,
+          "mention_recall": 0.7778,
+          "mention_f1": 0.6774
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 37,
+          "predicted_mentions": 49,
+          "mention_precision": 0.7143,
+          "mention_recall": 0.9459,
+          "mention_f1": 0.814
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 24,
+          "predicted_mentions": 39,
+          "mention_precision": 0.3846,
+          "mention_recall": 0.625,
+          "mention_f1": 0.4762
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 34,
+          "predicted_mentions": 69,
+          "mention_precision": 0.3768,
+          "mention_recall": 0.7647,
+          "mention_f1": 0.5049
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 24,
+          "predicted_mentions": 30,
+          "mention_precision": 0.8,
+          "mention_recall": 1.0,
+          "mention_f1": 0.8889
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 67,
+          "predicted_mentions": 71,
+          "mention_precision": 0.6761,
+          "mention_recall": 0.7164,
+          "mention_f1": 0.6957
+        }
+      ]
+    }
+  },
+  "llm": {
+    "all": {
+      "reviews": 400,
+      "mention_f1_macro": 0.5429,
+      "aspects_with_human_mentions": 12,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 66,
+          "predicted_mentions": 175,
+          "mention_precision": 0.3371,
+          "mention_recall": 0.8939,
+          "mention_f1": 0.4896,
+          "both_mentioned": 59,
+          "polarity_accuracy": 0.9492,
+          "polarity_f1_macro": 0.7632
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 97,
+          "predicted_mentions": 72,
+          "mention_precision": 0.6389,
+          "mention_recall": 0.4742,
+          "mention_f1": 0.5444,
+          "both_mentioned": 46,
+          "polarity_accuracy": 0.8913,
+          "polarity_f1_macro": 0.5722
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 66,
+          "predicted_mentions": 54,
+          "mention_precision": 0.7963,
+          "mention_recall": 0.6515,
+          "mention_f1": 0.7167,
+          "both_mentioned": 43,
+          "polarity_accuracy": 0.8837,
+          "polarity_f1_macro": 0.7057
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 70,
+          "predicted_mentions": 83,
+          "mention_precision": 0.6386,
+          "mention_recall": 0.7571,
+          "mention_f1": 0.6928,
+          "both_mentioned": 53,
+          "polarity_accuracy": 0.9811,
+          "polarity_f1_macro": 0.6631
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 33,
+          "predicted_mentions": 89,
+          "mention_precision": 0.3034,
+          "mention_recall": 0.8182,
+          "mention_f1": 0.4426,
+          "both_mentioned": 27,
+          "polarity_accuracy": 0.5926,
+          "polarity_f1_macro": 0.4375
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 88,
+          "predicted_mentions": 155,
+          "mention_precision": 0.4645,
+          "mention_recall": 0.8182,
+          "mention_f1": 0.5926,
+          "both_mentioned": 72,
+          "polarity_accuracy": 0.8056,
+          "polarity_f1_macro": 0.6318
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 54,
+          "predicted_mentions": 133,
+          "mention_precision": 0.3534,
+          "mention_recall": 0.8704,
+          "mention_f1": 0.5027,
+          "both_mentioned": 47,
+          "polarity_accuracy": 0.7872,
+          "polarity_f1_macro": 0.5318
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 39,
+          "predicted_mentions": 52,
+          "mention_precision": 0.4808,
+          "mention_recall": 0.641,
+          "mention_f1": 0.5495,
+          "both_mentioned": 25,
+          "polarity_accuracy": 0.96,
+          "polarity_f1_macro": 0.4898
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 25,
+          "predicted_mentions": 27,
+          "mention_precision": 0.4815,
+          "mention_recall": 0.52,
+          "mention_f1": 0.5,
+          "both_mentioned": 13,
+          "polarity_accuracy": 0.9231,
+          "polarity_f1_macro": 0.6522
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 38,
+          "predicted_mentions": 62,
+          "mention_precision": 0.4194,
+          "mention_recall": 0.6842,
+          "mention_f1": 0.52,
+          "both_mentioned": 26,
+          "polarity_accuracy": 0.9231,
+          "polarity_f1_macro": 0.4929
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 25,
+          "predicted_mentions": 8,
+          "mention_precision": 0.75,
+          "mention_recall": 0.24,
+          "mention_f1": 0.3636,
+          "both_mentioned": 6,
+          "polarity_accuracy": 0.8333,
+          "polarity_f1_macro": 0.619
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 71,
+          "predicted_mentions": 89,
+          "mention_precision": 0.5393,
+          "mention_recall": 0.6761,
+          "mention_f1": 0.6,
+          "both_mentioned": 48,
+          "polarity_accuracy": 0.9792,
+          "polarity_f1_macro": 0.5556
+        }
+      ]
+    },
+    "irony_reviews": {
+      "reviews": 27,
+      "mention_f1_macro": 0.6381,
+      "aspects_with_human_mentions": 10,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 3,
+          "predicted_mentions": 10,
+          "mention_precision": 0.2,
+          "mention_recall": 0.6667,
+          "mention_f1": 0.3077
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 2,
+          "predicted_mentions": 2,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 1,
+          "predicted_mentions": 1,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 2,
+          "predicted_mentions": 3,
+          "mention_precision": 0.6667,
+          "mention_recall": 1.0,
+          "mention_f1": 0.8
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 7,
+          "predicted_mentions": 9,
+          "mention_precision": 0.6667,
+          "mention_recall": 0.8571,
+          "mention_f1": 0.75
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 0,
+          "predicted_mentions": 5,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 0,
+          "predicted_mentions": 3,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 2,
+          "predicted_mentions": 2,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 1,
+          "predicted_mentions": 1,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 4,
+          "predicted_mentions": 3,
+          "mention_precision": 1.0,
+          "mention_recall": 0.75,
+          "mention_f1": 0.8571
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 1,
+          "predicted_mentions": 1,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 4,
+          "predicted_mentions": 2,
+          "mention_precision": 1.0,
+          "mention_recall": 0.5,
+          "mention_f1": 0.6667
+        }
+      ]
+    },
+    "non_irony_reviews": {
+      "reviews": 373,
+      "mention_f1_macro": 0.5362,
+      "aspects_with_human_mentions": 12,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 63,
+          "predicted_mentions": 165,
+          "mention_precision": 0.3455,
+          "mention_recall": 0.9048,
+          "mention_f1": 0.5
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 95,
+          "predicted_mentions": 70,
+          "mention_precision": 0.6571,
+          "mention_recall": 0.4842,
+          "mention_f1": 0.5576
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 65,
+          "predicted_mentions": 53,
+          "mention_precision": 0.7925,
+          "mention_recall": 0.6462,
+          "mention_f1": 0.7119
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 68,
+          "predicted_mentions": 80,
+          "mention_precision": 0.6375,
+          "mention_recall": 0.75,
+          "mention_f1": 0.6892
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 26,
+          "predicted_mentions": 80,
+          "mention_precision": 0.2625,
+          "mention_recall": 0.8077,
+          "mention_f1": 0.3962
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 88,
+          "predicted_mentions": 150,
+          "mention_precision": 0.48,
+          "mention_recall": 0.8182,
+          "mention_f1": 0.605
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 54,
+          "predicted_mentions": 130,
+          "mention_precision": 0.3615,
+          "mention_recall": 0.8704,
+          "mention_f1": 0.5109
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 37,
+          "predicted_mentions": 50,
+          "mention_precision": 0.46,
+          "mention_recall": 0.6216,
+          "mention_f1": 0.5287
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 24,
+          "predicted_mentions": 26,
+          "mention_precision": 0.5,
+          "mention_recall": 0.5417,
+          "mention_f1": 0.52
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 34,
+          "predicted_mentions": 59,
+          "mention_precision": 0.3898,
+          "mention_recall": 0.6765,
+          "mention_f1": 0.4946
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 24,
+          "predicted_mentions": 7,
+          "mention_precision": 0.7143,
+          "mention_recall": 0.2083,
+          "mention_f1": 0.3226
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 67,
+          "predicted_mentions": 87,
+          "mention_precision": 0.5287,
+          "mention_recall": 0.6866,
+          "mention_f1": 0.5974
+        }
+      ]
+    }
+  },
+  "tfidf_silver": {
+    "all": {
+      "reviews": 400,
+      "mention_f1_macro": 0.4954,
+      "aspects_with_human_mentions": 12,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 66,
+          "predicted_mentions": 189,
+          "mention_precision": 0.3175,
+          "mention_recall": 0.9091,
+          "mention_f1": 0.4706,
+          "both_mentioned": 60,
+          "polarity_accuracy": 0.8,
+          "polarity_f1_macro": 0.3019
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 97,
+          "predicted_mentions": 112,
+          "mention_precision": 0.6696,
+          "mention_recall": 0.7732,
+          "mention_f1": 0.7177,
+          "both_mentioned": 75,
+          "polarity_accuracy": 0.7867,
+          "polarity_f1_macro": 0.4611
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 66,
+          "predicted_mentions": 102,
+          "mention_precision": 0.5294,
+          "mention_recall": 0.8182,
+          "mention_f1": 0.6429,
+          "both_mentioned": 54,
+          "polarity_accuracy": 0.7407,
+          "polarity_f1_macro": 0.4272
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 70,
+          "predicted_mentions": 100,
+          "mention_precision": 0.54,
+          "mention_recall": 0.7714,
+          "mention_f1": 0.6353,
+          "both_mentioned": 54,
+          "polarity_accuracy": 0.7963,
+          "polarity_f1_macro": 0.2955
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 33,
+          "predicted_mentions": 108,
+          "mention_precision": 0.1944,
+          "mention_recall": 0.6364,
+          "mention_f1": 0.2979,
+          "both_mentioned": 21,
+          "polarity_accuracy": 0.2381,
+          "polarity_f1_macro": 0.1961
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 88,
+          "predicted_mentions": 180,
+          "mention_precision": 0.4278,
+          "mention_recall": 0.875,
+          "mention_f1": 0.5746,
+          "both_mentioned": 77,
+          "polarity_accuracy": 0.6494,
+          "polarity_f1_macro": 0.4623
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 54,
+          "predicted_mentions": 154,
+          "mention_precision": 0.2532,
+          "mention_recall": 0.7222,
+          "mention_f1": 0.375,
+          "both_mentioned": 39,
+          "polarity_accuracy": 0.7179,
+          "polarity_f1_macro": 0.5821
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 39,
+          "predicted_mentions": 86,
+          "mention_precision": 0.3372,
+          "mention_recall": 0.7436,
+          "mention_f1": 0.464,
+          "both_mentioned": 29,
+          "polarity_accuracy": 0.8966,
+          "polarity_f1_macro": 0.3152
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 25,
+          "predicted_mentions": 49,
+          "mention_precision": 0.3469,
+          "mention_recall": 0.68,
+          "mention_f1": 0.4595,
+          "both_mentioned": 17,
+          "polarity_accuracy": 0.7647,
+          "polarity_f1_macro": 0.2889
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 38,
+          "predicted_mentions": 72,
+          "mention_precision": 0.3472,
+          "mention_recall": 0.6579,
+          "mention_f1": 0.4545,
+          "both_mentioned": 25,
+          "polarity_accuracy": 0.84,
+          "polarity_f1_macro": 0.4565
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 25,
+          "predicted_mentions": 9,
+          "mention_precision": 0.6667,
+          "mention_recall": 0.24,
+          "mention_f1": 0.3529,
+          "both_mentioned": 6,
+          "polarity_accuracy": 0.8333,
+          "polarity_f1_macro": 0.4545
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 71,
+          "predicted_mentions": 109,
+          "mention_precision": 0.4128,
+          "mention_recall": 0.6338,
+          "mention_f1": 0.5,
+          "both_mentioned": 45,
+          "polarity_accuracy": 0.9111,
+          "polarity_f1_macro": 0.3178
+        }
+      ]
+    },
+    "irony_reviews": {
+      "reviews": 27,
+      "mention_f1_macro": 0.5338,
+      "aspects_with_human_mentions": 10,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 3,
+          "predicted_mentions": 5,
+          "mention_precision": 0.4,
+          "mention_recall": 0.6667,
+          "mention_f1": 0.5
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 2,
+          "predicted_mentions": 2,
+          "mention_precision": 0.5,
+          "mention_recall": 0.5,
+          "mention_f1": 0.5
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 1,
+          "predicted_mentions": 3,
+          "mention_precision": 0.3333,
+          "mention_recall": 1.0,
+          "mention_f1": 0.5
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 2,
+          "predicted_mentions": 3,
+          "mention_precision": 0.6667,
+          "mention_recall": 1.0,
+          "mention_f1": 0.8
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 7,
+          "predicted_mentions": 3,
+          "mention_precision": 0.6667,
+          "mention_recall": 0.2857,
+          "mention_f1": 0.4
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 0,
+          "predicted_mentions": 8,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 0,
+          "predicted_mentions": 3,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 2,
+          "predicted_mentions": 2,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 1,
+          "predicted_mentions": 2,
+          "mention_precision": 0.5,
+          "mention_recall": 1.0,
+          "mention_f1": 0.6667
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 4,
+          "predicted_mentions": 1,
+          "mention_precision": 1.0,
+          "mention_recall": 0.25,
+          "mention_f1": 0.4
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 1,
+          "predicted_mentions": 0,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 4,
+          "predicted_mentions": 3,
+          "mention_precision": 0.6667,
+          "mention_recall": 0.5,
+          "mention_f1": 0.5714
+        }
+      ]
+    },
+    "non_irony_reviews": {
+      "reviews": 373,
+      "mention_f1_macro": 0.4955,
+      "aspects_with_human_mentions": 12,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 63,
+          "predicted_mentions": 184,
+          "mention_precision": 0.3152,
+          "mention_recall": 0.9206,
+          "mention_f1": 0.4696
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 95,
+          "predicted_mentions": 110,
+          "mention_precision": 0.6727,
+          "mention_recall": 0.7789,
+          "mention_f1": 0.722
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 65,
+          "predicted_mentions": 99,
+          "mention_precision": 0.5354,
+          "mention_recall": 0.8154,
+          "mention_f1": 0.6463
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 68,
+          "predicted_mentions": 97,
+          "mention_precision": 0.5361,
+          "mention_recall": 0.7647,
+          "mention_f1": 0.6303
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 26,
+          "predicted_mentions": 105,
+          "mention_precision": 0.181,
+          "mention_recall": 0.7308,
+          "mention_f1": 0.2901
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 88,
+          "predicted_mentions": 172,
+          "mention_precision": 0.4477,
+          "mention_recall": 0.875,
+          "mention_f1": 0.5923
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 54,
+          "predicted_mentions": 151,
+          "mention_precision": 0.2583,
+          "mention_recall": 0.7222,
+          "mention_f1": 0.3805
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 37,
+          "predicted_mentions": 84,
+          "mention_precision": 0.3214,
+          "mention_recall": 0.7297,
+          "mention_f1": 0.4463
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 24,
+          "predicted_mentions": 47,
+          "mention_precision": 0.3404,
+          "mention_recall": 0.6667,
+          "mention_f1": 0.4507
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 34,
+          "predicted_mentions": 71,
+          "mention_precision": 0.338,
+          "mention_recall": 0.7059,
+          "mention_f1": 0.4571
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 24,
+          "predicted_mentions": 9,
+          "mention_precision": 0.6667,
+          "mention_recall": 0.25,
+          "mention_f1": 0.3636
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 67,
+          "predicted_mentions": 106,
+          "mention_precision": 0.4057,
+          "mention_recall": 0.6418,
+          "mention_f1": 0.4971
+        }
+      ]
+    }
+  },
+  "bertimbau_silver": {
+    "all": {
+      "reviews": 400,
+      "mention_f1_macro": 0.5037,
+      "aspects_with_human_mentions": 12,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 66,
+          "predicted_mentions": 191,
+          "mention_precision": 0.288,
+          "mention_recall": 0.8333,
+          "mention_f1": 0.428,
+          "both_mentioned": 55,
+          "polarity_accuracy": 0.8182,
+          "polarity_f1_macro": 0.4701
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 97,
+          "predicted_mentions": 120,
+          "mention_precision": 0.6333,
+          "mention_recall": 0.7835,
+          "mention_f1": 0.7005,
+          "both_mentioned": 76,
+          "polarity_accuracy": 0.8289,
+          "polarity_f1_macro": 0.536
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 66,
+          "predicted_mentions": 68,
+          "mention_precision": 0.6765,
+          "mention_recall": 0.697,
+          "mention_f1": 0.6866,
+          "both_mentioned": 46,
+          "polarity_accuracy": 0.8478,
+          "polarity_f1_macro": 0.5798
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 70,
+          "predicted_mentions": 115,
+          "mention_precision": 0.513,
+          "mention_recall": 0.8429,
+          "mention_f1": 0.6378,
+          "both_mentioned": 59,
+          "polarity_accuracy": 0.8814,
+          "polarity_f1_macro": 0.5356
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 33,
+          "predicted_mentions": 87,
+          "mention_precision": 0.1954,
+          "mention_recall": 0.5152,
+          "mention_f1": 0.2833,
+          "both_mentioned": 17,
+          "polarity_accuracy": 0.3529,
+          "polarity_f1_macro": 0.2788
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 88,
+          "predicted_mentions": 235,
+          "mention_precision": 0.3574,
+          "mention_recall": 0.9545,
+          "mention_f1": 0.5201,
+          "both_mentioned": 84,
+          "polarity_accuracy": 0.7381,
+          "polarity_f1_macro": 0.5389
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 54,
+          "predicted_mentions": 186,
+          "mention_precision": 0.2688,
+          "mention_recall": 0.9259,
+          "mention_f1": 0.4167,
+          "both_mentioned": 50,
+          "polarity_accuracy": 0.8,
+          "polarity_f1_macro": 0.647
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 39,
+          "predicted_mentions": 43,
+          "mention_precision": 0.4884,
+          "mention_recall": 0.5385,
+          "mention_f1": 0.5122,
+          "both_mentioned": 21,
+          "polarity_accuracy": 0.9524,
+          "polarity_f1_macro": 0.3333
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 25,
+          "predicted_mentions": 63,
+          "mention_precision": 0.3016,
+          "mention_recall": 0.76,
+          "mention_f1": 0.4318,
+          "both_mentioned": 19,
+          "polarity_accuracy": 0.8947,
+          "polarity_f1_macro": 0.6471
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 38,
+          "predicted_mentions": 97,
+          "mention_precision": 0.268,
+          "mention_recall": 0.6842,
+          "mention_f1": 0.3852,
+          "both_mentioned": 26,
+          "polarity_accuracy": 0.8846,
+          "polarity_f1_macro": 0.3194
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 25,
+          "predicted_mentions": 55,
+          "mention_precision": 0.4182,
+          "mention_recall": 0.92,
+          "mention_f1": 0.575,
+          "both_mentioned": 23,
+          "polarity_accuracy": 1.0,
+          "polarity_f1_macro": 1.0
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 71,
+          "predicted_mentions": 113,
+          "mention_precision": 0.3805,
+          "mention_recall": 0.6056,
+          "mention_f1": 0.4674,
+          "both_mentioned": 43,
+          "polarity_accuracy": 0.9302,
+          "polarity_f1_macro": 0.3252
+        }
+      ]
+    },
+    "irony_reviews": {
+      "reviews": 27,
+      "mention_f1_macro": 0.6165,
+      "aspects_with_human_mentions": 10,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 3,
+          "predicted_mentions": 6,
+          "mention_precision": 0.1667,
+          "mention_recall": 0.3333,
+          "mention_f1": 0.2222
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 2,
+          "predicted_mentions": 3,
+          "mention_precision": 0.6667,
+          "mention_recall": 1.0,
+          "mention_f1": 0.8
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 1,
+          "predicted_mentions": 1,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 2,
+          "predicted_mentions": 3,
+          "mention_precision": 0.3333,
+          "mention_recall": 0.5,
+          "mention_f1": 0.4
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 7,
+          "predicted_mentions": 3,
+          "mention_precision": 1.0,
+          "mention_recall": 0.4286,
+          "mention_f1": 0.6
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 0,
+          "predicted_mentions": 8,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 0,
+          "predicted_mentions": 5,
+          "mention_precision": 0.0,
+          "mention_recall": 0.0,
+          "mention_f1": 0.0
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 2,
+          "predicted_mentions": 2,
+          "mention_precision": 0.5,
+          "mention_recall": 0.5,
+          "mention_f1": 0.5
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 1,
+          "predicted_mentions": 3,
+          "mention_precision": 0.3333,
+          "mention_recall": 1.0,
+          "mention_f1": 0.5
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 4,
+          "predicted_mentions": 3,
+          "mention_precision": 0.6667,
+          "mention_recall": 0.5,
+          "mention_f1": 0.5714
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 1,
+          "predicted_mentions": 1,
+          "mention_precision": 1.0,
+          "mention_recall": 1.0,
+          "mention_f1": 1.0
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 4,
+          "predicted_mentions": 3,
+          "mention_precision": 0.6667,
+          "mention_recall": 0.5,
+          "mention_f1": 0.5714
+        }
+      ]
+    },
+    "non_irony_reviews": {
+      "reviews": 373,
+      "mention_f1_macro": 0.5014,
+      "aspects_with_human_mentions": 12,
+      "per_aspect": [
+        {
+          "aspect": "DESEMPENHO",
+          "human_mentions": 63,
+          "predicted_mentions": 185,
+          "mention_precision": 0.2919,
+          "mention_recall": 0.8571,
+          "mention_f1": 0.4355
+        },
+        {
+          "aspect": "JOGABILIDADE",
+          "human_mentions": 95,
+          "predicted_mentions": 117,
+          "mention_precision": 0.6325,
+          "mention_recall": 0.7789,
+          "mention_f1": 0.6981
+        },
+        {
+          "aspect": "NARRATIVA",
+          "human_mentions": 65,
+          "predicted_mentions": 67,
+          "mention_precision": 0.6716,
+          "mention_recall": 0.6923,
+          "mention_f1": 0.6818
+        },
+        {
+          "aspect": "ARTE",
+          "human_mentions": 68,
+          "predicted_mentions": 112,
+          "mention_precision": 0.5179,
+          "mention_recall": 0.8529,
+          "mention_f1": 0.6444
+        },
+        {
+          "aspect": "DIFICULDADE",
+          "human_mentions": 26,
+          "predicted_mentions": 84,
+          "mention_precision": 0.1667,
+          "mention_recall": 0.5385,
+          "mention_f1": 0.2545
+        },
+        {
+          "aspect": "CONTEUDO",
+          "human_mentions": 88,
+          "predicted_mentions": 227,
+          "mention_precision": 0.37,
+          "mention_recall": 0.9545,
+          "mention_f1": 0.5333
+        },
+        {
+          "aspect": "PRECO",
+          "human_mentions": 54,
+          "predicted_mentions": 181,
+          "mention_precision": 0.2762,
+          "mention_recall": 0.9259,
+          "mention_f1": 0.4255
+        },
+        {
+          "aspect": "BUGS",
+          "human_mentions": 37,
+          "predicted_mentions": 41,
+          "mention_precision": 0.4878,
+          "mention_recall": 0.5405,
+          "mention_f1": 0.5128
+        },
+        {
+          "aspect": "COMUNIDADE",
+          "human_mentions": 24,
+          "predicted_mentions": 60,
+          "mention_precision": 0.3,
+          "mention_recall": 0.75,
+          "mention_f1": 0.4286
+        },
+        {
+          "aspect": "MONETIZACAO",
+          "human_mentions": 34,
+          "predicted_mentions": 94,
+          "mention_precision": 0.2553,
+          "mention_recall": 0.7059,
+          "mention_f1": 0.375
+        },
+        {
+          "aspect": "LOCALIZACAO",
+          "human_mentions": 24,
+          "predicted_mentions": 54,
+          "mention_precision": 0.4074,
+          "mention_recall": 0.9167,
+          "mention_f1": 0.5641
+        },
+        {
+          "aspect": "SUPORTE",
+          "human_mentions": 67,
+          "predicted_mentions": 110,
+          "mention_precision": 0.3727,
+          "mention_recall": 0.6119,
+          "mention_f1": 0.4633
+        }
+      ]
+    }
+  },
+  "llm_human_agreement": {
+    "reviews_in_common": 400,
+    "irony_agreement": 0.89,
+    "irony_kappa": 0.259,
+    "mean_mention_kappa": 0.457
+  }
+}

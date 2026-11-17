@@ -1,0 +1,81 @@
+{
+  "silver_reviews": 2951,
+  "fit_reviews": 2289,
+  "validation_reviews": 662,
+  "validation_games": [
+    553850,
+    1404210,
+    1599340,
+    1966720,
+    2399830
+  ],
+  "fit_polarity_pairs": 5372,
+  "validation_polarity_pairs": 1446,
+  "predicted_reviews": 7720,
+  "predicted_mentions": 22198,
+  "mention": {
+    "best_epoch": 4,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.0353,
+        "validation_f1_macro": 0.399
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.8411,
+        "validation_f1_macro": 0.4965
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.7331,
+        "validation_f1_macro": 0.5249
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.6754,
+        "validation_f1_macro": 0.543
+      }
+    ],
+    "thresholds": {
+      "DESEMPENHO": 0.5,
+      "JOGABILIDADE": 0.65,
+      "NARRATIVA": 0.8,
+      "ARTE": 0.65,
+      "DIFICULDADE": 0.65,
+      "CONTEUDO": 0.4,
+      "PRECO": 0.5,
+      "BUGS": 0.75,
+      "COMUNIDADE": 0.6,
+      "MONETIZACAO": 0.7,
+      "LOCALIZACAO": 0.5,
+      "SUPORTE": 0.6
+    }
+  },
+  "polarity": {
+    "best_epoch": 4,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.8566,
+        "validation_f1_macro": 0.654
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5479,
+        "validation_f1_macro": 0.7095
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.4089,
+        "validation_f1_macro": 0.7204
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2999,
+        "validation_f1_macro": 0.7311
+      }
+    ]
+  },
+  "device": "mps"
+}
