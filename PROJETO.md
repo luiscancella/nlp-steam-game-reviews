@@ -723,8 +723,13 @@ O autor continuou anotando depois da entrega: os resultados passaram a usar a im
 reviews e marcações revistas (O005). As regras desta decisão continuam valendo
 (resultados na importação mais recente, palavras-chave reportadas no ouro inteiro com a limitação).
 
+**Atualização (17/11/2026):**
+O ouro foi completado: importação `ouro/imports/20261117-204350`, 500 de 500 reviews (O006). O recorte
+para 100 deixa de valer; continuam valendo as palavras-chave reportadas no ouro inteiro, com a
+limitação da amostra por cotas.
+
 **Estado:**
-Válida, com o ouro atualizado (O005).
+Substituída: os resultados usam as 500 reviews do ouro (O006).
 
 ### Decisão D019 — BERTimbau treinado na prata, avaliado no ouro sem novo treino
 
@@ -1088,5 +1093,40 @@ reviews foram marcadas com critério mais largo, ou as últimas com critério ma
 
 **Estado:**
 Parcialmente resolvida: a revisão reduziu a diferença entre o início e o fim da anotação, mas a
-segunda metade ainda tem menos ironia marcada que a primeira. Os resultados de ironia seguem com
-essa ressalva.
+segunda metade ainda tem menos ironia marcada que a primeira. Com as 500 reviews (O006), a
+diferença entre as metades fica em 21 × 12 (p = 0,15). Os resultados de ironia seguem com essa
+ressalva.
+
+### Observação O006 — Ouro completo: 500 reviews (17/11/2026)
+
+**Contexto:**
+Importação `ouro/imports/20261117-204350`: 500 de 500 reviews anotadas, sem problemas. As 400
+anteriores não mudaram (nenhuma marcação diferente da importação `20261116-214808`). Execuções:
+`results/irony/20261117-204408` e `results/aspects/20261117-204413`; nenhum modelo foi treinado de
+novo (BERTimbau de 8 épocas, D021).
+
+**Observação:**
+- Ironia anotada: 33 irônicas (25 recomendadas, 8 negativas). Por bloco de 100 tarefas: 10, 9, 4, 4
+  e 6. Primeira metade × segunda: 21 × 12 (p = 0,15); 400 primeiras × 100 últimas: 27 × 6 (p = 1,0).
+  Reviews sem aspecto por bloco: 24, 22, 29, 35, 32; menções por review: 1,88; 1,80; 1,51; 1,53;
+  1,54. A queda aconteceu entre o 2º e o 3º bloco e não continuou.
+- Ironia (parte B): quando o modelo de tweets discorda do voto, 17,2% das reviews são irônicas;
+  quando concorda, 4,4% (4,0 vezes; com 400 eram 14,3% × 5,0%). Acurácia irônicas × não irônicas:
+  tweets 0,55 × 0,85 (12 das 25 irônicas recomendadas lidas como negativas); domínio 0,79 × 0,90.
+- Aspectos (F1 macro de menção): palavras-chave 0,71, LLM 0,54, BERTimbau 0,54, TF-IDF 0,50, os
+  mesmos valores de 400 reviews. O BERTimbau passa o LLM em JOGABILIDADE, NARRATIVA, BUGS e
+  LOCALIZACAO; só em CONTEUDO algum modelo (LLM e TF-IDF) passa as palavras-chave.
+- Polaridade, quando o aspecto coincide (acurácia média): LLM 0,88, BERTimbau 0,84, TF-IDF 0,74. O
+  LLM fica entre 0,80 e 0,97 em 11 dos 12 aspectos; DIFICULDADE é a exceção (0,60).
+- Menções por review: anotador 1,65, palavras-chave 1,76, LLM 2,52, TF-IDF 3,11, BERTimbau 3,29.
+  Kappa LLM × humano: 0,46 na menção, 0,27 na ironia. Cada aspecto tem de 34 (COMUNIDADE) a 117
+  (JOGABILIDADE) menções humanas.
+
+**Conclusão:**
+Os resultados de aspectos não mudaram de 400 para 500 reviews. Na ironia, a direção do efeito se
+manteve e ficou mais forte (4,0 vezes mais ironia onde há discordância), ainda com 33 casos. A
+diferença de critério entre o começo e o fim da anotação diminuiu com as 100 últimas, mas a
+ironia continua mais marcada nos dois primeiros blocos.
+
+**Estado:**
+Válida.

@@ -121,9 +121,10 @@ conversão (ou com o pré-processamento da biblioteca pysentimiento) e ver se a 
 
 ## Completar o conjunto ouro
 
-**Situação:** o ouro previa 500 reviews do teste; os resultados da entrega usaram só as 100 primeiras
-anotadas (PROJETO.md D018), e o autor continuou anotando depois (399 em 16/11/2026). A decisão foi por tempo, na véspera da entrega, não por um critério
-estatístico. As outras 400 continuam na amostra `ouro` e no mesmo projeto do Label Studio.
+**Situação:** concluído em 17/11/2026: 500 de 500 reviews anotadas (PROJETO.md O006). Os resultados
+da entrega tinham usado só as 100 primeiras (D018), por tempo, na véspera da entrega; o autor
+continuou anotando depois (399 e 400 em 16/11, 500 em 17/11). O registro abaixo fica como histórico
+de por que 100 era pouco e do que os sinais mostraram.
 
 **Por que 100 é pouco:**
 - LOCALIZACAO tem 5 menções, DIFICULDADE 9, BUGS e COMUNIDADE 10: uma review a mais ou a menos muda
@@ -158,16 +159,16 @@ mostraram:
   aspecto mais raro tem agora 25 menções. Palavras-chave continuam favorecidas (40% do ouro de
   cotas).
 
+**Atualização (17/11/2026, PROJETO.md O006):** com 500 reviews, as 400 anteriores não mudaram e as
+100 últimas têm 6 irônicas. Por bloco: 10, 9, 4, 4 e 6; entre as metades, 21 × 12 (p = 0,15). Os
+aspectos deram os mesmos F1 que com 400.
+
 **Próximos passos para a ironia:** escrever no guia um critério de ironia com exemplos reais e
 reler às cegas uma amostra das duas metades (sem ver as marcações anteriores), medindo a
 concordância com a marcação original; ou reportar a parte B separando as metades.
 
-**Como completar depois:**
-- Continuar no mesmo projeto do Label Studio, sem olhar os rótulos do LLM
-  (`data/annotations/<snapshot>/ouro/llm/`). Faltam 101 tarefas, incluindo a 398, que ficou pulada.
-- Exportar o projeto inteiro e importar com `annotation-import --stage ouro`; rodar de novo
-  `irony` e `aspects`. A importação anterior continua guardada, então dá para comparar os
-  resultados com 100 e com 500.
+**O que falta com o ouro completo:**
 - Reportar intervalos de confiança (bootstrap sobre as reviews) para as métricas por aspecto e para
   a parte B da ironia, para que a variância apareça no resultado.
-- Revisar as primeiras 100 depois de anotar as 500, à luz das regras decididas no caminho.
+- Revisar as primeiras 100 à luz das regras decididas no caminho (seção 8 do guia).
+
