@@ -1,0 +1,134 @@
+{
+  "experiment": "aspects",
+  "input": {
+    "human": {
+      "dir": "20261109-205719_v1/ouro/imports/20261117-204350",
+      "files": {
+        "annotations.parquet": {
+          "bytes": 18742,
+          "sha256": "176647906d79627a1c47f205549d70ea976931134d882f5b3550b92bf6f23503",
+          "rows": 500
+        },
+        "export.json": {
+          "bytes": 882757,
+          "sha256": "9478327400c73e5f911cfaf24bad793d204a8328f05caf471107a53afefdc0ed"
+        },
+        "report.json": {
+          "bytes": 105,
+          "sha256": "766aef958fad7b12a92d448d4c9fcda25b3ab9c6b8576844d35511e5eef3264a"
+        }
+      }
+    },
+    "llm": {
+      "dir": "20261109-205719_v1/ouro/llm/qwen2.5-7b_20261110-231038",
+      "files": {
+        "annotations.parquet": {
+          "bytes": 14492,
+          "sha256": "71184e787cebef613ebc55905166af37adf24e6f885a0c3e294a223f6035c74f",
+          "rows": 500
+        },
+        "prompt.txt": {
+          "bytes": 6897,
+          "sha256": "9dd6d93f34a456651521c9122db02ce204eba1d8b6e229c4971bd7098ab178ce"
+        },
+        "report.json": {
+          "bytes": 1736,
+          "sha256": "be7b5d21f79f22abaf582a4b2f737a0b4b93030e1c02cc84971584ea02efe370"
+        },
+        "responses.jsonl": {
+          "bytes": 431262,
+          "sha256": "aad26c8356b094684fe706e6924c0da80630b7bcac896ad2caaa898c2a918b84"
+        }
+      }
+    }
+  },
+  "silver": [
+    {
+      "dir": "20261109-205719_v1/prata/llm/qwen2.5-7b_20261111-013707",
+      "files": {
+        "annotations.parquet": {
+          "bytes": 22767,
+          "sha256": "41fc88abdb97592335214088ceaecb480549099cee58923540a60400f78dabf0",
+          "rows": 1500
+        },
+        "prompt.txt": {
+          "bytes": 6897,
+          "sha256": "9dd6d93f34a456651521c9122db02ce204eba1d8b6e229c4971bd7098ab178ce"
+        },
+        "report.json": {
+          "bytes": 1736,
+          "sha256": "f16495abd61718bbe5538e461819bcad475cdcaa7f3f043b4c9749ca2b84dc6e"
+        },
+        "responses.jsonl": {
+          "bytes": 1226229,
+          "sha256": "c278fc1743258ee65565a6013f36861dbd124e44ed0453e16b0cbe78aab9e1d6"
+        }
+      }
+    },
+    {
+      "dir": "20261109-205719_v1/prata_extra/llm/qwen2.5-7b_20261116-231750",
+      "files": {
+        "annotations.parquet": {
+          "bytes": 22755,
+          "sha256": "6e291c627f0134f33ea325d91210ffd71a554f0d8c7f0423640493acd4078557",
+          "rows": 1500
+        },
+        "prompt.txt": {
+          "bytes": 6897,
+          "sha256": "9dd6d93f34a456651521c9122db02ce204eba1d8b6e229c4971bd7098ab178ce"
+        },
+        "report.json": {
+          "bytes": 1722,
+          "sha256": "294e4677f86bc81a0a5f1d192cf9734ebb57a4e60f0ea6c2aec27aa3c6d62028"
+        },
+        "responses.jsonl": {
+          "bytes": 1219869,
+          "sha256": "a578713677c01f3683aebcdd085416d204417be9514c2ce8f5d97548724406a2"
+        }
+      }
+    }
+  ],
+  "bertimbau": {
+    "dir": "bertimbau/20261117-195830",
+    "files": {
+      "mention_probabilities.parquet": {
+        "bytes": 537017,
+        "sha256": "9a901ea5ce161789cbdd8eb6aa18e5238dce3c3946729aa97d6b83a5f870b142",
+        "rows": 7720
+      },
+      "metrics.json": {
+        "bytes": 2436,
+        "sha256": "096aadaf136abc448ddd3b358bc91e9a548a0c3bc45dee63ba328bff95891cd2"
+      },
+      "predictions.parquet": {
+        "bytes": 67631,
+        "sha256": "2ad9a5b6e3c35d5b27aaa38abbfe628181b7eae35170043f5a7d7abaea566e77",
+        "rows": 7720
+      }
+    }
+  },
+  "features": "20261109-205719_v1/sentiment_tfidf",
+  "aspect_classification_config": {
+    "features": "sentiment_tfidf",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "min_examples": 5
+  },
+  "aspects_version": 2,
+  "created_at": "2026-11-17T20:44:13+00:00",
+  "code": {
+    "git_commit": "47ae78c6643d74f77e6a2997ff31cdb47af131c1",
+    "uncommitted_changes": true
+  },
+  "files": {
+    "metrics.json": {
+      "bytes": 40225,
+      "sha256": "3d78f082197a7fb10a05bc001af57bb564ae1963666a21f73f1bad075a968f04"
+    },
+    "predictions.parquet": {
+      "bytes": 50248,
+      "sha256": "59b5976161c874388c8220f3132e1e8869077388c68e6a85f799c04d140043da",
+      "rows": 500
+    }
+  }
+}
