@@ -142,9 +142,12 @@ python -m steam_nlp.cli aspects                 # aspectos no ouro: palavras-cha
 `llm-label` grava cada resposta assim que chega e continua de onde parou se for interrompido.
 Os modelos treinados na prata usam juntas as etapas de `silver_stages` (`configs/experiments.yaml`).
 `irony` (parte B) e `aspects` usam a importação mais recente do ouro anotado.
-`bertimbau` treina uma vez (alguns minutos no MPS) e grava as previsões de todo o teste; o
-`aspects` só as lê. Depois de importar mais anotações do ouro, basta rodar `irony` e `aspects`:
-o BERTimbau só precisa ser treinado de novo se os rótulos prata mudarem.
+`bertimbau` treina uma vez e grava as previsões de todo o teste; o `aspects` só as lê. Usa a GPU
+NVIDIA (`cuda`) se houver, senão a GPU do Mac (`mps`), senão a CPU. Com a prata de 3.000 reviews
+leva cerca de 3 h num MacBook Air M4; numa GPU NVIDIA, `mixed_precision: true`
+(`configs/experiments.yaml`) acelera e reduz a memória, mas muda um pouco os números. Depois de
+importar mais anotações do ouro, basta rodar `irony` e `aspects`: o BERTimbau só precisa ser
+treinado de novo se os rótulos prata mudarem.
 
 ## Análise exploratória
 

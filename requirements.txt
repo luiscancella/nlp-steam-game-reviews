@@ -17,6 +17,11 @@ lingua-language-detector==2.2.0
 # divisão dos dados e modelos clássicos
 scikit-learn==1.9.1
 
+# BERTimbau (fine-tuning). Em máquina com GPU NVIDIA, instale antes o torch com CUDA
+# na mesma versão (comando com --index-url da CUDA em https://pytorch.org/get-started) e depois este arquivo.
+torch==2.15.0
+transformers==5.22.2
+
 # análise exploratória (notebooks)
 matplotlib==3.11.2
 jupyterlab==4.6.6

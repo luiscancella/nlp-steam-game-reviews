@@ -14,7 +14,7 @@ from steam_nlp.storage import export as snapshots  # noqa: E402
 WORDS = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "muito", "bug", "crash", "caro", "jogo", "bom", "preço",
          "defeitos", "custo"]
 SETTINGS = {"model": "bert/minusculo", "model_revision": "abc", "max_length": 16, "batch_size": 4,
-            "learning_rate": 1e-3, "epochs": 2, "warmup_share": 0.1, "loss_weight_power": 0.5,
+            "learning_rate": 1e-3, "epochs": 2, "warmup_share": 0.1, "loss_weight_power": 0.5, "mixed_precision": False,
             "validation_share": 0.3,
             "mention_threshold": 0.5, "tune_mention_threshold": True,
             "mention_threshold_candidates": [0.1, 0.3, 0.5, 0.7, 0.9], "predict_split": "test"}
@@ -119,3 +119,19 @@ def test_experiment_writes_test_predictions_from_silver(setup):
     silver = "20261109-000000_v1/prata/llm/modelo_20261110-000000"
     assert bertimbau_experiment.latest_run(setup["results_dir"], "20261109-000000_v1", [silver]) == output_dir
     assert bertimbau_experiment.latest_run(setup["results_dir"], "20261109-000000_v1", [silver, "outra/prata"]) is None
+
+
+def test_device_prefers_cuda_then_mps_then_cpu(monkeypatch):
+    import torch
+    for cuda, mps, expected in [(True, True, "cuda"), (False, True, "mps"), (False, False, "cpu")]:
+        monkeypatch.setattr(torch.cuda, "is_available", lambda cuda=cuda: cuda)
+        monkeypatch.setattr(torch.backends.mps, "is_available", lambda mps=mps: mps)
+        assert bertimbau.device_for() == expected
+
+
+def test_mixed_precision_only_on_cuda():
+    on = {**SETTINGS, "mixed_precision": True}
+    assert bertimbau.uses_mixed_precision(on, "cuda")
+    assert not bertimbau.uses_mixed_precision(on, "mps")
+    assert not bertimbau.uses_mixed_precision(on, "cpu")
+    assert not bertimbau.uses_mixed_precision(SETTINGS, "cuda")

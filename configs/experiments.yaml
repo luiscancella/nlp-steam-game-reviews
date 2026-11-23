@@ -110,6 +110,9 @@ bertimbau:
   # 1 = inverso da frequência (até 22/11): marcava NEU e aspectos raros demais no ouro.
   # 0.5 = raiz dos pesos (suavizados).
   loss_weight_power: 0.5
+  # bfloat16 no treino e na previsão; só vale em GPU NVIDIA (cuda), ignorado no MPS e na CPU.
+  # Mais rápido e com menos memória (8 GB numa RTX 3070 Ti), mas muda um pouco os números.
+  mixed_precision: false
   # Não há rótulos de aspecto na validação: uma parte dos jogos da prata fica de fora
   # do treino para escolher a melhor época (F1 macro contra os rótulos do LLM).
   validation_share: 0.15

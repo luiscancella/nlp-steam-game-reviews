@@ -12,14 +12,18 @@ O que faz:
       os pesos são os inteiros; 0,5 usa a raiz (pesos suavizados); 0 desliga os pesos;
     - treina `epochs` épocas com AdamW e taxa com aquecimento e queda lineares, e
       volta ao estado da época com maior F1 macro na validação. O estado fica em
-      memória: nada é gravado em disco.
+      memória: nada é gravado em disco;
+    - dispositivo: GPU NVIDIA ("cuda") se houver, senão a GPU do Mac ("mps"), senão
+      "cpu". Com `mixed_precision: true` e "cuda", treino e previsão rodam em
+      bfloat16 (autocast) e a perda em float32; nos outros dispositivos a opção é
+      ignorada e tudo roda em float32.
     A ordem dos exemplos é embaralhada com a seed. Não sabe de onde vêm os rótulos
     nem carrega o modelo: recebe modelo e tokenizer prontos.
 
 O que espera:
     Modelo de classificação de sequência e tokenizer do Hugging Face, textos,
     rótulos, o dicionário `bertimbau` do configs/experiments.yaml, a seed e o
-    dispositivo ("mps" ou "cpu").
+    dispositivo ("cuda", "mps" ou "cpu").
 
 O que produz:
     fit_*: (modelo no melhor estado, histórico por época, melhor época).
@@ -28,6 +32,7 @@ O que produz:
     predict_polarity: lista de polaridades.
 """
 
+import contextlib
 import math
 
 import numpy as np
@@ -39,7 +44,19 @@ POLARITIES = ["NEG", "NEU", "POS"]
 
 
 def device_for() -> str:
+    if torch.cuda.is_available():
+        return "cuda"
     return "mps" if torch.backends.mps.is_available() else "cpu"
+
+
+def uses_mixed_precision(settings: dict, device: str) -> bool:
+    return bool(settings["mixed_precision"]) and device == "cuda"
+
+
+def _autocast(settings: dict, device: str):
+    if uses_mixed_precision(settings, device):
+        return torch.autocast(device_type="cuda", dtype=torch.bfloat16)
+    return contextlib.nullcontext()
 
 
 def fit_mention(model, tokenizer, texts: list[str], labels: np.ndarray, validation_texts: list[str],
@@ -115,7 +132,7 @@ def _encode(tokenizer, first: list[str], second: list[str] | None, settings: dic
 def _logits(model, tokenizer, first: list[str], second: list[str] | None, settings: dict, device: str) -> np.ndarray:
     model.to(device).eval()
     outputs = []
-    with torch.no_grad():
+    with torch.no_grad(), _autocast(settings, device):
         for start in range(0, len(first), settings["batch_size"] * 2):
             end = start + settings["batch_size"] * 2
             batch = _encode(tokenizer, first[start:end], second[start:end] if second is not None else None, settings)
@@ -139,7 +156,9 @@ def _train(model, tokenizer, first, second, targets, loss_function, validation_i
             rows = order[start:start + settings["batch_size"]]
             batch = _encode(tokenizer, [first[i] for i in rows],
                             [second[i] for i in rows] if second is not None else None, settings)
-            loss = loss_function(model(**batch.to(device)).logits, targets[rows].to(device))
+            with _autocast(settings, device):
+                logits = model(**batch.to(device)).logits
+            loss = loss_function(logits.float(), targets[rows].to(device))
             loss.backward()
             optimizer.step()
             scheduler.step()

@@ -123,6 +123,7 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
                     "thresholds": {code: round(float(t), 2) for code, t in zip(codes, thresholds)}},
         "polarity": {"best_epoch": polarity_epoch, "history": polarity_history},
         "device": device,
+        "mixed_precision": bertimbau.uses_mixed_precision(settings, device),
     }
     timestamp = (now or datetime.now(timezone.utc)).strftime(snapshots.SNAPSHOT_TIME_FORMAT)
     with snapshots.create_snapshot_dir(results_dir / "bertimbau", timestamp) as output_dir:
@@ -178,3 +179,5 @@ def _free_memory(device: str) -> None:
     gc.collect()
     if device == "mps":
         torch.mps.empty_cache()
+    elif device == "cuda":
+        torch.cuda.empty_cache()
