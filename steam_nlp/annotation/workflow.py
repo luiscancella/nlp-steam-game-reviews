@@ -45,12 +45,13 @@ import json
 import logging
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 
-from steam_nlp.annotation import label_studio, llm_labeler, sampling
+from steam_nlp.annotation import label_studio, llm_labeler, sampling, taxonomy
 from steam_nlp.config import ANNOTATIONS_DATA_DIR, CONFIGS_DIR, PROCESSED_DATA_DIR, RESULTS_DIR
 from steam_nlp.evaluation import agreement as agreement_metrics
 from steam_nlp.storage import export as snapshots
@@ -115,7 +116,7 @@ def import_annotations(aspects_config: dict, stage: str, export_file: Path, proc
     sample_manifest = snapshots.read_manifest(stage_dir)
     sample_ids = set(snapshots.read_table(stage_dir, "sample")["recommendationid"])
     raw_export = Path(export_file).read_bytes()
-    annotations, problems = label_studio.parse_export(json.loads(raw_export), aspects_config["aspects"])
+    annotations, problems = label_studio.parse_export(json.loads(raw_export), taxonomy.annotation_aspects(aspects_config))
 
     outside = sorted(set(annotations["recommendationid"]) - sample_ids)
     if outside:
@@ -150,8 +151,8 @@ def agreement(aspects_config: dict, first_stage: str, second_stage: str, process
     imports = {stage: latest_import(find_stage_dir(stage, processed_snapshot, processed_dir, annotations_dir))
                for stage in (first_stage, second_stage)}
     table, summary = agreement_metrics.compare(
-        snapshots.read_table(imports[first_stage], "annotations"),
-        snapshots.read_table(imports[second_stage], "annotations"),
+        taxonomy.merge_aspects(snapshots.read_table(imports[first_stage], "annotations"), aspects_config),
+        taxonomy.merge_aspects(snapshots.read_table(imports[second_stage], "annotations"), aspects_config),
         list(aspects_config["aspects"]))
 
     timestamp = (now or datetime.now(timezone.utc)).strftime(snapshots.SNAPSHOT_TIME_FORMAT)
@@ -177,7 +178,11 @@ def label_with_llm(config: dict, aspects_config: dict, stage: str, client=None, 
     sample = snapshots.read_table(stage_dir, "sample").sort_values("order")
     client = client or llm_labeler.OllamaClient.from_config(settings)
     model_slug = re.sub(r"[^\w.-]", "-", settings["model"])
-    progress_path = stage_dir / "llm" / f"{model_slug}.progress.jsonl"
+    prompt = llm_labeler.system_prompt(aspects)
+    # O progresso é por modelo e por prompt (instruções e exemplos): mudar o prompt começa do zero
+    # em vez de reaproveitar respostas dadas a outro prompt.
+    prompt_key = hashlib.sha256((prompt + json.dumps(llm_labeler.EXAMPLES, ensure_ascii=False)).encode()).hexdigest()
+    progress_path = stage_dir / "llm" / f"{model_slug}_{prompt_key[:8]}.progress.jsonl"
     progress_path.parent.mkdir(exist_ok=True)
 
     done = {json.loads(line)["recommendationid"] for line in _lines(progress_path)}
@@ -185,16 +190,23 @@ def label_with_llm(config: dict, aspects_config: dict, stage: str, client=None, 
     if limit is not None:
         pending = pending.head(limit)
     started = time.monotonic()
-    with progress_path.open("a", encoding="utf-8") as progress:
-        for count, row in enumerate(pending.itertuples(index=False), start=1):
-            result = llm_labeler.label_review(client, aspects, row.recommendationid, row.game_name, row.review,
-                                              settings["max_attempts"])
-            progress.write(json.dumps(result, ensure_ascii=False) + "\n")
-            progress.flush()
-            if count % 25 == 0 or count == len(pending):
-                rate = (time.monotonic() - started) / count
-                logger.info("%s: %d de %d rotuladas nesta execução (%.1f s por review; %d no total)",
-                            stage, count, len(pending), rate, len(done) + count)
+    # Reviews rotuladas ao mesmo tempo (`workers`, padrão 1). Só esta thread escreve no arquivo de
+    # progresso; se uma review parar a execução (LabelerStopped, Ctrl+C), as que não começaram são
+    # canceladas e as em andamento ficam para a próxima execução.
+    pool = ThreadPoolExecutor(max_workers=settings.get("workers", 1))
+    try:
+        with progress_path.open("a", encoding="utf-8") as progress:
+            futures = [pool.submit(llm_labeler.label_review, client, aspects, row.recommendationid, row.game_name,
+                                   row.review, settings["max_attempts"]) for row in pending.itertuples(index=False)]
+            for count, future in enumerate(as_completed(futures), start=1):
+                progress.write(json.dumps(future.result(), ensure_ascii=False) + "\n")
+                progress.flush()
+                if count % 25 == 0 or count == len(pending):
+                    rate = (time.monotonic() - started) / count
+                    logger.info("%s: %d de %d rotuladas nesta execução (%.1f s por review; %d no total)",
+                                stage, count, len(pending), rate, len(done) + count)
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
 
     results = {}
     for line in _lines(progress_path):
@@ -208,7 +220,6 @@ def label_with_llm(config: dict, aspects_config: dict, stage: str, client=None, 
         annotator=settings["model"], annotated_at=None, uncovered_comment=None)
     annotations = annotations[["recommendationid", "annotator", "annotated_at", "irony", "uncovered_comment"]
                               + [f"aspect_{code}" for code in aspects]]
-    prompt = llm_labeler.system_prompt(aspects)
     errors = labels[labels["error"].notna()]
     report = {"sample_size": len(sample), "labeled": int(labels["error"].isna().sum()), "errors": len(errors),
               "error_examples": errors[["recommendationid", "error"]].head(10).to_dict("records"),
@@ -242,7 +253,9 @@ def latest_llm_labels(stage_dir: Path) -> Path:
     runs = snapshots.list_snapshots(stage_dir / "llm")
     if not runs:
         raise FileNotFoundError(f"nenhum rótulo de LLM completo em {stage_dir}; use llm-label")
-    return stage_dir / "llm" / runs[-1]
+    # As rodadas se chamam <modelo>_<AAAAMMDD-HHMMSS>: a mais recente é a de maior horário, não a
+    # última em ordem alfabética (que dependeria do nome do modelo).
+    return stage_dir / "llm" / max(runs, key=lambda run: run.rsplit("_", 1)[-1])
 
 
 def _lines(path: Path) -> list[str]:

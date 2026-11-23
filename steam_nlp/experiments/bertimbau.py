@@ -34,6 +34,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
 
+from steam_nlp.annotation import taxonomy
 from steam_nlp.annotation import workflow as annotation_workflow
 from steam_nlp.config import ANNOTATIONS_DATA_DIR, PROCESSED_DATA_DIR, RESULTS_DIR
 from steam_nlp.models import bertimbau
@@ -72,6 +73,7 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
     reviews = snapshots.read_table(processed_snapshot_dir, "reviews").set_index("recommendationid")
     silver, silver_dirs = annotation_workflow.silver_labels(config["silver_stages"], processed_snapshot,
                                                             processed_dir, annotations_dir)
+    silver = taxonomy.merge_aspects(silver, aspects_config)
     silver = silver[silver["irony"].notna()].join(reviews[["review", "appid"]], on="recommendationid")
     fit, validation = split_by_game(silver, settings["validation_share"], seed)
     target = reviews[reviews["split"] == settings["predict_split"]]

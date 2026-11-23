@@ -880,6 +880,103 @@ Com a prata combinada (D020), o F1 de menção na validação da prata ainda sub
 **Estado:**
 Válida.
 
+### Decisão D022 — Taxonomia versão 3: BUGS absorvido por DESEMPENHO
+
+**Contexto:**
+Depois da apresentação, o professor pediu a fundamentação dos aspectos na literatura. Não há
+taxonomia padrão de aspectos para reviews de jogos; cada trabalho define a sua. Comparando os 12
+aspectos com os conjuntos usados em trabalhos anteriores, todos têm correspondente, e as diferenças
+são de granularidade. A maior delas: Panagiotopoulos, Giannakopoulos e Liapis (2019, resumo de
+reviews da Steam) põem *bug, crash, lag, server* num único aspecto Performance, e a base de aspectos
+de reviews da Steam do Hugging Face (não revisada por pares) junta bug e desempenho em Technical. A
+D013 tinha mantido DESEMPENHO e BUGS separados, com regra de fronteira.
+
+**Observação (sobre resultados existentes, juntando as menções; script fora do projeto):**
+- No ouro, 19 reviews marcam os dois aspectos; só 2 com polaridades diferentes.
+- Kappa intra-anotador (D023): DESEMPENHO 0,83 e BUGS 0,65 separados; 0,86 juntos.
+- F1 de menção do LLM no ouro: qwen2.5 0,46 (DESEMPENHO) e 0,51 (BUGS) → 0,55 juntos; qwen3:8b
+  (experimento fora do trabalho oficial) 0,76 e 0,64 → 0,82. O LLM marcava DESEMPENHO 218 vezes
+  contra 75 do anotador: boa parte do erro era a fronteira entre os dois.
+- O F1 macro geral quase não muda (+0,01), por ser um aspecto em 12. No BERTimbau, BUGS isolado
+  (0,76 com a prata do qwen3) ficava acima do aspecto juntado (0,72).
+
+**Alternativas consideradas:**
+- Manter 12 aspectos e reportar a junção só como análise de sensibilidade.
+- Juntar com um código novo (TECNICO).
+- Juntar mantendo o código DESEMPENHO (escolhida pelo autor).
+
+**Decisão:**
+Aprovada pelo autor em 18/11/2026.
+- `configs/aspects.yaml` versão 3: 11 aspectos. DESEMPENHO ("Desempenho e defeitos técnicos") passa
+  a cobrir lentidão e defeitos, com as palavras-chave dos dois; o campo `merged` registra
+  `BUGS: DESEMPENHO`.
+- As anotações já feitas (ouro, reanotação) e o piloto, anotado com a mesma interface da versão 2,
+  continuam guardados como foram feitos, com `aspect_BUGS`. A junção é aplicada na leitura
+  (`steam_nlp/annotation/taxonomy.py`), na importação, na concordância, no `aspects` e no
+  `bertimbau`. Polaridade juntada: a única polaridade com julgamento entre as partes; POS com NEG
+  vira NEU (regra 4 do guia).
+- Rótulos de LLM e previsões antigas, com 12 aspectos, também são juntados na leitura; a prata nova
+  (D024) já sai com 11.
+- A cota de amostragem de BUGS em `configs/annotation.yaml` passa para DESEMPENHO; as amostras
+  existentes foram criadas com a versão 2, como registram os seus manifestos.
+
+**Justificativa dos aspectos (para o relatório):**
+Base dedutiva na formulação de categorias de aspecto do SemEval ABSA (Pontiki et al., 2016) e nos
+conjuntos de aspectos de trabalhos com reviews da Steam (Panagiotopoulos et al., 2019; a base do
+Hugging Face); revisão indutiva por LDA/NMF e frequência no corpus (D013, O004); aspectos
+específicos do corpus com evidência de frequência (LOCALIZACAO, por ser PT-BR; SUPORTE, 3º mais
+frequente no ouro, com 90 menções). Lin et al. (2019, *Empirical Software Engineering*) sustenta a
+regra de que opinião genérica sobre o jogo não tem aspecto (categoria "Not helpful"). Divergências
+de granularidade a declarar: ARTE junta visual e som (a literatura costuma separar); DIFICULDADE e
+CONTEUDO aparecem dentro de Gameplay em parte dos trabalhos. Referências citadas só depois de
+conferidas no texto original.
+
+**Consequência:**
+Resultados anteriores, com 12 aspectos, não são comparáveis diretamente com os novos. Recalculados
+com 11 sobre as mesmas previsões (`results/aspects/20261118-170728`): F1 macro de menção keywords
+0,70, LLM 0,55, TF-IDF 0,51, BERTimbau 0,54 (este com previsões de um modelo treinado com 12
+aspectos, juntadas na leitura). Concordância ouro × reanotação recalculada em
+`results/annotation_agreement/20261118-170723` (Kappa médio de menção 0,85).
+
+**Estado:**
+Válida.
+
+### Decisão D024 — Prata nova rotulada pelo Claude Opus 5.5 via Claude Code, prompt calibrado no piloto
+
+**Contexto:**
+A prata do qwen2.5:7b marca aspectos demais (2,5 por review contra 1,65 do anotador). Um experimento
+fora do trabalho oficial com o qwen3:8b subiu o LLM no ouro de 0,54 para 0,65 e o BERTimbau de 0,54
+para 0,58, mas o BERTimbau ficou abaixo do LLM que o rotulou. O autor propôs rotular a prata com o
+Claude. Não há chave de API; o autor tem o plano Max 5x.
+
+**Alternativas consideradas:**
+- Script com a API da Anthropic (lote com 50% de desconto): o mais padrão, mas exige chave e
+  cobrança à parte.
+- O Claude Code rotulando em lotes numa conversa: critério muda entre lotes, acesso ao repositório
+  (inclusive ao ouro), registro fraco.
+- `claude -p` (Claude Code sem interface) uma vez por review, com o plano (escolhida).
+
+**Decisão:**
+Aprovada pelo autor em 18/11/2026.
+- `llm-label --client claude-code`: `ClaudeCodeClient` em `llm_labeler.py` roda `claude -p` com o
+  prompt e o schema do Ollama, `--safe-mode` (sem plugins, hooks nem configurações do usuário), sem
+  ferramentas, sem sessão salva e numa pasta temporária vazia. Exemplos vão no fim do prompt de
+  sistema (o `claude -p` recebe uma mensagem só). Limite de uso do plano interrompe a execução; a
+  seguinte continua do progresso salvo.
+- Modelo `claude-opus-5-5`, esforço `medium` (seção `claude_code` de `configs/annotation.yaml`);
+  outros modelos só se for preciso. Os modelos atuais não aceitam temperatura nem semente: a
+  reprodutibilidade vem dos rótulos e das respostas salvos.
+- O autor anota o piloto (100 reviews, fora do teste) como conjunto de desenvolvimento para calibrar
+  o prompt, com poucas variantes; o ouro fica inteiro para o teste.
+
+**Observação (teste com 4 reviews do piloto, fora de `data/`):**
+Custo equivalente em API informado pelo Claude Code, por review: Haiku 5.5 US$ 0,0004, Sonnet 5.5
+US$ 0,0045, Opus 5.5 US$ 0,009 (cerca de 5,5 s por review). Prata de 3.000 reviews com o Opus:
+cerca de US$ 28 equivalentes e 4,5 h.
+
+**Estado:**
+Válida.
+
 ## Experimentos e observações
 
 ### Observação O001 — Causa do falso "histórico esgotado" na coleta antiga

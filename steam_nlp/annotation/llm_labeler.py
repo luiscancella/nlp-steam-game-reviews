@@ -1,4 +1,4 @@
-"""Rótulos de aspecto, polaridade e ironia por um LLM local (Ollama).
+"""Rótulos de aspecto, polaridade e ironia por um LLM (Ollama local ou Claude via Claude Code).
 
 O que faz:
     Monta o prompt a partir do configs/aspects.yaml e das regras do guia de
@@ -15,8 +15,8 @@ O que faz:
 
 O que espera:
     Reviews com recommendationid, game_name e review; o dicionário de aspectos;
-    um cliente com o método `chat(messages, schema) -> str` (OllamaClient, ou um
-    falso nos testes).
+    um cliente com o método `chat(messages, schema) -> str` (OllamaClient,
+    ClaudeCodeClient, ou um falso nos testes).
 
 O que produz:
     Para cada review, um dicionário com recommendationid, irony, aspect_<CÓDIGO>,
@@ -27,15 +27,33 @@ O que produz:
     repetia texto até encher o contexto e a requisição estourava o tempo). Resposta
     cortada vira JSON inválido e é pedida de novo; estouro de tempo também conta
     como tentativa falha. Falha de conexão com o Ollama interrompe a execução.
+
+    O ClaudeCodeClient roda `claude -p` (Claude Code sem interface, com o plano do
+    usuário) uma vez por review: o prompt deste módulo substitui o prompt do Claude
+    Code, sem ferramentas, sem plugins nem configurações do usuário, sem sessão
+    salva e numa pasta temporária vazia, para o modelo ver só a review. Como o
+    `claude -p` recebe uma única mensagem, os exemplos vão no fim do prompt de
+    sistema em vez de pares usuário/assistente. Limite de uso do plano interrompe a
+    execução (LabelerStopped); a próxima execução continua do progresso salvo.
 """
 
 import json
 import re
+import subprocess
+import tempfile
 import unicodedata
 
 import requests
 
 POLARITIES = ("POS", "NEG", "NEU")
+
+
+class LabelerError(Exception):
+    """Falha de uma tentativa (resposta ausente, tempo esgotado); a review é pedida de novo."""
+
+
+class LabelerStopped(RuntimeError):
+    """O rotulador não pode continuar agora (ex.: limite de uso do plano); interrompe a execução."""
 
 def _aspect(code: str, polarity: str, evidence: str) -> dict:
     return {"codigo": code, "polaridade": polarity, "trecho": evidence}
@@ -53,7 +71,7 @@ EXAMPLES = [
     ("Jogo W", "A dublagem em português ficou ótima, mas a empresa abandonou o jogo e nunca corrigiu os crashes.",
      {"aspectos": [_aspect("LOCALIZACAO", "POS", "A dublagem em português ficou ótima"),
                    _aspect("SUPORTE", "NEG", "a empresa abandonou o jogo"),
-                   _aspect("BUGS", "NEG", "nunca corrigiu os crashes")], "ironia": False}),
+                   _aspect("DESEMPENHO", "NEG", "nunca corrigiu os crashes")], "ironia": False}),
 ]
 
 
@@ -69,14 +87,14 @@ Aspectos possíveis:
 {aspect_lines}
 
 Regras:
-1. Marque um aspecto só se houver menção explícita ou paráfrase clara. Não infira. Opinião genérica sobre o jogo todo ("jogo ruim", "recomendo demais", "obra-prima") não tem aspecto. Zero aspectos é válido e comum.
+1. Marque um aspecto só se houver menção explícita ou paráfrase clara. Não infira. Decida só pelo que está escrito na review, sem usar o que você sabe sobre o jogo (se tem dublagem em português, se foi atualizado etc.). Opinião genérica sobre o jogo todo ("jogo ruim", "recomendo demais", "obra-prima", "divertido", "gostoso de jogar", "viciante") não tem aspecto. Zero aspectos é válido e comum.
    Liste SOMENTE os aspectos mencionados. Aspecto não mencionado não aparece no JSON: nunca use NEU para dizer que o aspecto não foi citado.
 2. Polaridade em relação ao aspecto, não ao jogo: POS (elogio), NEG (crítica) ou NEU (menção factual sem julgamento). "Os gráficos salvam esse desastre" é ARTE POS.
-3. Reclamação condicional é NEG ("no PC fraco trava"). Palavrão não determina polaridade ("foda demais" é elogio).
-4. Elogio e crítica equilibrados ao mesmo aspecto: NEU.
+3. Reclamação condicional sobre um defeito é NEG ("no PC fraco trava"); recomendação por perfil de jogador é NEU ("se você quer zerar rápido, nem vale a pena comprar"). Palavrão não determina polaridade ("foda demais" é elogio).
+4. Elogio e crítica equilibrados ao mesmo aspecto: NEU. Crítica relativizada pelo próprio autor também é NEU ("mesmo com fases repetitivas, não chega a ser um problema", "trama batida, mas ok"). Compensação vinda de outro aspecto não neutraliza ("a variedade de áreas deixou a desejar, porém compensa com a trama" é CONTEUDO NEG e NARRATIVA POS).
 5. ironia = true quando o sentido literal contradiz a intenção evidente do autor (hipérbole absurda, autodepreciação humorística, "10/10" depois de uma lista de defeitos, elogio a algo claramente ruim). Opinião mista por aspecto não é ironia. Em review irônica, a polaridade segue a intenção do autor, não o sentido literal.
 6. Review em formato de checklist (caixinhas marcadas para gráficos, dificuldade etc.): cada item marcado conta como menção ao aspecto, e a opção marcada dá a polaridade.
-7. Letras de música, hinos e histórias inventadas sem relação com o jogo não têm aspecto.
+7. Letras de música, hinos e histórias inventadas sem relação com o jogo não têm aspecto. Piada ou referência a algo do jogo sem opinião explícita também não. Especulação ou teoria sobre o futuro do jogo ("estão até teorizando que vai ter mais vocações") não tem aspecto: avalie o jogo pelo que a review diz que ele é.
 
 Para cada aspecto, copie em "trecho" as palavras exatas da review que o mencionam. Se não houver trecho que mencione o aspecto, não liste o aspecto.
 
@@ -164,6 +182,9 @@ def label_review(client, aspects: dict, recommendation_id: str, game: str, revie
             body = server_error.response.text[:200] if server_error.response is not None else ""
             error = f"erro do servidor: {server_error} {body}".strip()
             continue
+        except LabelerError as failure:
+            error = str(failure)
+            continue
         try:
             return {"recommendationid": recommendation_id, **parse_response(raw, aspects, review),
                     "raw_response": raw, "attempts": attempt, "error": None}
@@ -192,3 +213,50 @@ class OllamaClient:
             "options": self.options, "keep_alive": "30m"})
         response.raise_for_status()
         return response.json()["message"]["content"]
+
+
+def single_prompt(messages: list[dict]) -> tuple[str, str]:
+    """Converte as mensagens em (prompt de sistema com os exemplos no fim, mensagem final do usuário)."""
+    system, *examples, last = messages
+    pairs = [(examples[i]["content"], examples[i + 1]["content"]) for i in range(0, len(examples), 2)]
+    rendered = "\n\n".join(f"{question}\nResposta: {reply}" for question, reply in pairs)
+    return f"{system['content']}\n\n# Exemplos\n\n{rendered}", last["content"]
+
+
+class ClaudeCodeClient:
+    def __init__(self, model: str, effort: str, timeout_seconds: float, executable: str = "claude"):
+        self.model = model
+        self.effort = effort
+        self.timeout_seconds = timeout_seconds
+        self.executable = executable
+
+    @classmethod
+    def from_config(cls, settings: dict) -> "ClaudeCodeClient":
+        return cls(settings["model"], settings["effort"], settings["timeout_seconds"])
+
+    def command(self, system: str, prompt: str, schema: dict) -> list[str]:
+        return [self.executable, "-p", "--safe-mode", "--tools", "", "--strict-mcp-config", "--no-session-persistence",
+                "--model", self.model, "--effort", self.effort, "--output-format", "json",
+                "--system-prompt", system, "--json-schema", json.dumps(schema, ensure_ascii=False), prompt]
+
+    def chat(self, messages: list[dict], schema: dict) -> str:
+        system, prompt = single_prompt(messages)
+        with tempfile.TemporaryDirectory() as empty_dir:
+            try:
+                finished = subprocess.run(self.command(system, prompt, schema), cwd=empty_dir, capture_output=True,
+                                          text=True, timeout=self.timeout_seconds)
+            except subprocess.TimeoutExpired as timeout:
+                raise LabelerError(f"tempo esgotado: {timeout}") from timeout
+        try:
+            result = json.loads(finished.stdout)
+        except json.JSONDecodeError as error:
+            raise LabelerError(f"saída do claude não é JSON (código {finished.returncode}): "
+                               f"{(finished.stderr or finished.stdout)[:200]}") from error
+        if result.get("is_error"):
+            message = str(result.get("result", ""))[:200]
+            if result.get("api_error_status") == 429 or "limit" in message.lower():
+                raise LabelerStopped(f"limite de uso do Claude: {message}")
+            raise LabelerError(f"erro do claude: {result.get('subtype')} {message}".strip())
+        if result.get("structured_output") is None:
+            raise LabelerError(f"resposta sem saída estruturada: {str(result.get('result', ''))[:200]}")
+        return json.dumps(result["structured_output"], ensure_ascii=False)

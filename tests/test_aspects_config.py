@@ -4,10 +4,12 @@ PLAN_ASPECTS = {"DESEMPENHO", "JOGABILIDADE", "NARRATIVA", "ARTE", "DIFICULDADE"
                 "PRECO", "BUGS", "COMUNIDADE", "MONETIZACAO", "LOCALIZACAO"}
 
 
-def test_taxonomy_keeps_plan_aspects_and_adds_suporte():
-    aspects = load_config("aspects")["aspects"]
+def test_taxonomy_keeps_plan_aspects_adds_suporte_and_merges_bugs_into_desempenho():
+    config = load_config("aspects")
 
-    assert set(aspects) == PLAN_ASPECTS | {"SUPORTE"}
+    assert set(config["aspects"]) == (PLAN_ASPECTS - {"BUGS"}) | {"SUPORTE"}
+    assert config["merged"] == {"BUGS": "DESEMPENHO"}
+    assert all(target in config["aspects"] and old not in config["aspects"] for old, target in config["merged"].items())
 
 
 def test_every_aspect_is_fully_described():

@@ -21,6 +21,7 @@ Comandos:
     python -m steam_nlp.cli annotation-import --stage piloto --file exportacao.json
     python -m steam_nlp.cli annotation-agreement --first ouro --second reanotacao
     python -m steam_nlp.cli llm-label --stage ouro                      # rótulos do LLM local (Ollama)
+    python -m steam_nlp.cli llm-label --stage piloto --client claude-code --model claude-haiku-5-5
 """
 
 import argparse
@@ -297,9 +298,22 @@ def llm_label(args):
     from steam_nlp.annotation import workflow
     from steam_nlp.storage import export as snapshots
 
+    from steam_nlp.annotation import llm_labeler
+
+    config = load_config("annotation")
+    if args.client == "claude-code":
+        config = {**config, "llm": dict(config["claude_code"])}
+    if args.model:
+        config["llm"] = {**config["llm"], "model": args.model}
+    client = (llm_labeler.ClaudeCodeClient if args.client == "claude-code" else llm_labeler.OllamaClient
+              ).from_config(config["llm"])
     try:
-        output_dir = workflow.label_with_llm(load_config("annotation"), load_config("aspects"), args.stage,
+        output_dir = workflow.label_with_llm(config, load_config("aspects"), args.stage, client=client,
                                              limit=args.limit, processed_snapshot=args.processed_snapshot)
+    except llm_labeler.LabelerStopped as stop:
+        print(f"\ninterrompido: {stop}\nas respostas já recebidas estão salvas e a próxima execução continua delas.",
+              file=sys.stderr)
+        sys.exit(75)
     except (FileNotFoundError, FileExistsError, ValueError) as error:
         print(f"rotulagem não realizada: {error}", file=sys.stderr)
         sys.exit(1)
@@ -381,8 +395,11 @@ def build_parser() -> argparse.ArgumentParser:
     import_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
     import_parser.set_defaults(handler=annotation_import)
 
-    llm_parser = commands.add_parser("llm-label", help="rotula a amostra de uma etapa com o LLM local (Ollama)")
+    llm_parser = commands.add_parser("llm-label", help="rotula a amostra de uma etapa com um LLM (Ollama ou Claude Code)")
     llm_parser.add_argument("--stage", required=True, help="etapa de configs/annotation.yaml (ex.: ouro, prata)")
+    llm_parser.add_argument("--client", choices=("ollama", "claude-code"), default="ollama",
+                            help="ollama (seção llm) ou claude-code (seção claude_code, usa o plano do Claude)")
+    llm_parser.add_argument("--model", help="substitui o modelo da configuração (ex.: claude-haiku-5-5)")
     llm_parser.add_argument("--limit", type=int, help="rotula no máximo N reviews nesta execução (para testes)")
     llm_parser.add_argument("--processed-snapshot", help="nome do snapshot em data/processed (padrão: o mais recente)")
     llm_parser.set_defaults(handler=llm_label)

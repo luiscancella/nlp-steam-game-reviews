@@ -108,7 +108,14 @@ docker compose -f docker/docker-compose.yaml --env-file .env up -d label-studio 
 python -m steam_nlp.cli annotation-sample --stage piloto        # piloto, ouro ou reanotacao
 python -m steam_nlp.cli annotation-import --stage piloto --file <exportação JSON do Label Studio>
 python -m steam_nlp.cli annotation-agreement --first ouro --second reanotacao
+python -m steam_nlp.cli llm-label --stage piloto                                    # LLM local (Ollama)
+python -m steam_nlp.cli llm-label --stage piloto --client claude-code --model claude-haiku-5-5   # Claude pelo plano
 ```
+
+`--client claude-code` roda `claude -p` (Claude Code instalado e logado) uma vez por review, sem
+ferramentas, plugins nem sessão salva, numa pasta vazia; usa o limite do plano, não chave de API.
+Roda `workers` reviews ao mesmo tempo (seção `claude_code` de `configs/annotation.yaml`); se o limite
+do plano acabar, para com código 75 e continua de onde parou na próxima execução.
 
 Cada etapa gera em `data/annotations/<snapshot processado>/<etapa>/` a interface
 (`label_config.xml`) e as tarefas (`tasks.json`) para o Label Studio, sem `voted_up` nem votos

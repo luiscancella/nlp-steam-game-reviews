@@ -18,7 +18,10 @@ experimento de ironia.
 
 ## 2. Aspectos
 
-Fonte: `configs/aspects.yaml` (versão 2). Se este quadro divergir do arquivo, vale o arquivo.
+Este quadro é a taxonomia versão 2, a da interface usada em todas as amostras (piloto, ouro e
+reanotação); anote por ele. Na versão 3 de `configs/aspects.yaml` (PROJETO.md D022), `BUGS` é
+juntado a `DESEMPENHO` na leitura dos rótulos, sem mudar a anotação. As regras decididas na
+calibração com o piloto (seção 8) valem por cima deste quadro.
 No Label Studio, passar o mouse sobre cada aspecto mostra o que ele abrange.
 
 | Código | Nome | Abrange | Fronteira |
@@ -38,7 +41,9 @@ No Label Studio, passar o mouse sobre cada aspecto mostra o que ele abrange.
 
 ### Regras de aspecto
 
-1. Marque um aspecto **só se houver menção explícita ou paráfrase clara**. Não infira.
+1. Marque um aspecto **só se houver menção explícita ou paráfrase clara**. Não infira. Decida
+   pelo que está escrito, não pelo que você sabe do jogo (se tem dublagem em português, se foi
+   atualizado etc.).
    - "trava demais" → `DESEMPENHO`.
    - "jogo ruim" → nenhum aspecto (opinião sobre o jogo todo, não sobre um aspecto).
 2. Uma review pode não ter nenhum aspecto. Isso é válido e comum.
@@ -131,8 +136,54 @@ importe de novo; vale sempre a importação mais recente.
 
 ## 8. Casos decididos durante a anotação
 
-O piloto não foi anotado (PROJETO.md D018); os casos abaixo foram decididos durante a anotação
-do ouro, sem mudar a taxonomia.
+Os casos de DLC foram decididos durante a anotação do ouro, sem mudar a taxonomia (o piloto ainda
+não tinha sido anotado, PROJETO.md D018). Os da calibração vieram da comparação do piloto, anotado
+depois, com os rótulos do Opus (PROJETO.md D025).
+
+### Calibração com o piloto
+
+| Caso | Aspecto |
+|---|---|
+| Balanceamento de armas, classes, personagens ou equipes ("personagem quebrado", "arma apelona", "desbalanceado") | `JOGABILIDADE` (não `DIFICULDADE`) |
+| "Vale a pena" ligado à compra ou ao preço ("vale a pena comprar", "na promoção vale a pena") | `PRECO` |
+| "Vale a pena" como recomendação geral ("pra quem gosta de história vale a pena") | nenhum aspecto por causa da expressão |
+| Jogar com amigos ou em cooperativo ("joguei com meu irmão e foi divertido"), mesmo sem falar de servidores | `COMUNIDADE` |
+| O jogo receber ou não atualizações e correções ("estão corrigindo os bugs", "os updates são bons") | `SUPORTE` |
+| O que uma atualização trouxe (modos, mapas, itens) | `CONTEUDO` |
+| Desrespeito ou descaso com o consumidor e com os jogadores ("o desrespeito é tanto", "descaso com os jogadores") | `SUPORTE` |
+| Cobrança concreta com acusação de desrespeito ("DLC de armadura de cavalo… o desrespeito é tanto") | `MONETIZACAO` e `SUPORTE` |
+| "Vale cada centavo", "valeu meu dinheiro", mesmo sem citar o preço | `PRECO` |
+| Elogio ou crítica curta à jogabilidade ("boa jogabilidade", "gameplay legal", "gostei do combate") | `JOGABILIDADE` |
+| Dublagem, tradução ou legendas no idioma do jogador (português), ou a falta delas | `LOCALIZACAO` |
+| Progressão (evolução do personagem, níveis, desbloqueios) | `JOGABILIDADE` |
+| Variedade de builds (combinações de habilidades, equipamentos e atributos): é a profundidade do sistema de jogo | `JOGABILIDADE` |
+| Grind: repetir atividades para conseguir avançar | `DIFICULDADE` |
+| Dificuldade reclamada com carinho explícito, quando o autor deixa claro que gosta ("VAI TOMAR NO C*, JOGO DIFÍCIL DA PORRA. Mas eu amo :3", "apanho, apanho, mas é dahora") | `DIFICULDADE` = `POS` |
+| Dificuldade citada sem reclamação nem carinho explícito ("muito bom e viciante e difícil também") | `DIFICULDADE` = `NEU` (`NEG` só quando o autor reclama da dificuldade) |
+| Batalhas de chefe elogiadas ou criticadas como luta ("amei cada uma das batalhas de boss") | `JOGABILIDADE` (`DIFICULDADE` só quando fala do desafio) |
+| Ficar sem missão, o jogo não mostrar como avançar: falha de design de missões e de orientação do jogador | `JOGABILIDADE` |
+| Reaproveitamento visual ("a única crítica é as re-skins de bosses"): crítica à direção de arte | `ARTE` (não `CONTEUDO`) |
+| Piada ou referência à história sem opinião explícita ("dá pra levar chicotada da Megaera na cama 10/10") | nenhum aspecto (não é `NARRATIVA`) |
+| Especulação ou teoria da comunidade sobre o futuro do jogo ("estão até teorizando que vai ter mais vocações"): nada concreto | nenhum aspecto |
+| Manter ou perder o interesse depois de zerar, platinar ou fazer runs ("mesmo depois de platinar dá vontade de jogar mais", "depois da segunda run não me prendeu mais", NG+1, NG+2) | `CONTEUDO` (rejogabilidade) |
+| End game, jogo incompleto ou "feito pela metade" | `CONTEUDO` |
+| Tamanho da base de jogadores ("o jogo não cresce em número de players") | `COMUNIDADE` |
+| Ganância da empresa | `SUPORTE`, e também `MONETIZACAO` quando vem com cobrança concreta ("ganância corporativa, o jogo é repleto de microtransação") |
+| Crítica relativizada pelo próprio autor ("mesmo com fases repetitivas, não chega a ser um problema", "trama batida, mas ok") | polaridade `NEU` |
+| Crítica compensada por outro aspecto ("a variedade de áreas deixou a desejar, porém compensa com a trama") | cada aspecto com a sua polaridade (`CONTEUDO` = `NEG`, `NARRATIVA` = `POS`) |
+| O que o personagem faz na jogatina ("o protagonista tem uma única interação") | `JOGABILIDADE` (não `NARRATIVA`) |
+| Anúncio dos devs sobre o que vem por aí ("já disseram o que vai ser alterado") | no máximo `SUPORTE` (promessa), nunca `CONTEUDO` nem `JOGABILIDADE` |
+| Fechamento ou falência do jogo falando da atitude da empresa | `SUPORTE` = `NEG`; só a notícia ("o jogo já faliu") não tem aspecto |
+| Decisão do estúdio de tirar ou mudar algo ("remover a classe assassino foi cagada do estúdio") | `SUPORTE` |
+| Deslocamento pelo mapa e viagem rápida ("tem que andar vários quilômetros", fast travel) | `JOGABILIDADE` |
+| "Divertido", "gostoso de jogar", "viciante" sozinhos | nenhum aspecto (elogio geral; `JOGABILIDADE` precisa nomear jogabilidade, combate, mecânica ou controles) |
+| Microtransação que o autor diz não atrapalhar ("as microtransações são completamente ignoráveis") | `MONETIZACAO` = `POS` |
+| Preço citado como fato, sem avaliação ("paguei 70 reais") | nenhum aspecto |
+| Recomendação por perfil de jogador ("se você quer zerar rápido, nem vale a pena comprar") | `PRECO` = `NEU`; defeito sob condição ("no PC fraco trava") continua `NEG` |
+| Rejogabilidade dita sobre o jogo ("dá para zerar algumas vezes testando builds", NG+) | `CONTEUDO` |
+| Horas que o jogador passou ("joguei mais de 100 horas") | nenhum aspecto por causa disso |
+| "Dublagem" ou "dubladores" sem dizer o idioma ("a dublagem é ótima") | `LOCALIZACAO` (decida pelo texto, não pelo que se sabe do jogo) |
+| Vozes que o texto diz serem em outro idioma ("dublagem (inglês)", "vozes originais") | `NARRATIVA` |
 
 ### DLC
 

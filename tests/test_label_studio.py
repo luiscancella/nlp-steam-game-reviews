@@ -6,10 +6,12 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from steam_nlp.annotation import label_studio
+from steam_nlp.annotation import label_studio, taxonomy
 from steam_nlp.config import load_config
 
 ASPECTS = load_config("aspects")["aspects"]
+# exportações feitas com a interface da versão 2 ainda trazem BUGS
+ANNOTATION_ASPECTS = taxonomy.annotation_aspects(load_config("aspects"))
 # Exportação real do Label Studio 1.23.2 (projeto de teste, textos fictícios).
 REAL_EXPORT = json.loads((Path(__file__).parent / "fixtures" / "label_studio_export.json").read_text(encoding="utf-8"))
 
@@ -46,7 +48,7 @@ def test_tasks_carry_text_and_game_but_not_labels():
 
 
 def test_parse_real_export():
-    table, problems = label_studio.parse_export(REAL_EXPORT, ASPECTS)
+    table, problems = label_studio.parse_export(REAL_EXPORT, ANNOTATION_ASPECTS)
 
     assert problems == []
     first, second = table.set_index("recommendationid").loc[["111", "222"]].to_dict("records")
@@ -64,7 +66,7 @@ def test_problems_are_reported_without_losing_the_annotation():
         task("4", [choice("ironia", ["sim"])], cancelled=True),                                         # pulada
     ]
 
-    table, problems = label_studio.parse_export(export, ASPECTS)
+    table, problems = label_studio.parse_export(export, ANNOTATION_ASPECTS)
     rows = table.set_index("recommendationid")
 
     assert rows.loc["1", "aspect_BUGS"] == label_studio.MISSING_POLARITY
@@ -85,7 +87,7 @@ def test_latest_annotation_wins_and_display_text_is_mapped_to_code():
     newer["updated_at"] = "2026-11-10T11:00:00Z"
     export[0]["annotations"].append(newer)
 
-    table, problems = label_studio.parse_export(export, ASPECTS)
+    table, problems = label_studio.parse_export(export, ANNOTATION_ASPECTS)
 
     assert table.loc[0, "aspect_ARTE"] == "POS"
     assert problems == ["1: 2 anotações; usada a mais recente"]

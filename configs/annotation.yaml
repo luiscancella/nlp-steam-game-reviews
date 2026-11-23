@@ -11,7 +11,9 @@ max_words: 300
 # aspects.yaml, e para reviews com votos de "engraçada" (exemplos de ironia). A cota é
 # dividida igualmente entre as categorias; o que faltar numa categoria vai para o sorteio.
 quota_share: 0.4
-quota_aspects: [LOCALIZACAO, MONETIZACAO, SUPORTE, BUGS]
+# As amostras existentes foram criadas com a taxonomia versão 2, com cota de BUGS (registrado
+# no manifesto de cada amostra); BUGS foi absorvido por DESEMPENHO na versão 3 (D022).
+quota_aspects: [LOCALIZACAO, MONETIZACAO, SUPORTE, DESEMPENHO]
 quota_funny_votes: true          # categoria de reviews com votes_funny >= 1
 
 stages:
@@ -53,3 +55,18 @@ llm:
   # Limite da resposta: o JSON esperado tem bem menos; sem limite, o modelo às vezes
   # repetia texto até encher o contexto e a requisição estourava o tempo.
   max_response_tokens: 400
+
+# Claude pelo Claude Code sem interface (`claude -p`), com o plano do usuário em vez de
+# chave de API: llm-label --client claude-code [--model ...]. Mesmo prompt e mesmo schema
+# do Ollama. Os modelos atuais do Claude não aceitam temperatura nem semente: a rotulagem
+# não é reprodutível bit a bit; a reprodutibilidade vem dos rótulos e respostas salvos.
+claude_code:
+  model: claude-opus-5-5
+  effort: medium
+  timeout_seconds: 180
+  max_attempts: 3
+  # Reviews rotuladas ao mesmo tempo (um `claude -p` cada). Não muda o consumo total do plano,
+  # só a velocidade com que ele é gasto. 12 cabe folgado num Mac com 10 núcleos e 16 GB (cada
+  # processo usa ~60 MB e passa quase todo o tempo esperando a resposta). O Ollama fica em 1
+  # (seção llm sem `workers`).
+  workers: 12

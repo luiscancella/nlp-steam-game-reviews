@@ -37,7 +37,7 @@ import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score, precision_recall_fscore_support
 
-from steam_nlp.annotation import sampling
+from steam_nlp.annotation import sampling, taxonomy
 from steam_nlp.annotation import workflow as annotation_workflow
 from steam_nlp.annotation.label_studio import MISSING_POLARITY
 from steam_nlp.config import (ANNOTATIONS_DATA_DIR, FEATURES_DATA_DIR, PROCESSED_DATA_DIR, PROJECT_ROOT,
@@ -68,21 +68,24 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
                                                             processed_dir, annotations_dir)
     silver_names = [str(directory.relative_to(annotations_dir)) for directory in silver_dirs]
 
-    human = snapshots.read_table(inputs["human"], "annotations")
+    silver = taxonomy.merge_aspects(silver, aspects_config)
+    human = taxonomy.merge_aspects(snapshots.read_table(inputs["human"], "annotations"), aspects_config)
     # reviews com aspecto marcado sem polaridade ficam de fora (a importação já as aponta como problema)
     human = human[~human[[f"aspect_{c}" for c in codes]].isin([MISSING_POLARITY]).any(axis=1)]
     gold_ids = human["recommendationid"].tolist()
     reviews = snapshots.read_table(processed_snapshot_dir, "reviews").set_index("recommendationid")
 
     predictions = {"keywords": keyword_predictions(reviews.loc[gold_ids, "review"], aspects),
-                   "llm": snapshots.read_table(inputs["llm"], "annotations").set_index("recommendationid").loc[gold_ids]}
+                   "llm": taxonomy.merge_aspects(snapshots.read_table(inputs["llm"], "annotations"), aspects_config)
+                   .set_index("recommendationid").loc[gold_ids]}
     feature_dir = feature_sets.ensure(config, settings["features"], processed_snapshot_dir, features_dir, root)
     silver = silver[silver["irony"].notna()]           # descarta reviews em que o LLM falhou
     predictions["tfidf_silver"], training = silver_model_predictions(
         feature_dir, silver, gold_ids, codes, settings)
     bertimbau_dir = bertimbau_experiment.latest_run(results_dir, processed_snapshot_dir.name, silver_names)
     if bertimbau_dir is not None:
-        predictions["bertimbau_silver"] = (snapshots.read_table(bertimbau_dir, "predictions")
+        predictions["bertimbau_silver"] = (taxonomy.merge_aspects(snapshots.read_table(bertimbau_dir, "predictions"),
+                                                                  aspects_config)
                                            .set_index("recommendationid").loc[gold_ids])
     approaches = list(predictions)
 

@@ -1,6 +1,25 @@
 # Taxonomia de aspectos usada na anotação, nos rótulos de LLM e nos modelos.
 # Versão 2 (10/11/2026): os 11 aspectos do plano mais SUPORTE, criado a partir da
 # modelagem de tópicos e da frequência por palavra-chave no treino (PROJETO.md D013).
+# Versão 3 (18/11/2026): BUGS absorvido por DESEMPENHO, que passa a cobrir o problema
+# técnico inteiro (PROJETO.md D022). As anotações feitas com a interface da versão 2
+# guardam aspect_BUGS; a junção é feita na leitura (campo `merged`, annotation/taxonomy.py).
+# Ainda na versão 3, calibração com o piloto (18/11/2026, PROJETO.md D025): balanceamento
+# passa de DIFICULDADE para JOGABILIDADE; "vale a pena" só é PRECO ligado a compra ou preço;
+# jogar com amigos (COMUNIDADE) e atualizações e correções (SUPORTE) ficam explícitos;
+# LOCALIZACAO é tudo o que envolve o idioma do jogador, decidido só pelo texto ("dublagem" sem
+# idioma é LOCALIZACAO; vozes que o texto diz serem em outro idioma são NARRATIVA);
+# elogio curto à jogabilidade ("boa jogabilidade") já é JOGABILIDADE. Revisão do ouro (D025):
+# progressão e variedade de builds são JOGABILIDADE; rejogabilidade só pelo jogo, não pelas
+# horas do jogador; desrespeito ou descaso com o consumidor é SUPORTE; dificuldade reclamada
+# com carinho é DIFICULDADE POS. Revisão do ouro, segunda parte (20/11/2026, D025): carinho só
+# quando explícito; batalhas de chefe elogiadas como luta e ficar sem saber como avançar nas
+# missões são JOGABILIDADE; reaproveitamento visual (re-skins) é ARTE; piadas sem opinião e
+# especulação sobre o futuro do jogo não têm aspecto (regra 7 do prompt). Fechamento da revisão
+# (22/11/2026, D025): rejogabilidade inclui manter ou perder o interesse depois de zerar; end
+# game e jogo incompleto são CONTEUDO; base de jogadores é COMUNIDADE; ganância é sempre
+# SUPORTE; decisão do estúdio de tirar ou mudar algo é SUPORTE; deslocamento é JOGABILIDADE;
+# microtransação ignorável é MONETIZACAO POS; preço citado como fato não tem aspecto.
 # Mudar aspectos depois da anotação exige reanotar (PROJETO.md D013); revisar só até
 # o fim da rodada de calibração.
 #
@@ -12,88 +31,146 @@
 #                 reviews na amostra de anotação. Não são rótulos: uma palavra-chave não
 #                 implica o aspecto, e o aspecto pode aparecer sem nenhuma delas.
 
-version: 2
+version: 3
+
+# aspecto antigo -> aspecto que o absorveu
+merged:
+  BUGS: DESEMPENHO
 
 aspects:
   DESEMPENHO:
-    name: Otimização e requisitos
-    covers: FPS, engasgos, queda de desempenho, tempo de carregamento, otimização, requisitos de hardware e de sistema (inclusive TPM e secure boot exigidos pelo anti-cheat).
+    name: Desempenho e defeitos técnicos
+    covers: FPS, engasgos, queda de desempenho, tempo de carregamento, otimização, requisitos de hardware e de sistema (inclusive TPM e secure boot exigidos pelo anti-cheat), crash, erros, jogo que fecha ou não abre, travas de progressão, softlock, saves corrompidos, glitches.
     boundaries: >
-      Lentidão, queda de FPS e travamentos momentâneos são DESEMPENHO; o jogo fechar,
-      dar erro ou quebrar a progressão é BUGS. "Trava" sem outra pista é DESEMPENHO.
-    keywords: [fps, otimiza, desempenho, performance, rodar, roda bem, roda mal, pesado, lag, stutter, travand, travament, trava, requisit, placa de video, gpu, cpu, carregamento, loading, bios, tpm, secure boot]
+      O problema técnico em si é DESEMPENHO, seja lentidão ou defeito; a demora da
+      desenvolvedora em corrigi-lo é SUPORTE. Gráficos bonitos são ARTE; gráficos que
+      pesam ou derrubam o FPS são DESEMPENHO.
+    keywords: [fps, otimiza, desempenho, performance, rodar, roda bem, roda mal, pesado, lag, stutter, travand, travament, trava, requisit, placa de video, gpu, cpu, carregamento, loading, bios, tpm, secure boot, bug, crash, glitch, fecha sozinho, softlock, erro, quebrad, corromp]
   JOGABILIDADE:
     name: Mecânicas e controles
-    covers: Mecânicas, combate, controles, responsividade, game feel, interface e menus.
+    covers: >
+      Mecânicas, combate, controles, responsividade, game feel, interface, menus e
+      balanceamento de armas, classes, personagens ou equipes, progressão (evolução do
+      personagem, níveis, desbloqueios), variedade de builds (combinações de habilidades,
+      equipamentos e atributos), design de missões e orientação do jogador (o jogo não mostrar
+      como avançar, ficar sem missão) e as batalhas, inclusive contra chefes, avaliadas como
+      luta ("amei cada uma das batalhas de boss"), deslocamento pelo mapa e viagem rápida
+      ("tem que andar vários quilômetros", "fast travel") e o que o personagem faz na jogatina
+      ("o protagonista tem uma única interação"). Elogio ou crítica curta já conta ("boa jogabilidade",
+      "gameplay legal", "gostei do combate"), mas precisa nomear jogabilidade, combate,
+      mecânica ou controles.
     boundaries: >
-      Repetição e volume de atividades são CONTEUDO; quão difícil ou injusto o jogo é
-      fica em DIFICULDADE.
-    keywords: [jogabilidade, gameplay, mecanica, controle, combate, movimentac, interface]
+      "Divertido", "gostoso de jogar" e "viciante" sozinhos são elogio geral ao jogo, sem
+      aspecto. A decisão do estúdio de tirar ou mudar algo ("remover a classe assassino foi
+      cagada do estúdio") é SUPORTE. Repetição e volume de atividades são CONTEUDO; quão difícil o jogo é (desafio, curva
+      de aprendizado, grind) fica em DIFICULDADE, mas balanceamento ("personagem quebrado",
+      "arma apelona", "desbalanceado") é JOGABILIDADE. Chefe só é DIFICULDADE quando a review fala
+      do desafio ("chefes difíceis demais"); a batalha elogiada ou criticada como luta é JOGABILIDADE.
+    keywords: [jogabilidade, gameplay, mecanica, controle, combate, movimentac, interface, desbalance, balanceamento, progressao, build]
   NARRATIVA:
     name: História e personagens
     covers: Roteiro, enredo, final, personagens, escrita e atuação de voz como interpretação.
     boundaries: >
-      A qualidade da dublagem ou tradução em português é LOCALIZACAO; a atuação em si,
-      em qualquer idioma, é NARRATIVA.
+      Dublagem e tradução no idioma do jogador (português) são LOCALIZACAO, inclusive
+      "dublagem" sem idioma; vozes e atuação que o texto diz serem em outro idioma são
+      NARRATIVA (ver LOCALIZACAO). Piada ou referência à história sem opinião explícita ("dá pra
+      levar chicotada da Megaera na cama 10/10") não é NARRATIVA.
     keywords: [historia, enredo, roteiro, narrativa, personage, lore, campanha, final do jogo]
   ARTE:
     name: Visual e som
-    covers: Gráficos, direção de arte, cenários, trilha sonora e efeitos sonoros.
+    covers: Gráficos, direção de arte, cenários, trilha sonora, efeitos sonoros e reaproveitamento visual (re-skins de chefes ou inimigos).
     boundaries: >
       Gráficos bonitos são ARTE; gráficos que pesam ou derrubam o FPS são DESEMPENHO.
+      Re-skins ("a única crítica é as re-skins de bosses") são crítica à direção de arte: ARTE,
+      não CONTEUDO.
     keywords: [grafic, visual, direcao de arte, trilha sonora, musica, audio, cenario, paisage, ambientac]
   DIFICULDADE:
-    name: Dificuldade e balanceamento
-    covers: Curva de aprendizado, desafio, injustiça, chefes, grind e balanceamento de armas, classes ou personagens.
+    name: Dificuldade
+    covers: Curva de aprendizado, desafio, injustiça, chefes difíceis ou fáceis demais e grind.
     boundaries: >
-      Desbalanceamento entre jogadores no competitivo é DIFICULDADE; trapaça é
-      COMUNIDADE; vantagem comprada é MONETIZACAO.
-    keywords: [dificil, facil, dificuldade, desafiador, desafio, grind, farmar, desbalance, balanceamento]
+      Balanceamento, progressão e builds são JOGABILIDADE; grind (repetir atividades para
+      conseguir avançar) é DIFICULDADE. Trapaça é COMUNIDADE; vantagem comprada é MONETIZACAO.
+      Polaridade: NEG só quando o autor reclama da dificuldade; reclamada com carinho explícito,
+      quando o autor deixa claro que gosta dela ou do jogo por causa dela ("JOGO DIFÍCIL DA
+      PORRA. Mas eu amo", "apanho, apanho, mas é dahora"), é POS; citada sem reclamação nem
+      carinho explícito ("viciante e difícil também") é NEU. Batalhas de chefe elogiadas como
+      luta são JOGABILIDADE.
+    keywords: [dificil, facil, dificuldade, desafiador, desafio, grind, farmar]
   CONTEUDO:
     name: Volume e duração
-    covers: Quantidade de conteúdo, duração, rejogabilidade, repetição, mods e conteúdo adicionado por atualizações.
+    covers: >
+      Quantidade de conteúdo, duração, end game, jogo incompleto ou "feito pela metade",
+      rejogabilidade, repetição, mods e conteúdo adicionado por atualizações.
     boundaries: >
       Elogiar ou criticar o conteúdo novo de uma atualização é CONTEUDO; a política de
-      atualizações da desenvolvedora (ritmo, abandono, promessas) é SUPORTE.
+      atualizações da desenvolvedora (ritmo, abandono, promessas) é SUPORTE. Rejogabilidade
+      só conta quando o texto fala do jogo ("dá para zerar algumas vezes testando builds",
+      NG+) ou do interesse que ele mantém ou perde depois de zerar, platinar ou fazer runs
+      ("mesmo depois de platinar dá vontade de jogar mais", "depois da segunda run não me
+      prendeu mais"); as horas que o jogador passou, sozinhas ("joguei mais de 100 horas"),
+      não são CONTEUDO. Conteúdo futuro anunciado pelos devs não é CONTEUDO (no máximo SUPORTE,
+      como promessa).
+      Variedade de builds é JOGABILIDADE; re-skins de chefes ou inimigos são ARTE.
     keywords: [conteudo, curto, repetitiv, rejogabilidade, fases, mods, horas de jogo, pouco conteudo]
   PRECO:
     name: Custo-benefício
-    covers: Preço do jogo, promoção, "vale a pena", "vale cada centavo".
+    covers: >
+      Preço do jogo, promoção, "vale cada centavo", "vale o preço" e "vale a pena" quando
+      ligado à compra ou ao preço ("vale a pena comprar", "na promoção vale a pena").
     boundaries: >
       Preço do jogo base é PRECO; cobranças adicionais dentro do jogo (DLC, passe,
-      microtransação) são MONETIZACAO.
+      microtransação) são MONETIZACAO. "Vale a pena" como recomendação geral, sem falar
+      de compra ou preço ("pra quem gosta de história vale a pena"), não é aspecto. Preço
+      citado como fato, sem avaliação ("paguei 70 reais"), não é aspecto. Recomendação por
+      perfil de jogador ("se você quer zerar rápido, nem vale a pena comprar") é NEU.
     keywords: [preco, caro, barato, promocao, desconto, reais, vale a pena, vale cada centavo, custo beneficio]
-  BUGS:
-    name: Defeitos
-    covers: Crash, erros, jogo que fecha ou não abre, travas de progressão, softlock, saves corrompidos, glitches.
-    boundaries: >
-      Ver DESEMPENHO para lentidão; um defeito em si é BUGS, a demora da desenvolvedora
-      em corrigi-lo é SUPORTE.
-    keywords: [bug, crash, glitch, fecha sozinho, softlock, erro, quebrad, corromp]
   COMUNIDADE:
     name: Multijogador e social
-    covers: Matchmaking, servidores, filas, cheaters, toxicidade, comunidade e a experiência de jogar com amigos.
+    covers: >
+      Matchmaking, servidores, filas, cheaters, toxicidade, comunidade, tamanho da base de
+      jogadores ("o jogo não cresce em número de players") e a experiência de
+      jogar com amigos ou em cooperativo ("joguei com meu irmão e foi divertido").
     boundaries: >
       Cheaters e anti-cheat que não funciona são COMUNIDADE; banimento injusto ou
-      política de anti-cheat são SUPORTE.
+      política de anti-cheat são SUPORTE. Jogar com amigos conta mesmo sem falar de
+      servidores ou partidas online.
     keywords: [servidor, matchmaking, partida, cheater, hacker, hack, toxic, comunidade, multiplayer, multijogador, online, ranked, ping, fila, amigos]
   MONETIZACAO:
     name: Cobrança extra
     covers: DLC, passe de batalha, microtransações, skins e loja, pay-to-win, caixas e gacha.
     boundaries: >
-      Cobrança concreta dentro do jogo é MONETIZACAO; acusação genérica de ganância da
-      empresa, sem cobrança específica, é SUPORTE.
+      Cobrança concreta dentro do jogo é MONETIZACAO; acusação de ganância da empresa é
+      sempre SUPORTE, e também MONETIZACAO quando vem com cobrança concreta ("ganância
+      corporativa, o jogo é repleto de microtransação"). Cobrança concreta com acusação de
+      desrespeito ao consumidor ("DLC de armadura de cavalo… o desrespeito é tanto") é
+      MONETIZACAO e SUPORTE. Microtransação que o autor diz não atrapalhar ("as
+      microtransações são completamente ignoráveis") é POS.
     keywords: [microtransa, dlc, passe de batalha, battle pass, skin, loja, pay to win, p2w, caixa, loot box, gacha, moeda, cosmetic]
   LOCALIZACAO:
     name: Português
-    covers: Qualidade da tradução e da dublagem em português, legendas e ausência do idioma.
+    covers: >
+      Tudo o que envolve o idioma do jogador, o português: dublagem, tradução, legendas e
+      a falta delas.
     boundaries: >
-      Só o que se refere ao português (ou à falta dele); atuação de voz em geral é NARRATIVA.
+      Decida pelo que está escrito, não pelo que se sabe do jogo. "Dublagem" ou "dubladores"
+      sem idioma é LOCALIZACAO (no português do Brasil, a palavra indica a versão em
+      português). Só é NARRATIVA quando o texto diz que as vozes são em outro idioma
+      ("dublagem (inglês)", "vozes originais"): aí é atuação de voz.
     keywords: [traducao, traduzid, dublage, dublad, legenda, portugues, pt br, ptbr, idioma, localizac]
   SUPORTE:
     name: Suporte e decisões da desenvolvedora
-    covers: Postura da desenvolvedora ou publicadora - atualizações e correções (ou a falta delas), abandono do jogo, promessas, comunicação, banimentos e suporte ao jogador, launchers e contas obrigatórios, ganância como crítica genérica.
+    covers: >
+      Postura da desenvolvedora ou publicadora - atualizações e correções, elogiadas ou
+      criticadas, ou a falta delas ("estão corrigindo os bugs", "os updates são bons"),
+      abandono do jogo, promessas e anúncios do que vem por aí, comunicação, banimentos e
+      suporte ao jogador, launchers e contas obrigatórios, decisões do estúdio de tirar ou
+      mudar algo do jogo, ganância, desrespeito ou descaso com o
+      consumidor e com os jogadores ("o desrespeito é tanto", "descaso com os jogadores").
     boundaries: >
-      Criado na versão 2. Defeitos e lentidão em si são BUGS e DESEMPENHO; a reação da
-      desenvolvedora a eles é SUPORTE. Cobrança concreta é MONETIZACAO.
+      Criado na versão 2. Defeitos e lentidão em si são DESEMPENHO; a reação da
+      desenvolvedora a eles é SUPORTE. Cobrança concreta é MONETIZACAO; se a review também
+      acusa desrespeito com o consumidor, marque SUPORTE junto. O que uma
+      atualização trouxe (modos, mapas, itens) é CONTEUDO; o jogo receber ou não
+      atualizações e correções é SUPORTE. Fechamento ou falência do jogo é SUPORTE NEG quando
+      a review fala da atitude da empresa; só a notícia ("o jogo já faliu") não é aspecto.
     keywords: [empresa, desenvolvedor, devs, produtora, publicadora, suporte, patch, abandon, launcher, lucro, ganancia, banid, banimento]
