@@ -1,0 +1,52 @@
+{
+  "experiment": "annotation_agreement",
+  "input": {
+    "ouro": {
+      "import": "20261109-205719_v1/ouro/imports/20261117-204350",
+      "files": {
+        "annotations.parquet": {
+          "bytes": 18742,
+          "sha256": "176647906d79627a1c47f205549d70ea976931134d882f5b3550b92bf6f23503",
+          "rows": 500
+        },
+        "export.json": {
+          "bytes": 882757,
+          "sha256": "9478327400c73e5f911cfaf24bad793d204a8328f05caf471107a53afefdc0ed"
+        },
+        "report.json": {
+          "bytes": 105,
+          "sha256": "766aef958fad7b12a92d448d4c9fcda25b3ab9c6b8576844d35511e5eef3264a"
+        }
+      }
+    },
+    "reanotacao": {
+      "import": "20261109-205719_v1/reanotacao/imports/20261118-161549",
+      "files": {
+        "annotations.parquet": {
+          "bytes": 11142,
+          "sha256": "ac00a9701a5c608418efa5cfe3b95e71fd3cc4fc58a4db8ba9de498dfa2cb494",
+          "rows": 50
+        },
+        "export.json": {
+          "bytes": 89100,
+          "sha256": "b9a79d18b64f37ede858cb734892476b0b0c24a7e31187235cc195e2862449ca"
+        },
+        "report.json": {
+          "bytes": 159,
+          "sha256": "be11ec75ed0c3d91c95416874efc96fe374ac6f2523381a6505cccc5e2e8ca02"
+        }
+      }
+    }
+  },
+  "created_at": "2026-11-18T16:15:50+00:00",
+  "code": {
+    "git_commit": "962f2b33e24fa50d674fa17d75234c75dc9e7d87",
+    "uncommitted_changes": true
+  },
+  "files": {
+    "agreement.json": {
+      "bytes": 3215,
+      "sha256": "31ac5fa6abeea91f117fab9a13fbbf25a2ff734cd95530b880f7029ccd12b6c0"
+    }
+  }
+}

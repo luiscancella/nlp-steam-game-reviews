@@ -627,7 +627,7 @@ Com um anotador (D014) e sem reanotação, não há medida da confiabilidade dos
 limitação deve constar do relatório.
 
 **Estado:**
-Válida.
+Substituída pela D023 (reanotação feita em 18/11/2026).
 
 ### Decisão D017 — Recorte por prazo e desenho dos experimentos
 
@@ -937,6 +937,35 @@ com 11 sobre as mesmas previsões (`results/aspects/20261118-170728`): F1 macro 
 0,70, LLM 0,55, TF-IDF 0,51, BERTimbau 0,54 (este com previsões de um modelo treinado com 12
 aspectos, juntadas na leitura). Concordância ouro × reanotação recalculada em
 `results/annotation_agreement/20261118-170723` (Kappa médio de menção 0,85).
+
+**Estado:**
+Válida.
+
+### Decisão D023 — Reanotação de 50 reviews do ouro
+
+**Contexto:**
+A D016 deixou o ouro sem medida de confiabilidade. Com o prazo estendido, a reanotação cega das 50
+reviews de `reanotacao` (todas do ouro) ficou possível com o intervalo de pelo menos uma semana da
+D015 (ouro em 11/11/2026, reanotação em 18/11/2026), em projeto separado do Label Studio.
+
+**Decisão:**
+Reanotar, por decisão do autor (18/11/2026).
+
+**Observação (`results/annotation_agreement/20261118-161550`, taxonomia versão 2):**
+- Kappa médio de menção 0,83 (de 0,65 em BUGS a 1,0 em DIFICULDADE e LOCALIZACAO); ironia:
+  concordância 0,96, Kappa 0,73.
+- Os LLMs ficam bem abaixo (Kappa médio de menção qwen2.5 0,46; qwen3:8b 0,58 no experimento): há
+  espaço para um rotulador melhor, e o erro deles não é ruído do ouro.
+- CONTEUDO: 0,73 intra-anotador contra 0,40 dos LLMs. A baixa concordância dos modelos vem de o
+  prompt não transmitir o critério, não de o aspecto ser instável para o anotador.
+- Por aspecto, os valores dependem de poucas reviews (2 ou 3 em BUGS, COMUNIDADE e MONETIZACAO);
+  reportar o Kappa médio e tratar os demais como indicativos. Uma review (220444334) ficou com
+  JOGABILIDADE sem polaridade.
+
+**Consequência:**
+O relatório deve declarar que a medida é de consistência de um anotador consigo mesmo (repete os
+próprios vieses, tende a ser maior que a concordância entre anotadores) e que a memória da primeira
+anotação pode inflá-la.
 
 **Estado:**
 Válida.
