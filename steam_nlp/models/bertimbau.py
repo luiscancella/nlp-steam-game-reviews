@@ -2,13 +2,14 @@
 
 O que faz:
     - menção: uma saída por aspecto (multirrótulo, sigmoide). Perda BCE com
-      `pos_weight` por aspecto (negativos / positivos no treino), para que aspectos
-      raros não sejam ignorados. Um aspecto é previsto quando a probabilidade passa
-      do limiar dele: `mention_threshold` para todos, ou um limiar por aspecto
-      escolhido na validação (choose_thresholds);
+      `pos_weight` por aspecto (negativos / positivos no treino, elevado a
+      `loss_weight_power`), para que aspectos raros não sejam ignorados. Um aspecto
+      é previsto quando a probabilidade passa do limiar dele: `mention_threshold`
+      para todos, ou um limiar por aspecto escolhido na validação (choose_thresholds);
     - polaridade: o par (nome do aspecto, review) entra como duas sentenças e o
       modelo escolhe NEG, NEU ou POS. Perda com peso por classe (inverso da
-      frequência), porque NEU é rara;
+      frequência, elevado a `loss_weight_power`), porque NEU é rara. Com potência 1
+      os pesos são os inteiros; 0,5 usa a raiz (pesos suavizados); 0 desliga os pesos;
     - treina `epochs` épocas com AdamW e taxa com aquecimento e queda lineares, e
       volta ao estado da época com maior F1 macro na validação. O estado fica em
       memória: nada é gravado em disco.
@@ -45,7 +46,8 @@ def fit_mention(model, tokenizer, texts: list[str], labels: np.ndarray, validati
                 validation_labels: np.ndarray, settings: dict, seed: int, device: str):
     labels = np.asarray(labels, dtype=bool)
     positives = labels.sum(axis=0)
-    pos_weight = torch.tensor((len(labels) - positives) / np.maximum(positives, 1), dtype=torch.float32)
+    ratio = (len(labels) - positives) / np.maximum(positives, 1)
+    pos_weight = torch.tensor(ratio ** settings["loss_weight_power"], dtype=torch.float32)
     loss_function = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight.to(device))
     targets = torch.tensor(labels, dtype=torch.float32)
 
@@ -82,7 +84,8 @@ def fit_polarity(model, tokenizer, aspect_names: list[str], texts: list[str], la
                  validation: tuple[list[str], list[str], list[str]], settings: dict, seed: int, device: str):
     indices = np.array([POLARITIES.index(label) for label in labels])
     counts = np.bincount(indices, minlength=len(POLARITIES))
-    weights = torch.tensor(len(indices) / (len(POLARITIES) * np.maximum(counts, 1)), dtype=torch.float32)
+    balanced = len(indices) / (len(POLARITIES) * np.maximum(counts, 1))
+    weights = torch.tensor(balanced ** settings["loss_weight_power"], dtype=torch.float32)
     loss_function = torch.nn.CrossEntropyLoss(weight=weights.to(device))
     validation_names, validation_texts, validation_labels = validation
 

@@ -14,7 +14,8 @@ from steam_nlp.storage import export as snapshots  # noqa: E402
 WORDS = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "muito", "bug", "crash", "caro", "jogo", "bom", "preço",
          "defeitos", "custo"]
 SETTINGS = {"model": "bert/minusculo", "model_revision": "abc", "max_length": 16, "batch_size": 4,
-            "learning_rate": 1e-3, "epochs": 2, "warmup_share": 0.1, "validation_share": 0.3,
+            "learning_rate": 1e-3, "epochs": 2, "warmup_share": 0.1, "loss_weight_power": 0.5,
+            "validation_share": 0.3,
             "mention_threshold": 0.5, "tune_mention_threshold": True,
             "mention_threshold_candidates": [0.1, 0.3, 0.5, 0.7, 0.9], "predict_split": "test"}
 ASPECTS_CONFIG = {"version": 2, "aspects": {

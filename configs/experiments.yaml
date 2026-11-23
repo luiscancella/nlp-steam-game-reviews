@@ -106,6 +106,10 @@ bertimbau:
   learning_rate: 2.0e-5
   epochs: 8                         # 4 no plano; o F1 de validação ainda subia na 4ª (D021)
   warmup_share: 0.1                 # fração dos passos com aquecimento linear da taxa
+  # Potência dos pesos da perda (pos_weight da menção e peso por classe da polaridade).
+  # 1 = inverso da frequência (até 22/11): marcava NEU e aspectos raros demais no ouro.
+  # 0.5 = raiz dos pesos (suavizados).
+  loss_weight_power: 0.5
   # Não há rótulos de aspecto na validação: uma parte dos jogos da prata fica de fora
   # do treino para escolher a melhor época (F1 macro contra os rótulos do LLM).
   validation_share: 0.15
