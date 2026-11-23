@@ -87,7 +87,7 @@ def run(config: dict, processed_snapshot: str | None = None, processed_dir: Path
         snapshots.write_manifest(output_dir, {
             "experiment": "sentiment_baseline",
             "input": {"processed_snapshot": processed_snapshot_dir.name,
-                      "features": {"dir": str(feature_dir.relative_to(features_dir)),
+                      "features": {"dir": feature_dir.relative_to(features_dir).as_posix(),
                                    "files": snapshots.read_manifest(feature_dir)["files"]}},
             "seed": config["seed"],
             "sentiment_classification_config": settings,

@@ -244,7 +244,7 @@ class ClaudeCodeClient:
         with tempfile.TemporaryDirectory() as empty_dir:
             try:
                 finished = subprocess.run(self.command(system, prompt, schema), cwd=empty_dir, capture_output=True,
-                                          text=True, timeout=self.timeout_seconds)
+                                          text=True, encoding="utf-8", timeout=self.timeout_seconds)
             except subprocess.TimeoutExpired as timeout:
                 raise LabelerError(f"tempo esgotado: {timeout}") from timeout
         try:

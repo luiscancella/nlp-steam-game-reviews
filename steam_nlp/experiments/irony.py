@@ -73,7 +73,7 @@ def run(config: dict, processed_snapshot: str | None = None, processed_dir: Path
     if gold_import is not None:
         human = snapshots.read_table(gold_import, "annotations")[["recommendationid", "irony"]]
         results["part_b"] = part_b(table, human)
-        results["part_b"]["gold_import"] = str(gold_import.relative_to(annotations_dir))
+        results["part_b"]["gold_import"] = gold_import.relative_to(annotations_dir).as_posix()
     else:
         results["part_b"] = None
 
@@ -85,9 +85,9 @@ def run(config: dict, processed_snapshot: str | None = None, processed_dir: Path
             "experiment": "irony",
             "input": {
                 "processed_snapshot": processed_snapshot_dir.name,
-                "sentiment_scores": {"dir": str(scores_dir.relative_to(features_dir)),
+                "sentiment_scores": {"dir": scores_dir.relative_to(features_dir).as_posix(),
                                      "files": snapshots.read_manifest(scores_dir)["files"]},
-                "sentiment_baseline": {"dir": str(baseline_dir.relative_to(results_dir)),
+                "sentiment_baseline": {"dir": baseline_dir.relative_to(results_dir).as_posix(),
                                        "files": snapshots.read_manifest(baseline_dir)["files"]},
                 "gold_import": results["part_b"]["gold_import"] if gold_import is not None else None,
             },

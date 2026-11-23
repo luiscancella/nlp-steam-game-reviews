@@ -66,7 +66,7 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
               "llm": annotation_workflow.latest_llm_labels(gold_dir)}
     silver, silver_dirs = annotation_workflow.silver_labels(config["silver_stages"], processed_snapshot,
                                                             processed_dir, annotations_dir)
-    silver_names = [str(directory.relative_to(annotations_dir)) for directory in silver_dirs]
+    silver_names = [directory.relative_to(annotations_dir).as_posix() for directory in silver_dirs]
 
     silver = taxonomy.merge_aspects(silver, aspects_config)
     human = taxonomy.merge_aspects(snapshots.read_table(inputs["human"], "annotations"), aspects_config)
@@ -112,14 +112,14 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
         snapshots.write_table(table.reset_index(), output_dir, "predictions")
         snapshots.write_manifest(output_dir, {
             "experiment": "aspects",
-            "input": {name: {"dir": str(path.relative_to(annotations_dir)),
+            "input": {name: {"dir": path.relative_to(annotations_dir).as_posix(),
                              "files": snapshots.read_manifest(path)["files"]} for name, path in inputs.items()},
             "silver": [{"dir": name, "files": snapshots.read_manifest(directory)["files"]}
                        for name, directory in zip(silver_names, silver_dirs)],
-            "bertimbau": ({"dir": str(bertimbau_dir.relative_to(results_dir)),
+            "bertimbau": ({"dir": bertimbau_dir.relative_to(results_dir).as_posix(),
                            "files": snapshots.read_manifest(bertimbau_dir)["files"]}
                           if bertimbau_dir is not None else None),
-            "features": str(feature_dir.relative_to(features_dir)),
+            "features": feature_dir.relative_to(features_dir).as_posix(),
             "aspect_classification_config": settings,
             "aspects_version": aspects_config["version"],
         })

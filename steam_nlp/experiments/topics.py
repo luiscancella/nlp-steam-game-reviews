@@ -91,7 +91,7 @@ def run(config: dict, processed_snapshot: str | None = None, processed_dir: Path
             "experiment": "topic_modeling",
             "input": {
                 "processed_snapshot": processed_snapshot_dir.name,
-                "features": {method: {"dir": str(path.relative_to(features_dir)),
+                "features": {method: {"dir": path.relative_to(features_dir).as_posix(),
                                       "files": snapshots.read_manifest(path)["files"]}
                              for method, path in feature_dirs.items()},
             },

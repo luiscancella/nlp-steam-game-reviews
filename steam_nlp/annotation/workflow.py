@@ -138,7 +138,7 @@ def import_annotations(aspects_config: dict, stage: str, export_file: Path, proc
         snapshots.write_manifest(output_dir, {
             "layer": "annotations",
             "stage": stage,
-            "input": {"sample": str(stage_dir.relative_to(annotations_dir)), "files": sample_manifest["files"]},
+            "input": {"sample": stage_dir.relative_to(annotations_dir).as_posix(), "files": sample_manifest["files"]},
             "aspects": {"version": aspects_config["version"], "sha256": aspects_sha},
             "counts": {key: report[key] for key in ("sample_size", "annotated", "missing")},
         })
@@ -161,7 +161,7 @@ def agreement(aspects_config: dict, first_stage: str, second_stage: str, process
                               "aspects": table.to_dict("records")}, output_dir, "agreement")
         snapshots.write_manifest(output_dir, {
             "experiment": "annotation_agreement",
-            "input": {stage: {"import": str(path.relative_to(annotations_dir)),
+            "input": {stage: {"import": path.relative_to(annotations_dir).as_posix(),
                               "files": snapshots.read_manifest(path)["files"]} for stage, path in imports.items()},
         })
     return results_dir / "annotation_agreement" / timestamp
@@ -242,7 +242,7 @@ def label_with_llm(config: dict, aspects_config: dict, stage: str, client=None, 
             "labeler": "llm",
             "llm": settings,
             "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
-            "input": {"sample": str(stage_dir.relative_to(annotations_dir)),
+            "input": {"sample": stage_dir.relative_to(annotations_dir).as_posix(),
                       "files": snapshots.read_manifest(stage_dir)["files"]},
             "aspects": {"version": aspects_config["version"], "sha256": snapshots.describe_file(aspects_file)["sha256"]},
         })

@@ -135,7 +135,7 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
         snapshots.write_manifest(output_dir, {
             "experiment": "bertimbau",
             "input": {"processed_snapshot": processed_snapshot_dir.name,
-                      "silver": [{"dir": str(directory.relative_to(annotations_dir)),
+                      "silver": [{"dir": directory.relative_to(annotations_dir).as_posix(),
                                   "files": snapshots.read_manifest(directory)["files"]}
                                  for directory in silver_dirs]},
             "bertimbau_config": settings,
