@@ -1,0 +1,111 @@
+{
+  "experiment": "bertimbau",
+  "input": {
+    "processed_snapshot": "20261109-205719_v1",
+    "silver": [
+      {
+        "dir": "20261109-205719_v1/prata/llm/claude-opus-5-5_20261122-165540",
+        "files": {
+          "annotations.parquet": {
+            "bytes": 21775,
+            "sha256": "06a1f87edec352a88ade365257d0867cbe1e72cfa5337c0d2af40f50a7a73078",
+            "rows": 1500
+          },
+          "prompt.txt": {
+            "bytes": 12082,
+            "sha256": "5a3ff26ec0847eb904c1d5245df29ade242d933ac1b90ad74055c525e5332d75"
+          },
+          "report.json": {
+            "bytes": 162,
+            "sha256": "3e829b64b3e85b21762c57eccb5f3e49f15114de088dd5ef17070d4202940911"
+          },
+          "responses.jsonl": {
+            "bytes": 1106865,
+            "sha256": "9c81b81e355f5e187484c3a9b935c6159919223e34930e8c366c81772fae19ea"
+          }
+        }
+      },
+      {
+        "dir": "20261109-205719_v1/prata_extra/llm/claude-opus-5-5_20261122-173118",
+        "files": {
+          "annotations.parquet": {
+            "bytes": 21758,
+            "sha256": "a4b5520c62e3494f208837b3fc51712943b4ee442f47d291f4e196b030002df1",
+            "rows": 1500
+          },
+          "prompt.txt": {
+            "bytes": 12082,
+            "sha256": "5a3ff26ec0847eb904c1d5245df29ade242d933ac1b90ad74055c525e5332d75"
+          },
+          "report.json": {
+            "bytes": 162,
+            "sha256": "5d8b4ba4ada1bd967c34ff27070d7ece6f2b3b4cf8824eda70f44339371635c7"
+          },
+          "responses.jsonl": {
+            "bytes": 1085089,
+            "sha256": "1ac1ef0152d111d3e837137b894a948efd3229ec49ba237b1d5beb5067debd73"
+          }
+        }
+      }
+    ]
+  },
+  "bertimbau_config": {
+    "model": "neuralmind/bert-base-portuguese-cased",
+    "model_revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+    "max_length": 256,
+    "batch_size": 16,
+    "learning_rate": 2e-05,
+    "epochs": 8,
+    "warmup_share": 0.1,
+    "loss_weight_power": 0.5,
+    "mixed_precision": false,
+    "validation_share": 0.15,
+    "mention_threshold": 0.5,
+    "tune_mention_threshold": true,
+    "mention_threshold_candidates": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "predict_split": "test"
+  },
+  "seed": 42,
+  "aspects_version": 3,
+  "created_at": "2026-11-23T20:32:18+00:00",
+  "code": {
+    "git_commit": "10fc23749ad5bba6a5595f199d32cc2e648c14c8",
+    "uncommitted_changes": true
+  },
+  "files": {
+    "mention_probabilities.parquet": {
+      "bytes": 499419,
+      "sha256": "54a739554497da4b1b8911ff6f3598aed2ac0f1ab6b9c9bc5f3241db5ac4a836",
+      "rows": 7720
+    },
+    "metrics.json": {
+      "bytes": 2566,
+      "sha256": "5e233f7ca0d6d6eb87f0c42c860178d81087b0809d24d8f0ddb276b8f75184ca"
+    },
+    "predictions.parquet": {
+      "bytes": 64087,
+      "sha256": "45d21d901044592813c5753c9f6cca6df833061a266632fa098c02445bca5e91",
+      "rows": 7720
+    }
+  }
+}
