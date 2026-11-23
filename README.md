@@ -135,6 +135,8 @@ python -m steam_nlp.cli llm-label --stage ouro   # rótulos do LLM no ouro (comp
 python -m steam_nlp.cli llm-label --stage prata
 python -m steam_nlp.cli annotation-sample --stage prata_extra   # mais 1.500 do treino, sem repetir a prata
 python -m steam_nlp.cli llm-label --stage prata_extra
+python -m steam_nlp.cli annotation-sample --stage prata_extra2  # mais 3.000, sem repetir as anteriores
+python -m steam_nlp.cli llm-label --stage prata_extra2
 python -m steam_nlp.cli bertimbau               # fine-tuning do BERTimbau na prata, previsões no teste
 python -m steam_nlp.cli aspects                 # aspectos no ouro: palavras-chave, LLM, TF-IDF e BERTimbau
 ```
@@ -144,7 +146,8 @@ Os modelos treinados na prata usam juntas as etapas de `silver_stages` (`configs
 `irony` (parte B) e `aspects` usam a importação mais recente do ouro anotado.
 `bertimbau` treina uma vez e grava as previsões de todo o teste; o `aspects` só as lê. Usa a GPU
 NVIDIA (`cuda`) se houver, senão a GPU do Mac (`mps`), senão a CPU. Com a prata de 3.000 reviews
-leva cerca de 3 h num MacBook Air M4; numa GPU NVIDIA, `mixed_precision: true`
+leva cerca de 3 h num MacBook Air M4 e 15 min numa RTX 3070 Ti; com a de 6.000, 28 min na
+RTX 3070 Ti. Numa GPU NVIDIA, `mixed_precision: true`
 (`configs/experiments.yaml`) acelera e reduz a memória, mas muda um pouco os números. Depois de
 importar mais anotações do ouro, basta rodar `irony` e `aspects`: o BERTimbau só precisa ser
 treinado de novo se os rótulos prata mudarem.

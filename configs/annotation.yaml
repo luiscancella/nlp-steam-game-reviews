@@ -43,6 +43,13 @@ stages:
     split: train
     size: 1500
     exclude_stages: [prata]
+  # Prata extra 2: mais 3.000 reviews do treino pelas mesmas regras, sem repetir as da prata
+  # nem as da prata extra, para chegar a 6.000. Os experimentos usam as três juntas
+  # (silver_stages em configs/experiments.yaml).
+  prata_extra2:
+    split: train
+    size: 3000
+    exclude_stages: [prata, prata_extra]
 
 # LLM local (Ollama) para os rótulos prata e para a comparação no ouro (D017).
 llm:
