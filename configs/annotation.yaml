@@ -50,13 +50,19 @@ stages:
     split: train
     size: 3000
     exclude_stages: [prata, prata_extra]
-  # Prata extra 3: mais 3.000 pelas mesmas regras, sem repetir as anteriores, para medir se o
-  # ganho com o volume continua além de 6.000. Só entra nos experimentos se for incluída em
-  # silver_stages (configs/experiments.yaml).
+  # Prata extra 3: mais 3.000 pelas mesmas regras, sem repetir as anteriores, para chegar a 9.000.
+  # Os experimentos usam as quatro juntas (silver_stages em configs/experiments.yaml).
   prata_extra3:
     split: train
     size: 3000
     exclude_stages: [prata, prata_extra, prata_extra2]
+  # Prata extra 4: mais 3.000 pelas mesmas regras, para medir se o ganho com o volume continua
+  # além de 9.000. Só entra nos experimentos se for incluída em silver_stages. A cota de
+  # LOCALIZACAO já não tem reviews candidatas no treino; a parte dela vai para o sorteio.
+  prata_extra4:
+    split: train
+    size: 3000
+    exclude_stages: [prata, prata_extra, prata_extra2, prata_extra3]
 
 # LLM local (Ollama) para os rótulos prata e para a comparação no ouro (D017).
 llm:
