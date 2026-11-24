@@ -56,8 +56,8 @@ stages:
     split: train
     size: 3000
     exclude_stages: [prata, prata_extra, prata_extra2]
-  # Prata extra 4: mais 3.000 pelas mesmas regras, para medir se o ganho com o volume continua
-  # além de 9.000. Só entra nos experimentos se for incluída em silver_stages. A cota de
+  # Prata extra 4: mais 3.000 pelas mesmas regras, para chegar a 12.000. Os experimentos
+  # usam as cinco juntas (silver_stages em configs/experiments.yaml). A cota de
   # LOCALIZACAO já não tem reviews candidatas no treino; a parte dela vai para o sorteio.
   prata_extra4:
     split: train
