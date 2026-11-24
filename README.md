@@ -137,6 +137,8 @@ python -m steam_nlp.cli annotation-sample --stage prata_extra   # mais 1.500 do 
 python -m steam_nlp.cli llm-label --stage prata_extra
 python -m steam_nlp.cli annotation-sample --stage prata_extra2  # mais 3.000, sem repetir as anteriores
 python -m steam_nlp.cli llm-label --stage prata_extra2
+python -m steam_nlp.cli annotation-sample --stage prata_extra3  # mais 3.000 (9.000 no total)
+python -m steam_nlp.cli llm-label --stage prata_extra3
 python -m steam_nlp.cli bertimbau               # fine-tuning do BERTimbau na prata, previsões no teste
 python -m steam_nlp.cli aspects                 # aspectos no ouro: palavras-chave, LLM, TF-IDF e BERTimbau
 ```

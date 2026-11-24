@@ -6,8 +6,9 @@
 seed: 42
 
 # Etapas de rótulos prata (LLM) usadas juntas para treinar os modelos de aspecto (D020).
-# Até 23/11/2026 eram [prata, prata_extra] (3.000 reviews); com a prata_extra2 são 6.000.
-silver_stages: [prata, prata_extra, prata_extra2]
+# Até 23/11/2026 eram [prata, prata_extra] (3.000 reviews); com a prata_extra2 são 6.000 e
+# com a prata_extra3, 9.000.
+silver_stages: [prata, prata_extra, prata_extra2, prata_extra3]
 
 # Conjuntos de features. Cada um é gravado em data/features/<snapshot processado>/<nome>/
 # e nunca sobrescrito: para mudar parâmetros, crie um conjunto com outro nome.
