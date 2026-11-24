@@ -1,0 +1,121 @@
+{
+  "silver_reviews": 12000,
+  "fit_reviews": 9483,
+  "validation_reviews": 2517,
+  "validation_games": [
+    553850,
+    1404210,
+    1599340,
+    1966720,
+    2399830
+  ],
+  "fit_polarity_pairs": 15698,
+  "validation_polarity_pairs": 4298,
+  "predicted_reviews": 7720,
+  "predicted_mentions": 13609,
+  "mention": {
+    "best_epoch": 6,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5934,
+        "validation_f1_macro": 0.6633
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.3161,
+        "validation_f1_macro": 0.7518
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2099,
+        "validation_f1_macro": 0.8068
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.1456,
+        "validation_f1_macro": 0.8202
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.1041,
+        "validation_f1_macro": 0.8217
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.0789,
+        "validation_f1_macro": 0.8309
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0628,
+        "validation_f1_macro": 0.8302
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0542,
+        "validation_f1_macro": 0.829
+      }
+    ],
+    "thresholds": {
+      "DESEMPENHO": 0.5,
+      "JOGABILIDADE": 0.5,
+      "NARRATIVA": 0.5,
+      "ARTE": 0.5,
+      "DIFICULDADE": 0.5,
+      "CONTEUDO": 0.5,
+      "PRECO": 0.5,
+      "COMUNIDADE": 0.5,
+      "MONETIZACAO": 0.5,
+      "LOCALIZACAO": 0.5,
+      "SUPORTE": 0.5
+    }
+  },
+  "polarity": {
+    "best_epoch": 6,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.7843,
+        "validation_f1_macro": 0.6688
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5355,
+        "validation_f1_macro": 0.6508
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3859,
+        "validation_f1_macro": 0.7034
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2685,
+        "validation_f1_macro": 0.711
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.1883,
+        "validation_f1_macro": 0.7166
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.1119,
+        "validation_f1_macro": 0.7279
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0709,
+        "validation_f1_macro": 0.7246
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0457,
+        "validation_f1_macro": 0.7252
+      }
+    ]
+  },
+  "device": "cuda",
+  "mixed_precision": false
+}
