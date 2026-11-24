@@ -54,6 +54,27 @@ feature_sets:
     max_length: 256
     batch_size: 64
     pooling: mean                   # média dos tokens (cls = vetor do token [CLS])
+  # Encoder de sentença multilíngue congelado: ao contrário do BERTimbau cru, foi treinado
+  # para que o vetor do texto inteiro seja útil (busca e similaridade).
+  e5_embeddings:
+    representation: embeddings
+    model: intfloat/multilingual-e5-base
+    model_revision: d128750597153bb5987e10b1c3493a34e5a4502a   # commit fixo no Hugging Face
+    safetensors: true
+    prefix: "query: "               # o E5 espera esse prefixo em cada texto
+    max_length: 256
+    batch_size: 64
+    pooling: mean
+  # Vetores de palavras treinados só no treino (48.641 reviews); cada review é a média
+  # dos vetores das suas palavras. Mesmo padrão de palavras do sentiment_tfidf.
+  word2vec_train:
+    representation: word2vec
+    vector_size: 300
+    window: 5
+    min_count: 5
+    skip_gram: true
+    epochs: 10
+    token_pattern: "(?u)\\b\\w+\\b"
 
 topic_modeling:
   split: train                      # só o treino: nada de validação e teste orienta a taxonomia
@@ -133,6 +154,44 @@ aspect_classification:
       grid: {min_samples_leaf: [1, 5, 20]}
     embeddings_naive_bayes:        # GaussianNB: embeddings têm valores negativos
       features: bertimbau_embeddings
+      model: gaussian_naive_bayes
+    e5_logistic_regression:
+      features: e5_embeddings
+      model: logistic_regression
+      scale: true
+      grid: {C: [0.001, 0.01, 0.1, 1.0]}
+    e5_linear_svm:
+      features: e5_embeddings
+      model: linear_svm
+      scale: true
+      parameters: {max_iter: 5000}
+      grid: {C: [0.0001, 0.001, 0.01, 0.1]}
+    e5_random_forest:
+      features: e5_embeddings
+      model: random_forest
+      parameters: {n_estimators: 300}
+      grid: {min_samples_leaf: [1, 5, 20]}
+    e5_naive_bayes:
+      features: e5_embeddings
+      model: gaussian_naive_bayes
+    word2vec_logistic_regression:
+      features: word2vec_train
+      model: logistic_regression
+      scale: true
+      grid: {C: [0.001, 0.01, 0.1, 1.0]}
+    word2vec_linear_svm:
+      features: word2vec_train
+      model: linear_svm
+      scale: true
+      parameters: {max_iter: 5000}
+      grid: {C: [0.0001, 0.001, 0.01, 0.1]}
+    word2vec_random_forest:
+      features: word2vec_train
+      model: random_forest
+      parameters: {n_estimators: 300}
+      grid: {min_samples_leaf: [1, 5, 20]}
+    word2vec_naive_bayes:
+      features: word2vec_train
       model: gaussian_naive_bayes
     tfidf_linear_svm:
       features: sentiment_tfidf

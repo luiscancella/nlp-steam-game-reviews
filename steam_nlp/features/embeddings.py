@@ -7,13 +7,16 @@ O que faz:
     preenchimento) ou o vetor do token [CLS] (`pooling: cls`). Como o encoder não é
     treinado, os vetores não dependem dos rótulos: são calculados uma vez e servem de
     entrada fixa para vários classificadores.
+    Serve também para encoders de sentença (treinados para que o vetor do texto inteiro
+    seja útil, como o multilingual-e5): `prefix` é o texto que o modelo espera antes de
+    cada entrada ("query: " no E5) e `safetensors: true` carrega os pesos nesse formato.
     Textos são truncados em `max_length` tokens. Para rodar mais rápido, os textos
     são processados em ordem de tamanho; a saída volta na ordem de entrada.
     Dispositivo: GPU NVIDIA ("cuda") se houver, senão a GPU do Mac ("mps"), senão "cpu".
 
 O que espera:
     Lista de textos e o dicionário do conjunto de features (model, model_revision,
-    max_length, batch_size, pooling).
+    max_length, batch_size, pooling e, opcionais, prefix e safetensors).
 
 O que produz:
     Matriz float32 (textos × dimensão do encoder), na ordem dos textos.
@@ -34,7 +37,8 @@ def run(texts: list[str], parameters: dict, device: str | None = None) -> np.nda
         device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     tokenizer = AutoTokenizer.from_pretrained(parameters["model"], revision=parameters["model_revision"])
     model = AutoModel.from_pretrained(parameters["model"], revision=parameters["model_revision"],
-                                      use_safetensors=False).eval().to(device)
+                                      use_safetensors=bool(parameters.get("safetensors"))).eval().to(device)
+    texts = [parameters.get("prefix", "") + text for text in texts]
 
     order = sorted(range(len(texts)), key=lambda index: len(texts[index]))
     vectors = np.zeros((len(texts), model.config.hidden_size), dtype=np.float32)

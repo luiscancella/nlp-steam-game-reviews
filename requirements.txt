@@ -17,6 +17,9 @@ lingua-language-detector==2.2.0
 # divisão dos dados e modelos clássicos
 scikit-learn==1.9.1
 
+# vetores de palavras (word2vec) treinados no corpus
+gensim==4.4.0
+
 # BERTimbau (fine-tuning). Em máquina com GPU NVIDIA, instale antes o torch com CUDA
 # na mesma versão (comando com --index-url da CUDA em https://pytorch.org/get-started) e depois este arquivo.
 torch==2.15.0

@@ -4,7 +4,7 @@ import pytest
 import torch
 
 from steam_nlp.experiments import feature_sets
-from steam_nlp.features import embeddings
+from steam_nlp.features import embeddings, word_vectors
 from steam_nlp.storage import export as snapshots
 
 PARAMETERS = {"representation": "embeddings", "model": "modelo", "model_revision": "abc", "max_length": 16,
@@ -53,6 +53,31 @@ def test_changed_parameters_require_another_name(processed, tmp_path):
 
     with pytest.raises(ValueError, match="outro nome"):
         feature_sets.ensure(changed, "vetores", processed, tmp_path / "features", embed=fake_embed)
+
+
+def test_word2vec_is_trained_on_train_only_and_averaged(tmp_path):
+    texts = ["jogo bom demais", "jogo ruim demais", "bom jogo", "ruim jogo"] * 10
+    reviews = pd.DataFrame({"recommendationid": [str(index) for index in range(42)],
+                            "review": texts + ["palavra inédita", "Jogo BOM"],
+                            "split": ["train"] * 40 + ["test", "test"]})
+    with snapshots.create_snapshot_dir(tmp_path / "processed", "20261109-000000_v1") as output_dir:
+        snapshots.write_table(reviews, output_dir, "reviews")
+        snapshots.write_manifest(output_dir, {"layer": "processed"})
+    parameters = {"representation": "word2vec", "vector_size": 8, "window": 2, "min_count": 1, "skip_gram": True,
+                  "epochs": 5, "token_pattern": r"(?u)\b\w+\b"}
+    config = {"seed": 42, "feature_sets": {"palavras": parameters}}
+
+    feature_dir = feature_sets.ensure(config, "palavras", tmp_path / "processed" / "20261109-000000_v1",
+                                      tmp_path / "features")
+
+    train, train_ids, vocabulary = feature_sets.load(feature_dir, "train")
+    test, _, _ = feature_sets.load(feature_dir, "test")
+    assert train.shape == (40, 8) and train.dtype == np.float32 and vocabulary is None and train_ids[0] == "0"
+    assert snapshots.read_manifest(feature_dir)["vocabulary_size"] == 4      # jogo, bom, ruim, demais
+    assert not test[0].any()                                        # nenhuma palavra do treino: vetor zero
+    assert np.allclose(test[1], train[2])                           # "Jogo BOM" = "bom jogo": minúsculas e média
+    again, _ = word_vectors.run(reviews, parameters, seed=42)
+    assert np.array_equal(again[:40], train)                        # mesma seed, mesmos vetores
 
 
 def test_pooling_ignores_padding():

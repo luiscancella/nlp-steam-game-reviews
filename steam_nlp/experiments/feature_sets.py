@@ -7,7 +7,9 @@ O que faz:
     `representation`:
       - `counts` ou `tfidf`: matriz esparsa documento-termo (steam_nlp.features.tfidf);
       - `embeddings`: matriz densa com um vetor por review, de um encoder
-        pré-treinado congelado (steam_nlp.features.embeddings).
+        pré-treinado congelado (steam_nlp.features.embeddings);
+      - `word2vec`: matriz densa com a média dos vetores de palavras de cada review,
+        treinados só no treino (steam_nlp.features.word_vectors).
     Um conjunto já gravado é reaproveitado, desde que os parâmetros e os arquivos de
     stopwords sejam os mesmos de quando foi gerado; se mudaram, a execução para e
     pede outro nome, para que dois resultados nunca usem o mesmo nome com features
@@ -30,12 +32,13 @@ from pathlib import Path
 import pandas as pd
 
 from steam_nlp.config import FEATURES_DATA_DIR, PROJECT_ROOT
-from steam_nlp.features import embeddings, tfidf
+from steam_nlp.features import embeddings, tfidf, word_vectors
 from steam_nlp.storage import export as snapshots
 
 logger = logging.getLogger(__name__)
 
-EMBEDDINGS = "embeddings"
+EMBEDDINGS, WORD2VEC = "embeddings", "word2vec"
+DENSE = (EMBEDDINGS, WORD2VEC)
 
 
 def ensure(config: dict, name: str, processed_snapshot_dir: Path, features_dir: Path = FEATURES_DATA_DIR,
@@ -62,7 +65,14 @@ def build(config: dict, name: str, processed_snapshot_dir: Path, features_dir: P
     snapshots.verify_snapshot(processed_snapshot_dir)
     reviews = snapshots.read_table(processed_snapshot_dir, "reviews")
     if parameters["representation"] == EMBEDDINGS:
-        return _build_embeddings(name, parameters, reviews, processed_snapshot_dir, features_dir, embed)
+        logger.info("features %s: calculando embeddings de %d reviews com %s", name, len(reviews), parameters["model"])
+        vectors = embed(reviews["review"].tolist(), parameters)
+        return _write_dense(name, parameters, reviews, vectors, processed_snapshot_dir, features_dir, {})
+    if parameters["representation"] == WORD2VEC:
+        logger.info("features %s: treinando word2vec no treino e vetorizando %d reviews", name, len(reviews))
+        vectors, vocabulary_size = word_vectors.run(reviews, parameters, config["seed"])
+        return _write_dense(name, parameters, reviews, vectors, processed_snapshot_dir, features_dir,
+                            {"vocabulary_size": vocabulary_size, "seed": config["seed"]})
     features = tfidf.run(reviews, parameters, root=root)
 
     rows = pd.concat([
@@ -92,10 +102,9 @@ def build(config: dict, name: str, processed_snapshot_dir: Path, features_dir: P
     return feature_dir
 
 
-def _build_embeddings(name: str, parameters: dict, reviews: pd.DataFrame, processed_snapshot_dir: Path,
-                      features_dir: Path, embed) -> Path:
-    logger.info("features %s: calculando embeddings de %d reviews com %s", name, len(reviews), parameters["model"])
-    vectors = embed(reviews["review"].tolist(), parameters)
+def _write_dense(name: str, parameters: dict, reviews: pd.DataFrame, vectors, processed_snapshot_dir: Path,
+                 features_dir: Path, details: dict) -> Path:
+    """Grava uma matriz densa (uma linha por review, na ordem da tabela) separada por parte da divisão."""
     splits = reviews["split"].to_numpy()
     rows, shapes = [], {}
     with snapshots.create_snapshot_dir(features_dir / processed_snapshot_dir.name, name) as output_dir:
@@ -117,6 +126,7 @@ def _build_embeddings(name: str, parameters: dict, reviews: pd.DataFrame, proces
             "parameters": parameters,
             "stopword_files": {},
             "shapes": shapes,
+            **details,
         })
     feature_dir = features_dir / processed_snapshot_dir.name / name
     logger.info("features %s: %d dimensões -> %s", name, vectors.shape[1], feature_dir)
@@ -124,12 +134,12 @@ def _build_embeddings(name: str, parameters: dict, reviews: pd.DataFrame, proces
 
 
 def load(feature_dir: Path, split: str) -> tuple:
-    """(matriz da parte, recommendationid de cada linha, vocabulário). Nos conjuntos de
-    embeddings a matriz é densa e o vocabulário é None."""
+    """(matriz da parte, recommendationid de cada linha, vocabulário). Nos conjuntos densos
+    (embeddings e word2vec) o vocabulário é None."""
     snapshots.verify_snapshot(feature_dir)
     rows = snapshots.read_table(feature_dir, "rows")
     ids = rows[rows["split"] == split].sort_values("row")["recommendationid"].tolist()
-    if snapshots.read_manifest(feature_dir)["parameters"]["representation"] == EMBEDDINGS:
+    if snapshots.read_manifest(feature_dir)["parameters"]["representation"] in DENSE:
         return snapshots.read_array(feature_dir, split), ids, None
     return snapshots.read_sparse_matrix(feature_dir, split), ids, snapshots.read_json(feature_dir, "vocabulary")
 
