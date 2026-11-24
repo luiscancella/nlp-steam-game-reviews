@@ -1,9 +1,10 @@
 from datetime import datetime, timezone
 
+import numpy as np
 import pandas as pd
 import pytest
 
-from steam_nlp.experiments import aspects
+from steam_nlp.experiments import aspects, feature_sets
 from steam_nlp.storage import export as snapshots
 
 ASPECTS_CONFIG = {"version": 2, "aspects": {
@@ -53,7 +54,8 @@ def setup(tmp_path):
         for copy in range(copies):
             for index, text in enumerate(TEXTS):
                 rid = f"{split}-{copy}-{index}"
-                rows.append({"recommendationid": rid, "review": text, "split": split, "voted_up": True})
+                rows.append({"recommendationid": rid, "review": text, "split": split, "voted_up": True,
+                             "appid": copy})
                 (train_ids if split == "train" else test_ids if split == "test" else []).append(rid)
                 (train_texts if split == "train" else test_texts if split == "test" else []).append(text)
     processed_dir = tmp_path / "processed"
@@ -117,6 +119,47 @@ def test_bertimbau_from_other_silver_labels_is_ignored(setup):
     results = snapshots.read_json(aspects.run(CONFIG, ASPECTS_CONFIG, **setup), "metrics")
 
     assert results["approaches"] == list(aspects.APPROACHES)
+
+
+def test_silver_models_are_trained_with_the_chosen_parameters_and_evaluated(setup):
+    def fake_embeddings(texts, parameters):                         # um eixo por palavra-chave, com valores negativos
+        words = ["crash", "bug", "caro", "barato", "preço"]
+        return np.array([[1.0 if word in text else -1.0 for word in words] for text in texts], dtype=np.float32)
+
+    config = {**CONFIG,
+              "feature_sets": {**CONFIG["feature_sets"],
+                               "embeddings": {"representation": "embeddings", "model": "x", "model_revision": "y",
+                                              "max_length": 8, "batch_size": 2, "pooling": "mean"}},
+              "aspect_classification": {**CONFIG["aspect_classification"], "validation_share": 0.2, "silver_models": {
+                  "tfidf_linear_svm": {"features": "sentiment_tfidf", "model": "linear_svm",
+                                       "grid": {"C": [0.01, 10.0]}},
+                  "tfidf_naive_bayes": {"features": "sentiment_tfidf", "model": "naive_bayes"},
+                  "embeddings_random_forest": {"features": "embeddings", "model": "random_forest",
+                                               "parameters": {"n_estimators": 20}},
+                  "embeddings_naive_bayes": {"features": "embeddings", "model": "gaussian_naive_bayes"},
+                  "embeddings_logistic_regression": {"features": "embeddings", "model": "logistic_regression",
+                                                     "scale": True, "grid": {"C": [0.1, 1.0]}}}}}
+    processed = setup["processed_dir"] / "20261109-000000_v1"
+    feature_sets.ensure(config, "embeddings", processed, setup["features_dir"], embed=fake_embeddings)
+
+    output_dir = aspects.run(config, ASPECTS_CONFIG, **setup)
+
+    results = snapshots.read_json(output_dir, "metrics")
+    names = list(config["aspect_classification"]["silver_models"])
+    assert results["approaches"] == [*aspects.APPROACHES, *names]
+    for name in names:
+        assert results[name]["all"]["mention_f1_macro"] == 1.0
+        assert results[name]["all"]["per_aspect"][0]["polarity_accuracy"] == 1.0
+    details = results["silver_models"]
+    assert [row["parameters"] for row in details["tfidf_linear_svm"]["search"]] == [{"C": 0.01}, {"C": 10.0}]
+    assert details["tfidf_linear_svm"]["parameters"] in ({"C": 0.01}, {"C": 10.0})
+    assert details["tfidf_naive_bayes"] == {"features": "sentiment_tfidf", "model": "naive_bayes", "scale": False,
+                                            "parameters": {}, "search": [], "fit_reviews": 16,
+                                            "validation_reviews": 8}    # 2 dos 6 jogos na validação
+    assert details["embeddings_logistic_regression"]["scale"] is True
+    manifest = snapshots.read_manifest(output_dir)
+    assert manifest["silver_models_features"]["embeddings_random_forest"] == "20261109-000000_v1/embeddings"
+    assert f"{names[0]}_aspect_BUGS" in snapshots.read_table(output_dir, "predictions").columns
 
 
 def test_missing_gold_annotations_are_reported(setup, tmp_path):

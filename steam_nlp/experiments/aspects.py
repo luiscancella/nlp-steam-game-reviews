@@ -13,7 +13,14 @@ O que faz:
         na prata fica sem previsão; polaridade com classes raras usa a mais comum;
       - BERTimbau treinado na mesma prata (experimento `bertimbau`), quando há uma
         execução feita com o mesmo snapshot e os mesmos rótulos prata: só lê as
-        previsões já gravadas, sem treinar.
+        previsões já gravadas, sem treinar;
+      - outros modelos treinados na mesma prata (`silver_models` do
+        `aspect_classification`), cada um com um conjunto de features (TF-IDF ou
+        embeddings congelados) e um classificador de steam_nlp.models.classifier, no
+        mesmo esquema do TF-IDF + Regressão Logística (um classificador de menção e
+        um de polaridade por aspecto). O hiperparâmetro de cada modelo é o de maior
+        F1 médio de menção nos jogos da prata separados para validação (a mesma
+        divisão por jogo do BERTimbau); o modelo final é treinado na prata inteira.
     Métricas por aspecto contra o humano: precisão, revocação e F1 da menção, e
     acurácia e F1 macro da polaridade nas reviews em que os dois marcaram o aspecto;
     F1 macro de menção entre os aspectos; e o mesmo nas reviews irônicas e não
@@ -45,6 +52,7 @@ from steam_nlp.config import (ANNOTATIONS_DATA_DIR, FEATURES_DATA_DIR, PROCESSED
 from steam_nlp.evaluation import agreement
 from steam_nlp.experiments import bertimbau as bertimbau_experiment
 from steam_nlp.experiments import feature_sets
+from steam_nlp.models import classifier
 from steam_nlp.storage import export as snapshots
 
 logger = logging.getLogger(__name__)
@@ -80,19 +88,44 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
                    .set_index("recommendationid").loc[gold_ids]}
     feature_dir = feature_sets.ensure(config, settings["features"], processed_snapshot_dir, features_dir, root)
     silver = silver[silver["irony"].notna()]           # descarta reviews em que o LLM falhou
+    silver_ids = silver["recommendationid"].tolist()
     predictions["tfidf_silver"], training = silver_model_predictions(
-        feature_dir, silver, gold_ids, codes, settings)
+        *silver_and_gold_features(feature_dir, silver_ids, gold_ids), silver, gold_ids, codes, settings,
+        lambda: _logistic(settings))
     bertimbau_dir = bertimbau_experiment.latest_run(results_dir, processed_snapshot_dir.name, silver_names)
     if bertimbau_dir is not None:
         predictions["bertimbau_silver"] = (taxonomy.merge_aspects(snapshots.read_table(bertimbau_dir, "predictions"),
                                                                   aspects_config)
                                            .set_index("recommendationid").loc[gold_ids])
+    silver_models = settings.get("silver_models") or {}
+    model_details, model_features = {}, {}
+    if silver_models:
+        fit, validation = bertimbau_experiment.split_by_game(
+            silver.join(reviews["appid"], on="recommendationid"), settings["validation_share"], config["seed"])
+        positions = pd.Series(range(len(silver_ids)), index=silver_ids)
+        fit_rows = positions.loc[fit["recommendationid"]].to_numpy()
+        validation_rows = positions.loc[validation["recommendationid"]].to_numpy()
+        mentions = bertimbau_experiment.mention_matrix(silver, codes)
+    for name, spec in silver_models.items():
+        model_features[name] = feature_sets.ensure(config, spec["features"], processed_snapshot_dir, features_dir, root)
+        features, gold_features = silver_and_gold_features(model_features[name], silver_ids, gold_ids)
+        parameters, search = choose_parameters(features, mentions, fit_rows, validation_rows, spec, settings,
+                                               config["seed"])
+        logger.info("%s: hiperparâmetros %s", name, parameters)
+        predictions[name], _ = silver_model_predictions(
+            features, gold_features, silver, gold_ids, codes, settings,
+            lambda: _build(spec, parameters, settings, config["seed"]))
+        model_details[name] = {"features": spec["features"], "model": spec["model"], "scale": bool(spec.get("scale")),
+                               "parameters": parameters, "search": search,
+                               "fit_reviews": len(fit_rows), "validation_reviews": len(validation_rows)}
     approaches = list(predictions)
 
     human = human.set_index("recommendationid")
     irony = human["irony"].fillna(False).astype(bool)
     results = {"annotated_reviews": len(gold_ids), "irony_reviews": int(irony.sum()),
                "silver_reviews": len(silver), "silver_training": training, "approaches": approaches}
+    if model_details:
+        results["silver_models"] = model_details
     for approach in approaches:
         predicted = predictions[approach]
         results[approach] = {
@@ -120,6 +153,8 @@ def run(config: dict, aspects_config: dict, processed_snapshot: str | None = Non
                            "files": snapshots.read_manifest(bertimbau_dir)["files"]}
                           if bertimbau_dir is not None else None),
             "features": feature_dir.relative_to(features_dir).as_posix(),
+            "silver_models_features": {name: directory.relative_to(features_dir).as_posix()
+                                       for name, directory in model_features.items()},
             "aspect_classification_config": settings,
             "aspects_version": aspects_config["version"],
         })
@@ -132,15 +167,42 @@ def keyword_predictions(texts: pd.Series, aspects: dict) -> pd.DataFrame:
                          for code, aspect in aspects.items()}, index=texts.index)
 
 
-def silver_model_predictions(feature_dir: Path, silver: pd.DataFrame, gold_ids: list[str], codes: list[str],
-                             settings: dict) -> tuple[pd.DataFrame, dict]:
+def silver_and_gold_features(feature_dir: Path, silver_ids: list[str], gold_ids: list[str]) -> tuple:
+    """(features das reviews da prata, features das reviews do ouro), nas ordens dadas."""
     train_matrix, train_ids, _ = feature_sets.load(feature_dir, "train")
     test_matrix, test_ids, _ = feature_sets.load(feature_dir, "test")
     train_rows = pd.Series(range(len(train_ids)), index=train_ids)
     test_rows = pd.Series(range(len(test_ids)), index=test_ids)
+    return train_matrix[train_rows.loc[silver_ids].to_numpy()], test_matrix[test_rows.loc[gold_ids].to_numpy()]
+
+
+def choose_parameters(features, mentions: np.ndarray, fit_rows: np.ndarray, validation_rows: np.ndarray, spec: dict,
+                      settings: dict, seed: int) -> tuple[dict, list[dict]]:
+    """Ponto da grade com maior F1 médio de menção entre os aspectos, treinando nos jogos de
+    treino da prata e medindo nos de validação. Grade com um ponto só não é avaliada."""
+    grid = classifier.parameter_grid(spec.get("grid") or {})
+    if len(grid) == 1:
+        return grid[0], []
+    search = []
+    for parameters in grid:
+        scores = []
+        for column in range(mentions.shape[1]):
+            fit_labels, validation_labels = mentions[fit_rows, column], mentions[validation_rows, column]
+            if min(fit_labels.sum(), (~fit_labels).sum()) < settings["min_examples"] or not validation_labels.any():
+                continue
+            model = _build(spec, parameters, settings, seed).fit(features[fit_rows], fit_labels)
+            scores.append(f1_score(validation_labels, model.predict(features[validation_rows]), zero_division=0))
+        search.append({"parameters": parameters,
+                       "validation_mention_f1_macro": round(float(np.mean(scores)), 4) if scores else None})
+    best = max(search, key=lambda row: row["validation_mention_f1_macro"] or 0.0)
+    return best["parameters"], search
+
+
+def silver_model_predictions(features, gold_features, silver: pd.DataFrame, gold_ids: list[str], codes: list[str],
+                             settings: dict, make_model) -> tuple[pd.DataFrame, dict]:
+    """Por aspecto, um classificador de menção e um de polaridade (`make_model()` cria cada um),
+    treinados nas features da prata e aplicados às do ouro."""
     silver = silver.set_index("recommendationid")
-    features = train_matrix[train_rows.loc[silver.index].to_numpy()]
-    gold_features = test_matrix[test_rows.loc[gold_ids].to_numpy()]
 
     predicted = pd.DataFrame(index=pd.Index(gold_ids, name="recommendationid"))
     training = {}
@@ -150,7 +212,7 @@ def silver_model_predictions(feature_dir: Path, silver: pd.DataFrame, gold_ids: 
         training[code] = {"mentions": int(mentioned.sum())}
         column = np.full(len(gold_ids), None, dtype=object)
         if mentioned.sum() >= settings["min_examples"] and (~mentioned).sum() >= settings["min_examples"]:
-            mention_model = _logistic(settings).fit(features, mentioned)
+            mention_model = make_model().fit(features, mentioned)
             predicted_mention = mention_model.predict(gold_features).astype(bool)
             polarity_labels = labels[mentioned]
             counts = polarity_labels.value_counts()
@@ -158,7 +220,7 @@ def silver_model_predictions(feature_dir: Path, silver: pd.DataFrame, gold_ids: 
             training[code]["polarities"] = {str(k): int(v) for k, v in counts.items()}
             if len(frequent) >= 2:
                 keep = polarity_labels.isin(frequent).to_numpy()
-                polarity_model = _logistic(settings).fit(features[mentioned][keep], polarity_labels[keep])
+                polarity_model = make_model().fit(features[mentioned][keep], polarity_labels[keep])
                 polarity = polarity_model.predict(gold_features)
             else:
                 polarity = np.full(len(gold_ids), counts.index[0], dtype=object)
@@ -190,6 +252,12 @@ def evaluate(human: pd.DataFrame, predicted: pd.DataFrame, codes: list[str], pol
             "mention_f1_macro": round(float(np.mean([row["mention_f1"] for row in evaluated])), 4) if evaluated else None,
             "aspects_with_human_mentions": len(evaluated),
             "per_aspect": rows}
+
+
+def _build(spec: dict, parameters: dict, settings: dict, seed: int):
+    """Classificador de um item de `silver_models`: parâmetros fixos (`parameters`) mais o ponto da grade."""
+    return classifier.build(spec["model"], {**(spec.get("parameters") or {}), **parameters}, seed,
+                            settings["class_weight"], scale=bool(spec.get("scale")))
 
 
 def _logistic(settings: dict) -> LogisticRegression:

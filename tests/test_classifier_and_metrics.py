@@ -30,7 +30,23 @@ def test_models_learn_simple_polarity_and_report_the_search(name, grid):
     assert next(row for row in search if row["parameters"] == parameters)["validation_f1_macro"] == best
 
 
+@pytest.mark.parametrize("name, parameters, scale", [
+    ("gaussian_naive_bayes", {}, False),
+    ("random_forest", {"n_estimators": 20}, False),
+    ("logistic_regression", {"C": 1.0}, True),
+    ("linear_svm", {"C": 1.0}, True),
+])
+def test_models_for_dense_features_with_negative_values(name, parameters, scale):
+    vectorizer = TfidfVectorizer().fit(TRAIN)
+    dense = lambda texts: vectorizer.transform(texts).toarray() - 0.5    # noqa: E731
+
+    model = classifier.build(name, parameters, seed=1, class_weight="balanced", scale=scale).fit(dense(TRAIN), TRAIN_LABELS)
+
+    assert list(model.predict(dense(["bom recomendo", "ruim lixo"]))) == ["positiva", "negativa"]
+
+
 def test_parameter_grid_and_unknown_model():
+    assert classifier.parameter_grid({}) == [{}]
     assert classifier.parameter_grid({"C": [1, 2], "a": [0]}) == [{"C": 1, "a": 0}, {"C": 2, "a": 0}]
     with pytest.raises(ValueError, match="modelo"):
         classifier.build("bert", {}, seed=1, class_weight=None)

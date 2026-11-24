@@ -43,6 +43,17 @@ feature_sets:
     ngram_range: [1, 2]
     min_df: 5
     max_df: 0.9
+  # Embeddings do BERTimbau congelado (sem fine-tuning): um vetor de 768 dimensões por
+  # review, calculado uma vez e usado como entrada fixa de vários classificadores. Mesmo
+  # modelo, revisão e truncamento do fine-tuning (seção bertimbau), para que a diferença
+  # entre os dois seja só o ajuste dos pesos.
+  bertimbau_embeddings:
+    representation: embeddings
+    model: neuralmind/bert-base-portuguese-cased
+    model_revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa   # commit fixo no Hugging Face
+    max_length: 256
+    batch_size: 64
+    pooling: mean                   # média dos tokens (cls = vetor do token [CLS])
 
 topic_modeling:
   split: train                      # só o treino: nada de validação e teste orienta a taxonomia
@@ -96,6 +107,46 @@ aspect_classification:
   # Mínimo de reviews da prata com o aspecto (ou com cada polaridade) para treinar o
   # classificador; abaixo disso, o aspecto fica sem previsão (ou com a polaridade mais comum).
   min_examples: 5
+  # Outros modelos treinados na mesma prata e avaliados no mesmo ouro: representação
+  # (TF-IDF ou embeddings congelados) × classificador. `grid` é escolhida pelo F1 médio de
+  # menção nos jogos da prata separados para validação (mesma divisão por jogo e mesma
+  # seed do BERTimbau); o modelo final é treinado na prata inteira. `parameters` são fixos.
+  # `scale` padroniza as features (necessário para modelos lineares em embeddings).
+  # O TF-IDF + Regressão Logística com C fixo continua sendo a abordagem `tfidf_silver`.
+  validation_share: 0.15
+  silver_models:
+    embeddings_logistic_regression:
+      features: bertimbau_embeddings
+      model: logistic_regression
+      scale: true
+      grid: {C: [0.001, 0.01, 0.1, 1.0]}
+    embeddings_linear_svm:
+      features: bertimbau_embeddings
+      model: linear_svm
+      scale: true
+      parameters: {max_iter: 5000}
+      grid: {C: [0.0001, 0.001, 0.01, 0.1]}
+    embeddings_random_forest:
+      features: bertimbau_embeddings
+      model: random_forest
+      parameters: {n_estimators: 300}
+      grid: {min_samples_leaf: [1, 5, 20]}
+    embeddings_naive_bayes:        # GaussianNB: embeddings têm valores negativos
+      features: bertimbau_embeddings
+      model: gaussian_naive_bayes
+    tfidf_linear_svm:
+      features: sentiment_tfidf
+      model: linear_svm
+      grid: {C: [0.1, 1.0, 10.0, 100.0]}
+    tfidf_random_forest:
+      features: sentiment_tfidf
+      model: random_forest
+      parameters: {n_estimators: 300}
+      grid: {min_samples_leaf: [1, 5, 20]}
+    tfidf_naive_bayes:              # ComplementNB
+      features: sentiment_tfidf
+      model: naive_bayes
+      grid: {alpha: [0.001, 0.01, 0.1, 0.5]}
 
 # Fine-tuning do BERTimbau nos rótulos prata do LLM (PROJETO.md D019): menção multirrótulo
 # e polaridade com o aspecto na entrada. Avaliado no ouro pelo experimento `aspects`.

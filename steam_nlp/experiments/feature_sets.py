@@ -2,22 +2,26 @@
 
 O que faz:
     Gera um conjunto de features nomeado no configs/experiments.yaml
-    (`feature_sets`) a partir de um snapshot processado, usando
-    steam_nlp.features.tfidf, e o grava em
-    data/features/<snapshot processado>/<nome>/. Um conjunto já gravado é
-    reaproveitado, desde que os parâmetros e os arquivos de stopwords sejam os
-    mesmos de quando foi gerado; se mudaram, a execução para e pede outro nome,
-    para que dois resultados nunca usem o mesmo nome com features diferentes.
+    (`feature_sets`) a partir de um snapshot processado e o grava em
+    data/features/<snapshot processado>/<nome>/. Dois tipos, pelo campo
+    `representation`:
+      - `counts` ou `tfidf`: matriz esparsa documento-termo (steam_nlp.features.tfidf);
+      - `embeddings`: matriz densa com um vetor por review, de um encoder
+        pré-treinado congelado (steam_nlp.features.embeddings).
+    Um conjunto já gravado é reaproveitado, desde que os parâmetros e os arquivos de
+    stopwords sejam os mesmos de quando foi gerado; se mudaram, a execução para e
+    pede outro nome, para que dois resultados nunca usem o mesmo nome com features
+    diferentes.
 
 O que espera:
     O dicionário do configs/experiments.yaml, o nome do conjunto e o diretório
     do snapshot processado.
 
 O que produz:
-    <parte>.npz (matriz documento-termo de cada parte da divisão),
-    rows.parquet (recommendationid, split e linha na matriz da parte),
-    vocabulary.json e manifest.json (snapshot de origem com hashes,
-    parâmetros, hash dos arquivos de stopwords e dimensões).
+    <parte>.npz (matriz esparsa) ou <parte>.npy (matriz densa) de cada parte da
+    divisão, rows.parquet (recommendationid, split e linha na matriz da parte),
+    vocabulary.json (só nos conjuntos esparsos) e manifest.json (snapshot de origem
+    com hashes, parâmetros, hash dos arquivos de stopwords e dimensões).
 """
 
 import logging
@@ -26,19 +30,21 @@ from pathlib import Path
 import pandas as pd
 
 from steam_nlp.config import FEATURES_DATA_DIR, PROJECT_ROOT
-from steam_nlp.features import tfidf
+from steam_nlp.features import embeddings, tfidf
 from steam_nlp.storage import export as snapshots
 
 logger = logging.getLogger(__name__)
 
+EMBEDDINGS = "embeddings"
+
 
 def ensure(config: dict, name: str, processed_snapshot_dir: Path, features_dir: Path = FEATURES_DATA_DIR,
-           root: Path = PROJECT_ROOT) -> Path:
+           root: Path = PROJECT_ROOT, embed=embeddings.run) -> Path:
     """Diretório do conjunto: reaproveita o gravado (se compatível) ou gera um novo."""
     parameters = _parameters(config, name)
     feature_dir = features_dir / processed_snapshot_dir.name / name
     if not feature_dir.exists():
-        return build(config, name, processed_snapshot_dir, features_dir, root)
+        return build(config, name, processed_snapshot_dir, features_dir, root, embed)
 
     snapshots.verify_snapshot(feature_dir)
     manifest = snapshots.read_manifest(feature_dir)
@@ -51,10 +57,12 @@ def ensure(config: dict, name: str, processed_snapshot_dir: Path, features_dir: 
 
 
 def build(config: dict, name: str, processed_snapshot_dir: Path, features_dir: Path = FEATURES_DATA_DIR,
-          root: Path = PROJECT_ROOT) -> Path:
+          root: Path = PROJECT_ROOT, embed=embeddings.run) -> Path:
     parameters = _parameters(config, name)
     snapshots.verify_snapshot(processed_snapshot_dir)
     reviews = snapshots.read_table(processed_snapshot_dir, "reviews")
+    if parameters["representation"] == EMBEDDINGS:
+        return _build_embeddings(name, parameters, reviews, processed_snapshot_dir, features_dir, embed)
     features = tfidf.run(reviews, parameters, root=root)
 
     rows = pd.concat([
@@ -84,11 +92,45 @@ def build(config: dict, name: str, processed_snapshot_dir: Path, features_dir: P
     return feature_dir
 
 
+def _build_embeddings(name: str, parameters: dict, reviews: pd.DataFrame, processed_snapshot_dir: Path,
+                      features_dir: Path, embed) -> Path:
+    logger.info("features %s: calculando embeddings de %d reviews com %s", name, len(reviews), parameters["model"])
+    vectors = embed(reviews["review"].tolist(), parameters)
+    splits = reviews["split"].to_numpy()
+    rows, shapes = [], {}
+    with snapshots.create_snapshot_dir(features_dir / processed_snapshot_dir.name, name) as output_dir:
+        for split_name in sorted(set(splits)):
+            selected = splits == split_name
+            ids = reviews.loc[selected, "recommendationid"].tolist()
+            snapshots.write_array(vectors[selected], output_dir, split_name)
+            rows.append(pd.DataFrame({"recommendationid": ids, "split": split_name, "row": range(len(ids))}))
+            shapes[split_name] = [len(ids), int(vectors.shape[1])]
+        snapshots.write_table(pd.concat(rows, ignore_index=True), output_dir, "rows")
+        snapshots.write_manifest(output_dir, {
+            "layer": "features",
+            "feature_set": name,
+            "input": {
+                "layer": "processed",
+                "snapshot": processed_snapshot_dir.name,
+                "files": snapshots.read_manifest(processed_snapshot_dir)["files"],
+            },
+            "parameters": parameters,
+            "stopword_files": {},
+            "shapes": shapes,
+        })
+    feature_dir = features_dir / processed_snapshot_dir.name / name
+    logger.info("features %s: %d dimensões -> %s", name, vectors.shape[1], feature_dir)
+    return feature_dir
+
+
 def load(feature_dir: Path, split: str) -> tuple:
-    """(matriz da parte, recommendationid de cada linha, vocabulário)."""
+    """(matriz da parte, recommendationid de cada linha, vocabulário). Nos conjuntos de
+    embeddings a matriz é densa e o vocabulário é None."""
     snapshots.verify_snapshot(feature_dir)
     rows = snapshots.read_table(feature_dir, "rows")
     ids = rows[rows["split"] == split].sort_values("row")["recommendationid"].tolist()
+    if snapshots.read_manifest(feature_dir)["parameters"]["representation"] == EMBEDDINGS:
+        return snapshots.read_array(feature_dir, split), ids, None
     return snapshots.read_sparse_matrix(feature_dir, split), ids, snapshots.read_json(feature_dir, "vocabulary")
 
 

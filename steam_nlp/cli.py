@@ -204,10 +204,10 @@ def aspects(args):
     print(f"\nresultados: {output_dir}")
     print(f"ouro anotado: {results['annotated_reviews']} reviews ({results['irony_reviews']} irônicas); "
           f"prata: {results['silver_reviews']} reviews")
-    print(f"{'abordagem':<17} {'F1 menção':>9} {'irônicas':>9} {'não irônicas':>12}")
+    print(f"{'abordagem':<31} {'F1 menção':>9} {'irônicas':>9} {'não irônicas':>12}")
     for approach in results["approaches"]:
         result = results[approach]
-        print(f"{approach:<17} {str(result['all']['mention_f1_macro']):>9} {str(result['irony_reviews']['mention_f1_macro']):>9} "
+        print(f"{approach:<31} {str(result['all']['mention_f1_macro']):>9} {str(result['irony_reviews']['mention_f1_macro']):>9} "
               f"{str(result['non_irony_reviews']['mention_f1_macro']):>12}")
     print(f"concordância LLM × humano: Kappa médio de menção {results['llm_human_agreement']['mean_mention_kappa']}, "
           f"ironia {results['llm_human_agreement']['irony_kappa']}")

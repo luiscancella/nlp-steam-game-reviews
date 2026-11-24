@@ -38,6 +38,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -151,6 +152,10 @@ def write_sparse_matrix(matrix: sparse.spmatrix, directory: Path, name: str):
     sparse.save_npz(directory / f"{name}.npz", sparse.csr_matrix(matrix), compressed=True)
 
 
+def write_array(array: np.ndarray, directory: Path, name: str):
+    np.save(directory / f"{name}.npy", np.asarray(array), allow_pickle=False)
+
+
 def write_json(content, directory: Path, name: str):
     (directory / f"{name}.json").write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -254,6 +259,10 @@ def read_table(snapshot_dir: Path, name: str) -> pd.DataFrame:
 
 def read_sparse_matrix(snapshot_dir: Path, name: str) -> sparse.csr_matrix:
     return sparse.load_npz(snapshot_dir / f"{name}.npz").tocsr()
+
+
+def read_array(snapshot_dir: Path, name: str) -> np.ndarray:
+    return np.load(snapshot_dir / f"{name}.npy", allow_pickle=False)
 
 
 def read_json(snapshot_dir: Path, name: str):
