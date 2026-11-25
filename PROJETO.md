@@ -1004,6 +1004,215 @@ US$ 0,0045, Opus 5.5 US$ 0,009 (cerca de 5,5 s por review). Prata de 3.000 revie
 cerca de US$ 28 equivalentes e 4,5 h.
 
 **Estado:**
+Válida. Execução e resultados na D025, D027 e O007.
+
+### Decisão D025 — Regras de rotulação calibradas com o piloto e ouro revisado
+
+**Contexto:**
+A D024 previa calibrar o prompt do Opus com o piloto. O autor anotou as 100 reviews do piloto em
+18/11/2026 (importação `piloto/imports/20261118-192138`) e o Opus as rotulou com o prompt inicial
+(`piloto/llm/claude-opus-5-5_20261118-193102`): F1 macro de menção 0,63, com 1,97 aspectos por
+review contra 1,34 do anotador. A comparação caso a caso mostrou dois problemas: regras que o guia
+não cobria, e menções que o anotador tinha deixado passar.
+
+**Decisão (18/11 a 22/11/2026):**
+- Os casos em que modelo e anotador divergiam foram decididos um a um pelo autor e viraram regras
+  novas no guia (`docs/guia_anotacao.md`, seção 8, "Calibração com o piloto", 41 casos) e no prompt
+  do rotulador. Exemplos: "divertido" e "viciante" sozinhos não têm aspecto; progressão e builds são
+  JOGABILIDADE; grind é DIFICULDADE; rejogabilidade e end game são CONTEUDO; atualizações e descaso
+  da empresa são SUPORTE; dificuldade reclamada com carinho explícito é DIFICULDADE positiva;
+  crítica relativizada pelo próprio autor é polaridade neutra.
+- O prompt exige um trecho da review como evidência de cada aspecto; aspecto sem trecho encontrado
+  no texto é descartado (`aspects_discarded_without_evidence` no `report.json`).
+- O prompt cresceu de 6,6 mil caracteres (piloto) para 7,3; 8,0; 8,7 e 11,7 mil (versão final, de
+  22/11/2026). Cada versão está salva em `prompt.txt` junto dos rótulos que produziu.
+- O autor revisou o ouro com as mesmas regras, olhando as divergências com os rótulos do Opus:
+  importações `ouro/imports/20261118-205244`, `20261118-213159`, `20261118-223330`,
+  `20261120-181004`, `20261122-161805` e `20261122-164224` (a vigente). A ironia não foi revisada.
+
+**Observação:**
+- Revisão do ouro, entre a importação de 17/11 (`20261117-204350`, O006) e a de 22/11: 382
+  marcações mudaram em 249 das 500 reviews; 281 menções acrescentadas, 58 removidas e 43 mudanças
+  só de polaridade. Menções por review: 1,61 → 2,06; reviews sem aspecto: 142 → 90. A maior revisão
+  foi a de 20/11 (253 marcações em 167 reviews). As 33 irônicas são as mesmas.
+- O ouro vigente tem 1.030 menções (485 NEG, 479 POS, 66 NEU), de 37 (LOCALIZACAO) a 153
+  (JOGABILIDADE) por aspecto.
+- Opus no ouro, F1 macro de menção, a cada versão do prompt:
+
+  | Rótulos do Opus | Contra o ouro de 17/11 | Contra o ouro vigente |
+  |---|---|---|
+  | `20261118-195030` | 0,73 | 0,91 |
+  | `20261118-210330` | 0,73 | 0,91 |
+  | `20261118-224114` | 0,76 | 0,94 |
+  | `20261122-162418` (prompt final) | 0,78 | 0,95 |
+  | qwen2.5:7b (`20261110-231038`), para comparar | 0,55 | 0,62 |
+
+**Consequência (para o relatório):**
+- O 0,95 do Opus no ouro é um teto otimista, não um desempenho independente: o ouro foi revisado a
+  partir das divergências com ele, e as regras do prompt foram escritas olhando o piloto e o ouro.
+  Contra o ouro de antes da revisão, o mesmo rótulo faz 0,78.
+- A revisão não foi cega. O que sustenta o ouro revisado é o critério escrito (as regras do guia),
+  não uma segunda anotação independente.
+- Resultados anteriores a 22/11 foram medidos contra o ouro antigo. Para comparar, as previsões
+  antigas são reavaliadas contra o ouro vigente (O007).
+- Os scripts e os relatórios de triagem da calibração ficaram numa pasta temporária do Mac e não
+  foram guardados; o que está registrado são os rótulos, os prompts e as importações.
+
+**Estado:**
+Válida.
+
+### Decisão D026 — Pesos da perda do BERTimbau suavizados
+
+**Contexto:**
+Com a prata do Opus e os pesos inversos da frequência (O007), o BERTimbau marcava neutro demais (128
+previsões contra cerca de 50 do anotador, precisão de NEU perto de 18%) e tinha mais falsos
+positivos (342) que falsos negativos (219) de menção, concentrados em aspectos raros. Causa provável:
+peso de NEU de 4 a 6 vezes o das outras classes e `pos_weight` perto de 10 nos aspectos raros.
+
+**Decisão (23/11/2026):**
+`loss_weight_power: 0.5` em `configs/experiments.yaml` (seção `bertimbau`): os pesos da perda de
+menção e de polaridade passam a ser a raiz do inverso da frequência. O valor 1 reproduz o
+comportamento anterior.
+
+**Observação (prata de 3.000 reviews, mesma máquina, RTX 3070 Ti):**
+
+| BERTimbau no ouro | Pesos inteiros (`20261123-204824`) | Suavizados (`20261123-203218`) |
+|---|---|---|
+| Menção, F1 macro | 0,731 | 0,743 |
+
+No Mac (MPS, execuções `20261122-205213` e `20261123-195412`, esta última não guardada): 0,743 →
+0,758, falsos positivos 342 → 305, previsões de NEU 128 → 76, acerto de polaridade 79% → 81%. O
+ganho é pequeno e da ordem da variação entre treinos (D028); a razão para manter é a redução do
+excesso de marcação, que aparece nas duas máquinas. O neutro continua difícil com qualquer peso.
+
+**Estado:**
+Válida.
+
+### Decisão D027 — Treino em GPU NVIDIA e prata de 12.000 reviews
+
+**Contexto:**
+O trabalho passou do MacBook Air M4 para um computador com Windows e RTX 3070 Ti (8 GB) em
+23/11/2026. O autor pediu mais prata para ver se o resultado melhorava; havia 48.641 reviews no
+treino e só 3.000 rotuladas.
+
+**Decisão (23 e 24/11/2026, cada passo aprovado pelo autor depois de ver o resultado do anterior):**
+- BERTimbau em `cuda`, float32 (`mixed_precision: false`): lote 16 e 256 tokens cabem nos 8 GB.
+- Etapas `prata_extra2`, `prata_extra3` e `prata_extra4` em `configs/annotation.yaml`: 3.000 reviews
+  do treino cada uma, com as mesmas regras de amostragem e cotas, excluindo todas as etapas
+  anteriores. Mesmo rotulador (Claude Opus 5.5, esforço `medium`) e mesmo prompt de 22/11 (os
+  `prompt.txt` só diferem no fim de linha).
+- `silver_stages: [prata, prata_extra, prata_extra2, prata_extra3, prata_extra4]`: 12.000 reviews.
+- Ajustes para o Windows, sem efeito nos números: caminhos dos manifestos gravados com `/` e saída
+  do `claude -p` lida como UTF-8 (lida como cp1252, os nomes com acento eram descartados).
+
+**Observação:**
+- Rótulos: 3.000 de 3.000 em cada etapa nova, nenhum erro; 1, 2 e 5 aspectos descartados por falta
+  de evidência.
+- Tempo de treino na RTX 3070 Ti: cerca de 15 min com 3.000 reviews (3 h no Mac) e 28 min com 6.000.
+- No ouro, com limiar por aspecto (execuções de `aspects` `20261123-203240`, `20261123-211729`,
+  `20261124-012749` e `20261124-033753`):
+
+  | Prata | TF-IDF, F1 de menção | BERTimbau, F1 de menção | BERTimbau, aspectos por review | BERTimbau, acerto de polaridade |
+  |---|---|---|---|---|
+  | 3.000 | 0,636 | 0,743 | 2,24 | 82,0% |
+  | 6.000 | 0,675 | 0,817 | 2,03 | 81,8% |
+  | 9.000 | 0,701 | 0,835 | 2,08 | 82,9% |
+  | 12.000 | 0,706 | 0,854 | 2,07 | 83,4% |
+
+- O ganho de menção diminui a cada passo (+0,074; +0,018; +0,019) e o TF-IDF quase para entre
+  9.000 e 12.000. A polaridade não acompanha: o acerto fica entre 82% e 83% e o F1 de NEU entre
+  0,20 e 0,31 (O008).
+
+**Consequência:**
+Os rótulos do Windows e do Mac não são idênticos bit a bit; as comparações oficiais são entre
+execuções da mesma máquina. Mais prata além de 12.000 deve render pouco na menção e nada na
+polaridade neutra.
+
+**Estado:**
+Válida.
+
+### Decisão D028 — Limiar de menção fixo em 0,5 no BERTimbau
+
+**Contexto:**
+Com 9.000 reviews de prata, o F1 de LOCALIZACAO no ouro caiu de 0,95 para 0,86. O autor pediu para
+investigar (24/11/2026).
+
+**Observação (probabilidades gravadas em `mention_probabilities.parquet`, sem novo treino):**
+- A causa foi o limiar, não o modelo: o limiar de LOCALIZACAO escolhido na validação da prata foi
+  0,5 com 3.000 e 6.000 reviews, 0,2 com 9.000 e 0,35 com 12.000. Com 0,5, o modelo de 9.000 faz
+  0,95 em LOCALIZACAO.
+- O limiar fixo foi melhor que o ajustado no ouro nos quatro modelos:
+
+  | Prata | Limiar por aspecto | 0,5 fixo |
+  |---|---|---|
+  | 3.000 | 0,743 | 0,752 |
+  | 6.000 | 0,817 | 0,826 |
+  | 9.000 | 0,835 | 0,851 |
+  | 12.000 | 0,854 | 0,862 |
+
+- A validação da prata tem 5 jogos e poucas menções dos aspectos raros: o limiar escolhido ali
+  oscila entre execuções e não se transfere para os jogos do teste.
+
+**Decisão:**
+Aprovada pelo autor em 24/11/2026. `tune_mention_threshold: false`: todos os aspectos usam 0,5. O
+código do ajuste continua disponível.
+
+**Observação (novo treino, `results/bertimbau/20261124-111907`, `results/aspects/20261124-111920`):**
+F1 macro de menção 0,854, igual ao da execução anterior com limiar ajustado e abaixo do 0,862 que o
+modelo anterior faria com 0,5. São dois treinos com os mesmos dados e a mesma semente: a diferença
+de 0,008 é variação entre treinos (a melhor época foi a 6ª num e a 8ª no outro). Diferenças dessa
+ordem entre configurações não devem ser lidas como efeito.
+
+**Estado:**
+Válida.
+
+### Decisão D029 — Classificadores sobre representações congeladas
+
+**Contexto:**
+O autor pediu outros modelos para o trabalho: Regressão Logística, SVM linear, Random Forest e Naive
+Bayes sobre o embedding congelado, para todos partirem dos mesmos dados; depois, outras formas de
+representar o texto (24/11/2026). A ideia de separar o ganho do fine-tuning do ganho da
+representação já estava levantada.
+
+**Decisão:**
+- Representações novas no mecanismo de conjuntos de features (`data/features/<snapshot>/<nome>/`,
+  calculadas uma vez, com manifesto): `bertimbau_embeddings` (BERTimbau sem fine-tuning, média dos
+  tokens, 256 tokens), `e5_embeddings` (`intfloat/multilingual-e5-base`, prefixo `query: `, média
+  dos tokens) e `word2vec_train` (skip-gram de 300 dimensões treinado só nas reviews do treino, a
+  review é a média dos vetores das palavras). As revisões dos modelos estão fixadas no
+  `configs/experiments.yaml`.
+- `aspect_classification.silver_models`: 15 combinações de representação e classificador, além do
+  TF-IDF + Regressão Logística que já existia (`tfidf_silver`, inalterado). Representações densas
+  são padronizadas antes dos modelos lineares; Naive Bayes Gaussiano nas densas e Complement no
+  TF-IDF; Random Forest com 300 árvores.
+- O hiperparâmetro de cada combinação é escolhido na validação da prata (os 5 jogos do BERTimbau,
+  contra os rótulos do LLM) e o modelo final é treinado na prata inteira. O ouro não entra na
+  escolha.
+
+**Observação (`results/aspects/20261124-215317`, F1 macro de menção no ouro):**
+
+| Classificador | TF-IDF | word2vec | BERTimbau congelado | E5 congelado |
+|---|---|---|---|---|
+| Regressão Logística | 0,706 | 0,619 | 0,647 | 0,734 |
+| SVM linear | **0,742** | 0,613 | 0,640 | 0,726 |
+| Random Forest | 0,606 | 0,632 | 0,558 | 0,606 |
+| Naive Bayes | 0,609 | 0,418 | 0,423 | 0,436 |
+
+- Para comparar: BERTimbau com fine-tuning 0,854; palavras-chave 0,766. Nenhum dos 16 modelos
+  passa das palavras-chave.
+- O ganho vem do fine-tuning: o mesmo encoder faz 0,647 congelado e 0,854 ajustado.
+- A representação conta: o E5, treinado para produzir um vetor do texto, fica 0,09 acima do
+  BERTimbau congelado e empata com o TF-IDF; o word2vec, treinado num corpus pequeno, fica atrás.
+- Os modelos lineares ganham em três das quatro representações. O Naive Bayes Gaussiano marca de 4
+  a 6 aspectos por review nas densas (supõe dimensões independentes).
+- Quase todos marcam aspectos demais (2,6 a 3,6 por review fora o Naive Bayes Gaussiano, contra
+  2,06 do anotador); a exceção é o SVM linear no TF-IDF (1,92).
+- Polaridade, acerto quando o aspecto coincide: 68% a 80% (36% a 46% no Naive Bayes Gaussiano;
+  BERTimbau com fine-tuning 83,5%); F1 de NEU entre 0,12 e 0,24 em todos.
+- As primeiras grades de hiperparâmetro paravam na borda; foram alargadas e o experimento foi
+  executado de novo (`20261124-212514` e `20261124-213050` são as execuções anteriores).
+
+**Estado:**
 Válida.
 
 ## Experimentos e observações
@@ -1253,6 +1462,134 @@ Os resultados de aspectos não mudaram de 400 para 500 reviews. Na ironia, a dir
 manteve e ficou mais forte (4,0 vezes mais ironia onde há discordância), ainda com 33 casos. A
 diferença de critério entre o começo e o fim da anotação diminuiu com as 100 últimas, mas a
 ironia continua mais marcada nos dois primeiros blocos.
+
+**Estado:**
+Válida.
+
+### Observação O007 — Prata do Opus e ouro revisado (22/11/2026)
+
+**Contexto:**
+Primeira execução com a prata rotulada pelo Claude Opus 5.5 (D024, D025): `prata` e `prata_extra`,
+3.000 reviews, nenhuma com erro. Ouro revisado (importação `20261122-164224`), taxonomia versão 3.
+Execuções no Mac: `results/bertimbau/20261122-205213`, `results/aspects/20261122-205226` e
+`results/irony/20261122-205237`.
+
+**Observação:**
+- F1 macro de menção no ouro: Opus 0,950, palavras-chave 0,766, BERTimbau na prata 0,743, TF-IDF na
+  prata 0,636. Kappa Opus × humano: 0,936 na menção, 0,564 na ironia.
+- Previsões antigas reavaliadas contra o ouro vigente: qwen2.5:7b 0,62; BERTimbau treinado na prata
+  do Qwen (D021) 0,61. Trocar o rotulador, com o mesmo volume de prata, levou o BERTimbau de 0,61
+  para 0,74.
+- Ironia: idêntica à de 17/11 (O006). Não depende da prata e a ironia do ouro não foi revisada.
+- Erros do BERTimbau: neutro demais na polaridade e mais falsos positivos que falsos negativos na
+  menção, em JOGABILIDADE, MONETIZACAO, SUPORTE e COMUNIDADE ("DLC" e "atualização" viram
+  MONETIZACAO, elogio genérico vira JOGABILIDADE). Motivou a D026. Os erros crescem com o tamanho
+  da review; só 26 reviews do ouro passam de 256 tokens.
+
+**Conclusão:**
+A qualidade do rótulo de treino era o gargalo. A comparação com os resultados de até 18/11 mistura
+três mudanças (ouro revisado, prata nova e taxonomia sem BUGS); por isso as comparações de "antes e
+depois" usam sempre previsões reavaliadas no ouro vigente, com 11 aspectos.
+
+**Estado:**
+Válida. Substituída, como resultado final, pela O008.
+
+### Observação O008 — Resultados finais: prata de 12.000 reviews e limiar fixo (24/11/2026)
+
+**Contexto:**
+Configuração vigente: prata de 12.000 reviews do Opus (D027), pesos suavizados (D026), limiar fixo
+(D028), ouro de 22/11 (D025). Execuções: `results/bertimbau/20261124-111907` e
+`results/aspects/20261124-215317` (as quatro abordagens e os 15 classificadores da D029). Os números
+por classe, por volume de prata e dentro das irônicas são calculados no
+`notebooks/03_resultados.ipynb` a partir das previsões gravadas.
+
+**Observação, menção:**
+
+| Abordagem | F1 macro | Kappa médio com o anotador | Aspectos por review |
+|---|---|---|---|
+| Claude Opus 5.5, direto no ouro | 0,950 | 0,94 | 2,10 |
+| BERTimbau na prata | 0,854 | 0,82 | 2,12 |
+| Palavras-chave | 0,766 | 0,72 | 1,74 |
+| TF-IDF + Regressão Logística na prata | 0,706 | 0,63 | 2,62 |
+
+O anotador marca 2,06 aspectos por review. O excesso de aspectos dos modelos, apontado até a O006
+(3,3 contra 1,65), desapareceu no BERTimbau: 163 falsos positivos e 135 falsos negativos.
+
+Por aspecto (F1 de menção; acerto de polaridade quando o aspecto coincide):
+
+| Aspecto (menções do anotador) | Palavras-chave | TF-IDF | BERTimbau | Opus | Polaridade BERTimbau | Polaridade Opus |
+|---|---|---|---|---|---|---|
+| JOGABILIDADE (153) | 0,81 | 0,79 | 0,90 | 0,96 | 84% | 92% |
+| CONTEUDO (130) | 0,55 | 0,71 | 0,81 | 0,89 | 81% | 88% |
+| SUPORTE (129) | 0,65 | 0,75 | 0,85 | 0,90 | 88% | 98% |
+| DESEMPENHO (117) | 0,91 | 0,81 | 0,91 | 0,99 | 91% | 94% |
+| PRECO (97) | 0,82 | 0,76 | 0,85 | 0,96 | 78% | 93% |
+| ARTE (92) | 0,81 | 0,70 | 0,91 | 0,96 | 92% | 97% |
+| NARRATIVA (84) | 0,83 | 0,69 | 0,91 | 0,97 | 86% | 98% |
+| DIFICULDADE (76) | 0,65 | 0,58 | 0,76 | 0,94 | 50% | 82% |
+| MONETIZACAO (68) | 0,74 | 0,64 | 0,75 | 0,89 | 80% | 97% |
+| COMUNIDADE (47) | 0,71 | 0,50 | 0,80 | 0,99 | 92% | 98% |
+| LOCALIZACAO (37) | 0,94 | 0,84 | 0,95 | 1,00 | 92% | 97% |
+
+O BERTimbau passa as palavras-chave em 10 dos 11 aspectos (empata em DESEMPENHO). Os mais fracos
+são MONETIZACAO (precisão 0,71) e DIFICULDADE.
+
+**Observação, polaridade (pares em que o anotador e a abordagem marcam o aspecto, aspectos juntos):**
+
+| Abordagem | Pares | Acerto | F1 NEG | F1 NEU | F1 POS | NEU previstos (anotador) |
+|---|---|---|---|---|---|---|
+| Opus | 982 | 93,6% | 0,96 | 0,60 | 0,96 | 79 (60) |
+| BERTimbau | 895 | 83,5% | 0,90 | 0,27 | 0,88 | 115 (56) |
+| TF-IDF | 839 | 76,2% | 0,80 | 0,23 | 0,80 | 55 (56) |
+
+- O ponto fraco é o neutro. O BERTimbau prevê neutro duas vezes mais que o anotador e acerta
+  poucos; o próprio Opus faz 0,60, então a prata já carrega esse ruído. Na prata, DIFICULDADE é o
+  único aspecto em que o neutro não é minoria (394 NEU, 407 NEG e 314 POS em 1.115 menções), e é o
+  pior aspecto do BERTimbau (50% de acerto): "difícil, mas eu amo" é positivo para o anotador
+  (regra da D025) e neutro para o modelo.
+- Mais prata não muda o quadro: de 3.000 a 12.000 reviews o acerto fica entre 82% e 83% e o F1 de
+  NEU entre 0,20 e 0,31 (D027).
+- O F1 macro de polaridade por aspecto, usado até a O006, não é mais reportado como resumo: com 1
+  ou 2 neutros do anotador por aspecto, um acerto a mais ou a menos muda o F1 do aspecto em dezenas
+  de pontos, e a média oscilava entre execuções sem que o modelo mudasse. Ficam o acerto e o F1
+  por classe com os aspectos juntos.
+
+**Observação, dentro das 33 reviews irônicas (33 menções do anotador, 12 reviews sem aspecto):**
+
+| | Irônicas | Não irônicas |
+|---|---|---|
+| Menção, F1 com os aspectos juntos · BERTimbau | 0,79 | 0,86 |
+| Menção, F1 com os aspectos juntos · palavras-chave | 0,69 | 0,77 |
+| Menção, F1 com os aspectos juntos · TF-IDF | 0,60 | 0,72 |
+| Menção, F1 com os aspectos juntos · Opus | 0,96 | 0,94 |
+| Polaridade, acerto · BERTimbau | 62% (16 de 26) | 84% |
+| Polaridade, acerto · Opus | 97% (32 de 33) | 94% |
+
+- Reamostrando as reviews (1.000 vezes), a queda de polaridade do BERTimbau é de 24 pontos, com
+  intervalo de 95% entre 4 e 44; a de menção é de 0,08, com intervalo entre −0,17 e +0,02 (não
+  significativa).
+- O erro típico é o elogio em forma de reclamação ("morro o tempo todo, jogo ótimo"): das 15
+  menções positivas nas irônicas o BERTimbau acerta 4 (4 viram neutras, 2 negativas e 5 não são
+  encontradas); em DIFICULDADE, acha 6 das 11 menções e acerta a polaridade de 1.
+- O Opus acha as 33 menções e erra uma polaridade. Marcar a review como irônica é mais difícil
+  para ele: marca 28, das quais 18 coincidem com as 33 do anotador (Kappa 0,56).
+- O F1 macro de menção por aspecto nas irônicas (0,89 nesta execução, 0,75 na anterior com os
+  mesmos dados) não é confiável: vários aspectos têm 1 ou 2 menções.
+
+**Observação, acerto por review:**
+O BERTimbau acerta todos os aspectos e todas as polaridades em 49% das 500 reviews, e o conjunto de
+aspectos em 60%.
+
+**Conclusão:**
+Com o mesmo modelo e o mesmo ouro, trocar o rotulador e quadruplicar a prata levou o BERTimbau de
+0,61 para 0,85 de F1 de menção, acima das palavras-chave e com a densidade de menções do anotador.
+O ganho vem do fine-tuning sobre um rótulo bom (D029). Seguem em aberto a polaridade neutra, que nem
+o rotulador acerta bem, e a ironia, em que o modelo treinado acha o aspecto mas lê a polaridade ao
+pé da letra.
+
+**Ressalvas:**
+As da D025 (o número do Opus é um teto otimista; a revisão do ouro não foi cega), as da D018 (cotas
+de palavra-chave no ouro), um treino por configuração (D028) e 33 irônicas.
 
 **Estado:**
 Válida.
