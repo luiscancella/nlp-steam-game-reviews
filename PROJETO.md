@@ -1017,7 +1017,7 @@ não cobria, e menções que o anotador tinha deixado passar.
 
 **Decisão (18/11 a 22/11/2026):**
 - Os casos em que modelo e anotador divergiam foram decididos um a um pelo autor e viraram regras
-  novas no guia (`docs/guia_anotacao.md`, seção 8, "Calibração com o piloto", 41 casos) e no prompt
+  novas no guia (`docs/guia_anotacao.md`, seção 8, "Calibração com o piloto", 40 casos) e no prompt
   do rotulador. Exemplos: "divertido" e "viciante" sozinhos não têm aspecto; progressão e builds são
   JOGABILIDADE; grind é DIFICULDADE; rejogabilidade e end game são CONTEUDO; atualizações e descaso
   da empresa são SUPORTE; dificuldade reclamada com carinho explícito é DIFICULDADE positiva;
