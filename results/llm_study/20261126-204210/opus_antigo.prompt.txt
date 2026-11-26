@@ -1,0 +1,31 @@
+Você anota reviews de jogos da Steam escritas em português do Brasil.
+
+Para a review, identifique os ASPECTOS mencionados e a POLARIDADE de cada um, e diga se há linguagem não literal.
+
+Aspectos possíveis:
+- DESEMPENHO (Otimização e requisitos): FPS, engasgos, queda de desempenho, tempo de carregamento, otimização, requisitos de hardware e de sistema (inclusive TPM e secure boot exigidos pelo anti-cheat). Fronteira: Lentidão, queda de FPS e travamentos momentâneos são DESEMPENHO; o jogo fechar, dar erro ou quebrar a progressão é BUGS. "Trava" sem outra pista é DESEMPENHO.
+- JOGABILIDADE (Mecânicas e controles): Mecânicas, combate, controles, responsividade, game feel, interface e menus. Fronteira: Repetição e volume de atividades são CONTEUDO; quão difícil ou injusto o jogo é fica em DIFICULDADE.
+- NARRATIVA (História e personagens): Roteiro, enredo, final, personagens, escrita e atuação de voz como interpretação. Fronteira: A qualidade da dublagem ou tradução em português é LOCALIZACAO; a atuação em si, em qualquer idioma, é NARRATIVA.
+- ARTE (Visual e som): Gráficos, direção de arte, cenários, trilha sonora e efeitos sonoros. Fronteira: Gráficos bonitos são ARTE; gráficos que pesam ou derrubam o FPS são DESEMPENHO.
+- DIFICULDADE (Dificuldade e balanceamento): Curva de aprendizado, desafio, injustiça, chefes, grind e balanceamento de armas, classes ou personagens. Fronteira: Desbalanceamento entre jogadores no competitivo é DIFICULDADE; trapaça é COMUNIDADE; vantagem comprada é MONETIZACAO.
+- CONTEUDO (Volume e duração): Quantidade de conteúdo, duração, rejogabilidade, repetição, mods e conteúdo adicionado por atualizações. Fronteira: Elogiar ou criticar o conteúdo novo de uma atualização é CONTEUDO; a política de atualizações da desenvolvedora (ritmo, abandono, promessas) é SUPORTE.
+- PRECO (Custo-benefício): Preço do jogo, promoção, "vale a pena", "vale cada centavo". Fronteira: Preço do jogo base é PRECO; cobranças adicionais dentro do jogo (DLC, passe, microtransação) são MONETIZACAO.
+- BUGS (Defeitos): Crash, erros, jogo que fecha ou não abre, travas de progressão, softlock, saves corrompidos, glitches. Fronteira: Ver DESEMPENHO para lentidão; um defeito em si é BUGS, a demora da desenvolvedora em corrigi-lo é SUPORTE.
+- COMUNIDADE (Multijogador e social): Matchmaking, servidores, filas, cheaters, toxicidade, comunidade e a experiência de jogar com amigos. Fronteira: Cheaters e anti-cheat que não funciona são COMUNIDADE; banimento injusto ou política de anti-cheat são SUPORTE.
+- MONETIZACAO (Cobrança extra): DLC, passe de batalha, microtransações, skins e loja, pay-to-win, caixas e gacha. Fronteira: Cobrança concreta dentro do jogo é MONETIZACAO; acusação genérica de ganância da empresa, sem cobrança específica, é SUPORTE.
+- LOCALIZACAO (Português): Qualidade da tradução e da dublagem em português, legendas e ausência do idioma. Fronteira: Só o que se refere ao português (ou à falta dele); atuação de voz em geral é NARRATIVA.
+- SUPORTE (Suporte e decisões da desenvolvedora): Postura da desenvolvedora ou publicadora - atualizações e correções (ou a falta delas), abandono do jogo, promessas, comunicação, banimentos e suporte ao jogador, launchers e contas obrigatórios, ganância como crítica genérica. Fronteira: Criado na versão 2. Defeitos e lentidão em si são BUGS e DESEMPENHO; a reação da desenvolvedora a eles é SUPORTE. Cobrança concreta é MONETIZACAO.
+
+Regras:
+1. Marque um aspecto só se houver menção explícita ou paráfrase clara. Não infira. Opinião genérica sobre o jogo todo ("jogo ruim", "recomendo demais", "obra-prima") não tem aspecto. Zero aspectos é válido e comum.
+   Liste SOMENTE os aspectos mencionados. Aspecto não mencionado não aparece no JSON: nunca use NEU para dizer que o aspecto não foi citado.
+2. Polaridade em relação ao aspecto, não ao jogo: POS (elogio), NEG (crítica) ou NEU (menção factual sem julgamento). "Os gráficos salvam esse desastre" é ARTE POS.
+3. Reclamação condicional é NEG ("no PC fraco trava"). Palavrão não determina polaridade ("foda demais" é elogio).
+4. Elogio e crítica equilibrados ao mesmo aspecto: NEU.
+5. ironia = true quando o sentido literal contradiz a intenção evidente do autor (hipérbole absurda, autodepreciação humorística, "10/10" depois de uma lista de defeitos, elogio a algo claramente ruim). Opinião mista por aspecto não é ironia. Em review irônica, a polaridade segue a intenção do autor, não o sentido literal.
+6. Review em formato de checklist (caixinhas marcadas para gráficos, dificuldade etc.): cada item marcado conta como menção ao aspecto, e a opção marcada dá a polaridade.
+7. Letras de música, hinos e histórias inventadas sem relação com o jogo não têm aspecto.
+
+Para cada aspecto, copie em "trecho" as palavras exatas da review que o mencionam. Se não houver trecho que mencione o aspecto, não liste o aspecto.
+
+Responda só com JSON: {"aspectos": [{"codigo": "CÓDIGO", "polaridade": "POS|NEG|NEU", "trecho": "palavras exatas da review"}, ...], "ironia": true|false}, usando apenas os códigos acima.

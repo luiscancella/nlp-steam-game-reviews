@@ -1004,7 +1004,8 @@ US$ 0,0045, Opus 5.5 US$ 0,009 (cerca de 5,5 s por review). Prata de 3.000 revie
 cerca de US$ 28 equivalentes e 4,5 h.
 
 **Estado:**
-Válida. Execução e resultados na D025, D027 e O007.
+Válida. Execução e resultados na D025, D027 e O007. O custo por review deste teste (US$ 0,009) ficou
+abaixo do medido depois em 500 reviews (US$ 0,0157, O010).
 
 ### Decisão D025 — Regras de rotulação calibradas com o piloto e ouro revisado
 
@@ -1590,6 +1591,161 @@ pé da letra.
 **Ressalvas:**
 As da D025 (o número do Opus é um teto otimista; a revisão do ouro não foi cega), as da D018 (cotas
 de palavra-chave no ouro), um treino por configuração (D028) e 33 irônicas.
+
+**Estado:**
+Válida.
+
+### Observação O009 — Ganho do Opus separado do ganho das regras (25/11/2026)
+
+**Contexto:**
+Retorno do professor na apresentação: o Opus só foi usado depois das regras novas de rotulação
+(D025), então a comparação com o Qwen misturava a troca do modelo, a troca do prompt e a revisão do
+ouro. Os dois modelos do trabalho foram rodados nas 500 reviews do ouro com os dois prompts: o
+antigo (commit `962f2b3`, 12 aspectos, BUGS fundido em DESEMPENHO na leitura) e o vigente. As
+células "Qwen, prompt antigo" e "Opus, prompt vigente" são as rodadas oficiais; as outras duas são
+novas (`scripts/estudos_llm/rotula.py`). Resultado em `results/llm_study/20261126-204210`
+(`labeler_by_prompt`).
+
+**Observação (F1 macro de menção, 11 aspectos):**
+
+| Rotulador | Prompt | Ouro de 17/11 | Ouro vigente | Polaridade (vigente) | Aspectos por review |
+|---|---|---|---|---|---|
+| Qwen2.5-7B | antigo | 0,55 | 0,62 | 88% | 2,44 |
+| Qwen2.5-7B | vigente | 0,59 | 0,69 | 89% | 2,52 |
+| Claude Opus 5.5 | antigo | 0,73 | 0,90 | 95% | 2,20 |
+| Claude Opus 5.5 | vigente | 0,78 | 0,95 | 94% | 2,10 |
+
+O anotador marca 1,61 aspecto por review no ouro de 17/11 e 2,06 no vigente. O Qwen com o prompt
+vigente ficou sem rótulo em 8 das 500 reviews.
+
+- Troca do modelo, com o mesmo prompt: +0,17 a +0,19 no ouro de 17/11 e +0,26 a +0,28 no vigente.
+- Regras novas, com o mesmo modelo: +0,04 a +0,05 no ouro de 17/11 e +0,05 a +0,06 no vigente.
+- Revisão do ouro, com as mesmas previsões: +0,07 a +0,09 para o Qwen e +0,17 para o Opus.
+
+**Conclusão:**
+A maior parte do ganho vem do modelo; as regras novas ajudam os dois na mesma medida, e pouco. A
+revisão do ouro favorece o Opus (foi feita a partir das divergências com ele, D025): no ouro de
+17/11, anterior à revisão, a vantagem do Opus sobre o Qwen é de 0,17 a 0,19, e esse é o número
+conservador.
+
+**Estado:**
+Válida.
+
+### Observação O010 — Custo e benefício do Opus na rotulação da prata (26/11/2026)
+
+**Contexto:**
+Retorno do professor: medir o custo de usar o Opus. As rodadas originais não guardaram o uso. Os
+dois modelos foram rodados de novo com o prompt vigente registrando tokens, tempo e, no Qwen, a
+potência da placa (`scripts/estudos_llm/mede.py`): os dois no ouro (500 reviews) e o Qwen em
+`prata` e `prata_extra` (3.000). O custo do Opus é o que o `claude -p` informa em preço de API; o
+gasto real do autor foi o plano (D024). Resultado em `results/llm_study/20261126-204210`
+(`labeling_cost`). Qwen numa RTX 3070 Ti, uma review por vez; Opus com 12 chamadas ao mesmo tempo.
+
+**Observação (ouro, 500 reviews, medido):**
+
+| | Qwen2.5-7B | Claude Opus 5.5 |
+|---|---|---|
+| Reviews sem rótulo após 3 tentativas | 8 | 0 |
+| Reviews com nova tentativa | 11 | 0 |
+| Respostas cortadas no limite de 400 tokens | 27 | não se aplica |
+| Aspectos descartados por trecho que não existe na review | 36 | 0 |
+| Tokens de entrada | 1,86 milhão | 3,30 milhões (2,89 lidos do cache, 0,41 gravados) |
+| Tokens de saída | 72 mil | 199 mil (84 mil de raciocínio) |
+| Tempo | 14 min | 4 min |
+| Custo | 66 Wh na placa | US$ 7,86 (US$ 0,0157 por review) |
+| F1 de menção, ouro vigente | 0,69 | 0,95 |
+| Kappa de ironia com o anotador | 0,27 | 0,58 |
+
+Duas rodadas do Opus com o mesmo prompt (esta e a oficial de 22/11): 98,75% das marcações iguais,
+88% das reviews idênticas, F1 0,946 e 0,950, Kappa de ironia 0,58 e 0,56. O Qwen, com temperatura 0
+e semente fixa, repetiu o mesmo F1.
+
+**Observação (prata):**
+
+| | Qwen2.5-7B | Claude Opus 5.5 |
+|---|---|---|
+| Reviews sem rótulo, em 3.000 | 46 (1,5%); 45 por JSON inválido | 0 |
+| Respostas cortadas no limite, em 3.000 | 144 | não se aplica |
+| Aspectos descartados sem evidência, em 3.000 | 280, em 218 reviews | 0 |
+| Tokens em 3.000 reviews | 11,1 milhões de entrada, 0,38 de saída (medido) | 20,8 milhões (estimado) |
+| Tokens em 12.000 reviews | 46 milhões (extrapolado) | 83,2 milhões (estimado): 69,6 lidos do cache, 9,4 gravados, 4,2 de saída |
+| Tempo em 12.000 reviews | 5 h | cerca de 1,6 h |
+| Custo em 12.000 reviews | 1,4 kWh na placa | US$ 173 em preço de API (US$ 0,0144 por review) |
+
+- Estimativa do Opus: uso por chamada da rodada medida no ouro (tokens gravados em cache em função
+  do tamanho da review, tokens de saída em função do tamanho da resposta salva, raciocínio médio de
+  168 tokens por review), aplicado às reviews e respostas das cinco etapas da prata. No ouro a
+  mesma conta dá US$ 7,76, contra US$ 7,86 medidos.
+- As 46 reviews que o Qwen perde são as mais ricas: têm em média 5,4 aspectos no rótulo do Opus,
+  contra 1,7 no conjunto.
+- Concordância do Qwen com o Opus nas 3.000: F1 de menção 0,65 e Kappa 0,58 (Opus como referência);
+  rótulo idêntico em 28% das reviews. O Qwen marca 2,16 aspectos por review contra 1,74: faz 2.722
+  marcações que o Opus não fez e deixa de fazer 1.456 das 5.227 do Opus. PRECO é o pior aspecto
+  (912 marcações contra 307, F1 0,42). Polaridade igual em 87% das menções em comum. Ironia: 274
+  reviews marcadas contra 223, 76 em comum (Kappa 0,24).
+
+**Conclusão:**
+O Qwen custa energia de centavos e é reprodutível, mas perde 1,5% das reviews, inventa trechos de
+evidência e diverge do Opus em cerca de 4 de cada 10 marcações; o Opus custa cerca de US$ 0,0145
+por review em preço de API, não perdeu nenhuma das 12.000 e é o que fica perto do anotador. O
+efeito no modelo treinado já estava medido com 3.000 reviews: BERTimbau de 0,61 (prata do Qwen) para
+0,74 (prata do Opus) no ouro vigente (O007).
+
+**Ressalvas:**
+O custo do Opus na prata é estimativa e supõe que toda chamada lê o prompt de sistema do cache (498
+de 500 no ouro). A energia do Qwen é só a da placa. Em 7 das 3.098 chamadas do Qwen na prata o
+prompt chegou a menos de 100 tokens do contexto de 4.096 do Ollama, e uma pode ter sido truncada.
+O 0,61 do BERTimbau na prata do Qwen é de um treino antigo (D021), com o prompt antigo.
+
+**Estado:**
+Válida.
+
+### Observação O011 — LLM classificando só com a prata, sem as regras do guia (26/11/2026)
+
+**Contexto:**
+Retorno do professor: o LLM no ouro era comparado de forma injusta, porque recebe as regras do guia
+de anotação enquanto os outros modelos só veem a prata. Nova comparação
+(`scripts/estudos_llm/fewshot.py`): o LLM recebe só os códigos dos aspectos e das polaridades, sem
+descrição, sem regras, sem o nome do jogo e sem a exigência do trecho de evidência. Para cada review
+do ouro, o prompt traz as 20 reviews mais parecidas entre as 12.000 da prata (cosseno dos embeddings
+`e5_embeddings`), com o rótulo da prata, e pede o rótulo da review nova. A prata não cabe inteira no
+contexto de nenhum dos dois modelos (cerca de 3,5 milhões de tokens). Qwen com contexto de 16.384
+tokens. Resultado em `results/llm_study/20261126-204210` (`silver_only_classification`); as outras
+abordagens vêm de `results/aspects/20261124-215317`.
+
+**Observação (500 reviews do ouro vigente):**
+
+| Abordagem | F1 de menção | Polaridade | Aspectos por review | Review com tudo certo |
+|---|---|---|---|---|
+| Palavras-chave | 0,77 | não prevê | 1,74 | não se aplica |
+| TF-IDF + Regressão Logística na prata | 0,71 | 76% | 2,62 | 31% |
+| E5 + Regressão Logística na prata | 0,73 | 71% | 2,90 | 30% |
+| Qwen2.5-7B só com exemplos da prata | 0,74 | 90% | 2,07 | 38% |
+| BERTimbau ajustado na prata | 0,85 | 83% | 2,12 | 49% |
+| Claude Opus 5.5 só com exemplos da prata | 0,91 | 94% | 2,22 | 63% |
+| Qwen2.5-7B com as regras do guia | 0,69 | 89% | 2,52 | 24% |
+| Claude Opus 5.5 com as regras do guia | 0,95 | 94% | 2,10 | 72% |
+
+- Opus: sem as regras perde 0,04 de F1 de menção e mantém a polaridade. A vantagem sobre o BERTimbau
+  cai de 0,10 para 0,05. As regras fazem falta em COMUNIDADE (0,99 para 0,79) e na ironia: Kappa com
+  o anotador de 0,56 para 0,42; polaridade dentro das irônicas de 97% (32 de 33) para 81% (26 de 32).
+- Qwen: melhora sem as regras (0,69 para 0,74). Para de marcar aspecto demais (2,52 para 2,07 por
+  review) e não perde nenhuma review (8 com as regras). Fica 0,11 abaixo do BERTimbau na menção e
+  acima dele na polaridade (90% contra 83%).
+- Uso: Opus, 2,95 milhões de tokens gravados em cache, 0,43 lidos e 0,14 de saída, US$ 26,47 em
+  preço de API (US$ 7,86 com as regras: os exemplos mudam a cada review e não aproveitam o cache),
+  4 min. Qwen, 1,80 milhão de tokens de entrada, 13 min, nenhuma resposta cortada.
+
+**Conclusão:**
+Lendo só a prata, o Opus continua acima do BERTimbau e o Qwen fica entre o TF-IDF e o BERTimbau.
+Parte da vantagem do Opus na comparação anterior vinha das regras, mas a maior parte é do modelo.
+
+**Ressalvas:**
+O LLM consulta 20 exemplos por review e o BERTimbau ajusta os pesos com as 12.000: a comparação é
+justa na informação recebida, não na forma de aprender. O número de exemplos (20) não foi variado.
+A prata foi rotulada pelo Opus com as regras, então os exemplos carregam as regras de forma
+indireta, para todas as abordagens treinadas nela. Valem as ressalvas da D025 sobre o ouro revisado.
+Uma rodada por modelo; o Opus não é reprodutível bit a bit.
 
 **Estado:**
 Válida.

@@ -1,0 +1,718 @@
+{
+  "gold_reviews": 500,
+  "human_aspects_per_review": {
+    "before_review": 1.614,
+    "current": 2.06
+  },
+  "labeler_by_prompt": {
+    "qwen_old_prompt": {
+      "failed_reviews": 0,
+      "gold_before_review": {
+        "mention_f1_macro": 0.5512,
+        "mention_kappa_mean": 0.4623,
+        "mention_precision": 0.4738,
+        "mention_recall": 0.7162,
+        "polarity_accuracy": 0.8841,
+        "both_mentioned": 578,
+        "aspects_per_review": 2.44,
+        "same_aspect_set": 0.218,
+        "same_labels": 0.202,
+        "irony_kappa": 0.271,
+        "irony_marked": 41,
+        "irony_marked_by_both": 12
+      },
+      "gold_current": {
+        "mention_f1_macro": 0.6219,
+        "mention_kappa_mean": 0.5308,
+        "mention_precision": 0.5885,
+        "mention_recall": 0.6971,
+        "polarity_accuracy": 0.8802,
+        "both_mentioned": 718,
+        "aspects_per_review": 2.44,
+        "same_aspect_set": 0.256,
+        "same_labels": 0.224,
+        "irony_kappa": 0.271,
+        "irony_marked": 41,
+        "irony_marked_by_both": 12
+      },
+      "mention_f1_per_aspect_gold_current": {
+        "DESEMPENHO": 0.6072,
+        "JOGABILIDADE": 0.582,
+        "NARRATIVA": 0.7632,
+        "ARTE": 0.7385,
+        "DIFICULDADE": 0.5759,
+        "CONTEUDO": 0.6707,
+        "PRECO": 0.6178,
+        "COMUNIDADE": 0.5542,
+        "MONETIZACAO": 0.6259,
+        "LOCALIZACAO": 0.4167,
+        "SUPORTE": 0.6885
+      }
+    },
+    "qwen_current_prompt": {
+      "failed_reviews": 8,
+      "gold_before_review": {
+        "mention_f1_macro": 0.5917,
+        "mention_kappa_mean": 0.5048,
+        "mention_precision": 0.4857,
+        "mention_recall": 0.7596,
+        "polarity_accuracy": 0.8972,
+        "both_mentioned": 613,
+        "aspects_per_review": 2.524,
+        "same_aspect_set": 0.21,
+        "same_labels": 0.188,
+        "irony_kappa": 0.271,
+        "irony_marked": 41,
+        "irony_marked_by_both": 12
+      },
+      "gold_current": {
+        "mention_f1_macro": 0.6851,
+        "mention_kappa_mean": 0.6026,
+        "mention_precision": 0.622,
+        "mention_recall": 0.7621,
+        "polarity_accuracy": 0.8866,
+        "both_mentioned": 785,
+        "aspects_per_review": 2.524,
+        "same_aspect_set": 0.282,
+        "same_labels": 0.242,
+        "irony_kappa": 0.271,
+        "irony_marked": 41,
+        "irony_marked_by_both": 12
+      },
+      "mention_f1_per_aspect_gold_current": {
+        "DESEMPENHO": 0.6733,
+        "JOGABILIDADE": 0.7365,
+        "NARRATIVA": 0.7553,
+        "ARTE": 0.765,
+        "DIFICULDADE": 0.6417,
+        "CONTEUDO": 0.6957,
+        "PRECO": 0.5485,
+        "COMUNIDADE": 0.6593,
+        "MONETIZACAO": 0.6667,
+        "LOCALIZACAO": 0.6552,
+        "SUPORTE": 0.7393
+      }
+    },
+    "opus_old_prompt": {
+      "failed_reviews": 0,
+      "gold_before_review": {
+        "mention_f1_macro": 0.7257,
+        "mention_kappa_mean": 0.6762,
+        "mention_precision": 0.6527,
+        "mention_recall": 0.8897,
+        "polarity_accuracy": 0.9109,
+        "both_mentioned": 718,
+        "aspects_per_review": 2.2,
+        "same_aspect_set": 0.4,
+        "same_labels": 0.372,
+        "irony_kappa": 0.5582,
+        "irony_marked": 35,
+        "irony_marked_by_both": 20
+      },
+      "gold_current": {
+        "mention_f1_macro": 0.9002,
+        "mention_kappa_mean": 0.8799,
+        "mention_precision": 0.8873,
+        "mention_recall": 0.9476,
+        "polarity_accuracy": 0.9498,
+        "both_mentioned": 976,
+        "aspects_per_review": 2.2,
+        "same_aspect_set": 0.712,
+        "same_labels": 0.65,
+        "irony_kappa": 0.5582,
+        "irony_marked": 35,
+        "irony_marked_by_both": 20
+      },
+      "mention_f1_per_aspect_gold_current": {
+        "DESEMPENHO": 0.9914,
+        "JOGABILIDADE": 0.9419,
+        "NARRATIVA": 0.9333,
+        "ARTE": 0.973,
+        "DIFICULDADE": 0.8736,
+        "CONTEUDO": 0.8571,
+        "PRECO": 0.9307,
+        "COMUNIDADE": 0.9895,
+        "MONETIZACAO": 0.8725,
+        "LOCALIZACAO": 0.6296,
+        "SUPORTE": 0.9098
+      }
+    },
+    "opus_current_prompt": {
+      "failed_reviews": 0,
+      "gold_before_review": {
+        "mention_f1_macro": 0.779,
+        "mention_kappa_mean": 0.7361,
+        "mention_precision": 0.6952,
+        "mention_recall": 0.9046,
+        "polarity_accuracy": 0.8918,
+        "both_mentioned": 730,
+        "aspects_per_review": 2.1,
+        "same_aspect_set": 0.49,
+        "same_labels": 0.442,
+        "irony_kappa": 0.5637,
+        "irony_marked": 28,
+        "irony_marked_by_both": 18
+      },
+      "gold_current": {
+        "mention_f1_macro": 0.95,
+        "mention_kappa_mean": 0.9363,
+        "mention_precision": 0.9352,
+        "mention_recall": 0.9534,
+        "polarity_accuracy": 0.9358,
+        "both_mentioned": 982,
+        "aspects_per_review": 2.1,
+        "same_aspect_set": 0.796,
+        "same_labels": 0.718,
+        "irony_kappa": 0.5637,
+        "irony_marked": 28,
+        "irony_marked_by_both": 18
+      },
+      "mention_f1_per_aspect_gold_current": {
+        "DESEMPENHO": 0.9872,
+        "JOGABILIDADE": 0.9579,
+        "NARRATIVA": 0.9704,
+        "ARTE": 0.9626,
+        "DIFICULDADE": 0.9351,
+        "CONTEUDO": 0.888,
+        "PRECO": 0.9634,
+        "COMUNIDADE": 0.9892,
+        "MONETIZACAO": 0.8936,
+        "LOCALIZACAO": 1.0,
+        "SUPORTE": 0.903
+      }
+    }
+  },
+  "labeling_cost": {
+    "gold": {
+      "qwen": {
+        "reviews": 500,
+        "failed_reviews": 8,
+        "retried_reviews": 11,
+        "aspects_discarded_without_evidence": 36,
+        "reviews_with_discarded_aspects": 31,
+        "calls": 519,
+        "input_tokens": 1864278,
+        "output_tokens": 71785,
+        "max_input_tokens_in_a_call": 3989,
+        "responses_cut_at_token_limit": 27,
+        "call_seconds": 832.0,
+        "clock_seconds": 831,
+        "gpu_mean_watts": 285.6,
+        "gpu_energy_wh": 65.9,
+        "gpu_memory_mib": 5745,
+        "gold_before_review": {
+          "mention_f1_macro": 0.5917,
+          "mention_kappa_mean": 0.5048,
+          "mention_precision": 0.4857,
+          "mention_recall": 0.7596,
+          "polarity_accuracy": 0.8972,
+          "both_mentioned": 613,
+          "aspects_per_review": 2.524,
+          "same_aspect_set": 0.21,
+          "same_labels": 0.188,
+          "irony_kappa": 0.271,
+          "irony_marked": 41,
+          "irony_marked_by_both": 12
+        },
+        "gold_current": {
+          "mention_f1_macro": 0.6851,
+          "mention_kappa_mean": 0.6026,
+          "mention_precision": 0.622,
+          "mention_recall": 0.7621,
+          "polarity_accuracy": 0.8866,
+          "both_mentioned": 785,
+          "aspects_per_review": 2.524,
+          "same_aspect_set": 0.282,
+          "same_labels": 0.242,
+          "irony_kappa": 0.271,
+          "irony_marked": 41,
+          "irony_marked_by_both": 12
+        }
+      },
+      "opus": {
+        "reviews": 500,
+        "failed_reviews": 0,
+        "retried_reviews": 0,
+        "aspects_discarded_without_evidence": 0,
+        "reviews_with_discarded_aspects": 0,
+        "calls": 500,
+        "calls_with_error": 0,
+        "input_tokens_uncached": 1000,
+        "cache_write_tokens": 410949,
+        "cache_read_tokens": 2886408,
+        "output_tokens": 199315,
+        "thinking_tokens": 83813,
+        "api_cost_usd": 7.86,
+        "api_cost_usd_per_call_median": 0.014,
+        "api_cost_usd_per_call_p95": 0.0293,
+        "call_seconds": 2856.0,
+        "gold_before_review": {
+          "mention_f1_macro": 0.7771,
+          "mention_kappa_mean": 0.7331,
+          "mention_precision": 0.6893,
+          "mention_recall": 0.9046,
+          "polarity_accuracy": 0.8986,
+          "both_mentioned": 730,
+          "aspects_per_review": 2.118,
+          "same_aspect_set": 0.49,
+          "same_labels": 0.446,
+          "irony_kappa": 0.5766,
+          "irony_marked": 30,
+          "irony_marked_by_both": 19
+        },
+        "gold_current": {
+          "mention_f1_macro": 0.9459,
+          "mention_kappa_mean": 0.9309,
+          "mention_precision": 0.9263,
+          "mention_recall": 0.9524,
+          "polarity_accuracy": 0.9429,
+          "both_mentioned": 981,
+          "aspects_per_review": 2.118,
+          "same_aspect_set": 0.786,
+          "same_labels": 0.716,
+          "irony_kappa": 0.5766,
+          "irony_marked": 30,
+          "irony_marked_by_both": 19
+        }
+      },
+      "opus_two_runs_same_prompt": {
+        "same_markings": 0.9875,
+        "identical_reviews": 0.882
+      }
+    },
+    "silver_qwen_measured": {
+      "stages": [
+        "prata",
+        "prata_extra"
+      ],
+      "reviews": 3000,
+      "failed_reviews": 46,
+      "retried_reviews": 55,
+      "aspects_discarded_without_evidence": 280,
+      "reviews_with_discarded_aspects": 218,
+      "calls": 3098,
+      "input_tokens": 11108037,
+      "output_tokens": 382108,
+      "max_input_tokens_in_a_call": 4094,
+      "responses_cut_at_token_limit": 144,
+      "call_seconds": 4454.0,
+      "clock_seconds": 4460,
+      "gpu_mean_watts": 284.5,
+      "gpu_energy_wh": 352.5,
+      "gpu_memory_mib": 5750,
+      "failures_invalid_json": 45,
+      "failures_server_error": 1,
+      "opus_aspects_per_review_in_failed_reviews": 5.43,
+      "agreement_with_opus_all": {
+        "mention_f1_macro": 0.6524,
+        "mention_kappa_mean": 0.5777,
+        "mention_precision": 0.5808,
+        "mention_recall": 0.7214,
+        "polarity_accuracy": 0.8727,
+        "both_mentioned": 3771,
+        "aspects_per_review": 2.1643,
+        "same_aspect_set": 0.313,
+        "same_labels": 0.2773,
+        "irony_kappa": 0.2439,
+        "irony_marked": 274,
+        "irony_marked_by_both": 76
+      },
+      "agreement_with_opus_answered": {
+        "mention_f1_macro": 0.6675,
+        "mention_kappa_mean": 0.597,
+        "mention_precision": 0.5808,
+        "mention_recall": 0.7577,
+        "polarity_accuracy": 0.8727,
+        "both_mentioned": 3771,
+        "aspects_per_review": 2.198,
+        "same_aspect_set": 0.3175,
+        "same_labels": 0.2813,
+        "irony_kappa": 0.2453,
+        "irony_marked": 274,
+        "irony_marked_by_both": 76
+      },
+      "opus_aspects_per_review": 1.7423,
+      "per_aspect": {
+        "DESEMPENHO": {
+          "opus_mentions": 836,
+          "qwen_mentions": 1210,
+          "mention_f1": 0.7361
+        },
+        "JOGABILIDADE": {
+          "opus_mentions": 792,
+          "qwen_mentions": 702,
+          "mention_f1": 0.6078
+        },
+        "NARRATIVA": {
+          "opus_mentions": 450,
+          "qwen_mentions": 509,
+          "mention_f1": 0.7758
+        },
+        "ARTE": {
+          "opus_mentions": 412,
+          "qwen_mentions": 389,
+          "mention_f1": 0.6966
+        },
+        "DIFICULDADE": {
+          "opus_mentions": 284,
+          "qwen_mentions": 444,
+          "mention_f1": 0.5082
+        },
+        "CONTEUDO": {
+          "opus_mentions": 552,
+          "qwen_mentions": 837,
+          "mention_f1": 0.5788
+        },
+        "PRECO": {
+          "opus_mentions": 307,
+          "qwen_mentions": 912,
+          "mention_f1": 0.4233
+        },
+        "COMUNIDADE": {
+          "opus_mentions": 452,
+          "qwen_mentions": 425,
+          "mention_f1": 0.6933
+        },
+        "MONETIZACAO": {
+          "opus_mentions": 294,
+          "qwen_mentions": 335,
+          "mention_f1": 0.6645
+        },
+        "LOCALIZACAO": {
+          "opus_mentions": 257,
+          "qwen_mentions": 211,
+          "mention_f1": 0.8504
+        },
+        "SUPORTE": {
+          "opus_mentions": 591,
+          "qwen_mentions": 519,
+          "mention_f1": 0.6414
+        }
+      }
+    },
+    "silver_opus_estimate": {
+      "method": {
+        "cache_write_tokens_per_call": {
+          "intercept": 665.8,
+          "per_review_char": 0.4176,
+          "correlation": 0.9993
+        },
+        "visible_output_tokens_per_response_char": 0.7075,
+        "thinking_tokens_per_review": 167.6,
+        "cache_read_tokens_per_call": 5796.0,
+        "prices_usd_per_million_tokens": {
+          "input": 4.0,
+          "cache_write": 8.0,
+          "cache_read": 0.2,
+          "output": 20.0
+        }
+      },
+      "check_on_gold": {
+        "reviews": 500,
+        "cache_write_tokens": 399357,
+        "cache_read_tokens": 2898000,
+        "input_tokens": 1000,
+        "output_tokens": 199315,
+        "thinking_tokens_in_output": 83813,
+        "total_tokens": 3497672,
+        "api_cost_usd": 7.76,
+        "api_cost_usd_per_review": 0.0155,
+        "measured_api_cost_usd": 7.86
+      },
+      "silver_12000": {
+        "reviews": 12000,
+        "cache_write_tokens": 9360141,
+        "cache_read_tokens": 69552000,
+        "input_tokens": 24000,
+        "output_tokens": 4224725,
+        "thinking_tokens_in_output": 2011512,
+        "total_tokens": 83160866,
+        "api_cost_usd": 173.38,
+        "api_cost_usd_per_review": 0.0144,
+        "failed_reviews_in_original_runs": 0
+      },
+      "silver_3000": {
+        "reviews": 3000,
+        "cache_write_tokens": 2362854,
+        "cache_read_tokens": 17388000,
+        "input_tokens": 6000,
+        "output_tokens": 1092946,
+        "thinking_tokens_in_output": 502878,
+        "total_tokens": 20849800,
+        "api_cost_usd": 44.26,
+        "api_cost_usd_per_review": 0.0148
+      },
+      "labels": {
+        "prata": "claude-opus-5-5_20261122-165540",
+        "prata_extra": "claude-opus-5-5_20261122-173118",
+        "prata_extra2": "claude-opus-5-5_20261123-204228",
+        "prata_extra3": "claude-opus-5-5_20261124-004608",
+        "prata_extra4": "claude-opus-5-5_20261124-024428"
+      }
+    },
+    "silver_qwen_extrapolated_12000": {
+      "failed_reviews": 184,
+      "input_tokens": 44432148,
+      "output_tokens": 1528432,
+      "clock_hours": 5.0,
+      "gpu_energy_kwh": 1.41
+    }
+  },
+  "silver_only_classification": {
+    "examples_per_review": 20,
+    "example_retrieval": "e5_embeddings, cosseno, entre as 12.000 reviews da prata",
+    "silver_labels": {
+      "prata": "claude-opus-5-5_20261122-165540",
+      "prata_extra": "claude-opus-5-5_20261122-173118",
+      "prata_extra2": "claude-opus-5-5_20261123-204228",
+      "prata_extra3": "claude-opus-5-5_20261124-004608",
+      "prata_extra4": "claude-opus-5-5_20261124-024428"
+    },
+    "compared_with": "aspects/20261124-215317",
+    "approaches": {
+      "keywords": {
+        "mention_f1_macro": 0.7659,
+        "mention_f1_macro_irony_reviews": 0.6486,
+        "mention_f1_macro_non_irony_reviews": 0.7688,
+        "mention_precision": 0.8345,
+        "mention_recall": 0.7049,
+        "aspects_per_review": 1.74,
+        "mention_f1_per_aspect": {
+          "DESEMPENHO": 0.9114,
+          "JOGABILIDADE": 0.8134,
+          "NARRATIVA": 0.8304,
+          "ARTE": 0.8101,
+          "DIFICULDADE": 0.6522,
+          "CONTEUDO": 0.5482,
+          "PRECO": 0.8242,
+          "COMUNIDADE": 0.7071,
+          "MONETIZACAO": 0.7375,
+          "LOCALIZACAO": 0.9367,
+          "SUPORTE": 0.654
+        }
+      },
+      "tfidf_silver": {
+        "mention_f1_macro": 0.7055,
+        "mention_f1_macro_irony_reviews": 0.566,
+        "mention_f1_macro_non_irony_reviews": 0.7065,
+        "mention_precision": 0.64,
+        "mention_recall": 0.8146,
+        "aspects_per_review": 2.622,
+        "mention_f1_per_aspect": {
+          "DESEMPENHO": 0.8077,
+          "JOGABILIDADE": 0.787,
+          "NARRATIVA": 0.6935,
+          "ARTE": 0.7014,
+          "DIFICULDADE": 0.5758,
+          "CONTEUDO": 0.7123,
+          "PRECO": 0.7586,
+          "COMUNIDADE": 0.4956,
+          "MONETIZACAO": 0.6375,
+          "LOCALIZACAO": 0.8421,
+          "SUPORTE": 0.7491
+        },
+        "polarity_accuracy": 0.7616,
+        "both_mentioned": 839,
+        "polarity_accuracy_irony_reviews": 0.45,
+        "both_mentioned_irony_reviews": 20,
+        "same_aspect_set": 0.36,
+        "same_labels": 0.306
+      },
+      "e5_logistic_regression": {
+        "mention_f1_macro": 0.7343,
+        "mention_f1_macro_irony_reviews": 0.6852,
+        "mention_f1_macro_non_irony_reviews": 0.7358,
+        "mention_precision": 0.6354,
+        "mention_recall": 0.8951,
+        "aspects_per_review": 2.902,
+        "mention_f1_per_aspect": {
+          "DESEMPENHO": 0.763,
+          "JOGABILIDADE": 0.8319,
+          "NARRATIVA": 0.7149,
+          "ARTE": 0.708,
+          "DIFICULDADE": 0.6066,
+          "CONTEUDO": 0.7125,
+          "PRECO": 0.8106,
+          "COMUNIDADE": 0.65,
+          "MONETIZACAO": 0.6995,
+          "LOCALIZACAO": 0.7692,
+          "SUPORTE": 0.8112
+        },
+        "polarity_accuracy": 0.7137,
+        "both_mentioned": 922,
+        "polarity_accuracy_irony_reviews": 0.6786,
+        "both_mentioned_irony_reviews": 28,
+        "same_aspect_set": 0.358,
+        "same_labels": 0.302
+      },
+      "bertimbau_silver": {
+        "mention_f1_macro": 0.8544,
+        "mention_f1_macro_irony_reviews": 0.8856,
+        "mention_f1_macro_non_irony_reviews": 0.8564,
+        "mention_precision": 0.8459,
+        "mention_recall": 0.8689,
+        "aspects_per_review": 2.116,
+        "mention_f1_per_aspect": {
+          "DESEMPENHO": 0.9121,
+          "JOGABILIDADE": 0.8968,
+          "NARRATIVA": 0.9123,
+          "ARTE": 0.9071,
+          "DIFICULDADE": 0.7632,
+          "CONTEUDO": 0.8092,
+          "PRECO": 0.8482,
+          "COMUNIDADE": 0.8,
+          "MONETIZACAO": 0.75,
+          "LOCALIZACAO": 0.9474,
+          "SUPORTE": 0.8519
+        },
+        "polarity_accuracy": 0.8346,
+        "both_mentioned": 895,
+        "polarity_accuracy_irony_reviews": 0.6154,
+        "both_mentioned_irony_reviews": 26,
+        "same_aspect_set": 0.6,
+        "same_labels": 0.488
+      },
+      "opus_with_guide_rules": {
+        "mention_f1_macro": 0.95,
+        "mention_f1_macro_irony_reviews": 0.9685,
+        "mention_f1_macro_non_irony_reviews": 0.9494,
+        "mention_precision": 0.9352,
+        "mention_recall": 0.9534,
+        "aspects_per_review": 2.1,
+        "mention_f1_per_aspect": {
+          "DESEMPENHO": 0.9872,
+          "JOGABILIDADE": 0.9579,
+          "NARRATIVA": 0.9704,
+          "ARTE": 0.9626,
+          "DIFICULDADE": 0.9351,
+          "CONTEUDO": 0.888,
+          "PRECO": 0.9634,
+          "COMUNIDADE": 0.9892,
+          "MONETIZACAO": 0.8936,
+          "LOCALIZACAO": 1.0,
+          "SUPORTE": 0.903
+        },
+        "polarity_accuracy": 0.9358,
+        "both_mentioned": 982,
+        "polarity_accuracy_irony_reviews": 0.9697,
+        "both_mentioned_irony_reviews": 33,
+        "same_aspect_set": 0.796,
+        "same_labels": 0.718,
+        "irony_kappa": 0.5637
+      },
+      "qwen_with_guide_rules": {
+        "mention_f1_macro": 0.6851,
+        "mention_f1_macro_irony_reviews": 0.6598,
+        "mention_f1_macro_non_irony_reviews": 0.6853,
+        "mention_precision": 0.622,
+        "mention_recall": 0.7621,
+        "aspects_per_review": 2.524,
+        "mention_f1_per_aspect": {
+          "DESEMPENHO": 0.6733,
+          "JOGABILIDADE": 0.7365,
+          "NARRATIVA": 0.7553,
+          "ARTE": 0.765,
+          "DIFICULDADE": 0.6417,
+          "CONTEUDO": 0.6957,
+          "PRECO": 0.5485,
+          "COMUNIDADE": 0.6593,
+          "MONETIZACAO": 0.6667,
+          "LOCALIZACAO": 0.6552,
+          "SUPORTE": 0.7393
+        },
+        "polarity_accuracy": 0.8866,
+        "both_mentioned": 785,
+        "polarity_accuracy_irony_reviews": 0.9286,
+        "both_mentioned_irony_reviews": 28,
+        "same_aspect_set": 0.282,
+        "same_labels": 0.242,
+        "irony_kappa": 0.271
+      },
+      "qwen_silver_examples_only": {
+        "mention_f1_macro": 0.7378,
+        "mention_f1_macro_irony_reviews": 0.713,
+        "mention_f1_macro_non_irony_reviews": 0.7386,
+        "mention_precision": 0.7541,
+        "mention_recall": 0.7592,
+        "aspects_per_review": 2.074,
+        "mention_f1_per_aspect": {
+          "DESEMPENHO": 0.8669,
+          "JOGABILIDADE": 0.805,
+          "NARRATIVA": 0.8555,
+          "ARTE": 0.8556,
+          "DIFICULDADE": 0.6667,
+          "CONTEUDO": 0.6523,
+          "PRECO": 0.8,
+          "COMUNIDADE": 0.5591,
+          "MONETIZACAO": 0.7231,
+          "LOCALIZACAO": 0.6562,
+          "SUPORTE": 0.6757
+        },
+        "polarity_accuracy": 0.8951,
+        "both_mentioned": 782,
+        "polarity_accuracy_irony_reviews": 0.7917,
+        "both_mentioned_irony_reviews": 24,
+        "same_aspect_set": 0.418,
+        "same_labels": 0.378,
+        "irony_kappa": 0.3114
+      },
+      "opus_silver_examples_only": {
+        "mention_f1_macro": 0.9073,
+        "mention_f1_macro_irony_reviews": 0.9407,
+        "mention_f1_macro_non_irony_reviews": 0.9055,
+        "mention_precision": 0.8757,
+        "mention_recall": 0.9437,
+        "aspects_per_review": 2.22,
+        "mention_f1_per_aspect": {
+          "DESEMPENHO": 0.975,
+          "JOGABILIDADE": 0.9052,
+          "NARRATIVA": 0.9591,
+          "ARTE": 0.9622,
+          "DIFICULDADE": 0.8987,
+          "CONTEUDO": 0.8541,
+          "PRECO": 0.93,
+          "COMUNIDADE": 0.7917,
+          "MONETIZACAO": 0.863,
+          "LOCALIZACAO": 0.96,
+          "SUPORTE": 0.8812
+        },
+        "polarity_accuracy": 0.9352,
+        "both_mentioned": 972,
+        "polarity_accuracy_irony_reviews": 0.8125,
+        "both_mentioned_irony_reviews": 32,
+        "same_aspect_set": 0.7,
+        "same_labels": 0.63,
+        "irony_kappa": 0.4241
+      }
+    },
+    "usage": {
+      "qwen": {
+        "reviews": 500,
+        "failed_reviews": 0,
+        "retried_reviews": 0,
+        "calls": 500,
+        "input_tokens": 1804535,
+        "output_tokens": 23673,
+        "max_input_tokens_in_a_call": 9642,
+        "responses_cut_at_token_limit": 0,
+        "call_seconds": 792.0
+      },
+      "opus": {
+        "reviews": 500,
+        "failed_reviews": 0,
+        "retried_reviews": 0,
+        "calls": 500,
+        "calls_with_error": 0,
+        "input_tokens_uncached": 1000,
+        "cache_write_tokens": 2949112,
+        "cache_read_tokens": 433881,
+        "output_tokens": 139196,
+        "thinking_tokens": 51034,
+        "api_cost_usd": 26.47,
+        "api_cost_usd_per_call_median": 0.0384,
+        "api_cost_usd_per_call_p95": 0.1184,
+        "call_seconds": 2956.0
+      }
+    }
+  }
+}

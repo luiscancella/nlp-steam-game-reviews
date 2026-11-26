@@ -1,0 +1,169 @@
+{
+  "experiment": "llm_study",
+  "scripts": "scripts/estudos_llm",
+  "input": {
+    "gold": {
+      "before_review": "20261109-205719_v1/ouro/imports/20261117-204350",
+      "current": "20261109-205719_v1/ouro/imports/20261122-164224"
+    },
+    "official_llm_labels": {
+      "qwen_old_prompt": "20261109-205719_v1/ouro/llm/qwen2.5-7b_20261110-231038",
+      "opus_current_prompt": "20261109-205719_v1/ouro/llm/claude-opus-5-5_20261122-162418"
+    },
+    "silver": {
+      "prata": "20261109-205719_v1/prata/llm/claude-opus-5-5_20261122-165540",
+      "prata_extra": "20261109-205719_v1/prata_extra/llm/claude-opus-5-5_20261122-173118",
+      "prata_extra2": "20261109-205719_v1/prata_extra2/llm/claude-opus-5-5_20261123-204228",
+      "prata_extra3": "20261109-205719_v1/prata_extra3/llm/claude-opus-5-5_20261124-004608",
+      "prata_extra4": "20261109-205719_v1/prata_extra4/llm/claude-opus-5-5_20261124-024428"
+    },
+    "aspects_run": "aspects/20261124-215317",
+    "study_files": {
+      "fewshot_opus_prompt_exemplo.txt": {
+        "bytes": 8118,
+        "sha256": "3eb48dd2f8843aebe81ad4de6992ec9b5fee25f411a38a6ac0436ec34f30b0bc"
+      },
+      "fewshot_opus_rotulos.jsonl": {
+        "bytes": 271420,
+        "sha256": "a38ed57994d5086ad4a2b785a97605a0c573ed7468ff5c829bae9f6229fef510"
+      },
+      "fewshot_opus_uso.jsonl": {
+        "bytes": 390577,
+        "sha256": "e7d1a03690046c93e5c016c1d46918caa919725f2282edc005882c857474750a"
+      },
+      "fewshot_qwen_prompt_exemplo.txt": {
+        "bytes": 8118,
+        "sha256": "3eb48dd2f8843aebe81ad4de6992ec9b5fee25f411a38a6ac0436ec34f30b0bc"
+      },
+      "fewshot_qwen_rotulos.jsonl": {
+        "bytes": 268001,
+        "sha256": "7706b06c01bcabcb035a28c872c191cb7d5486fbc2e94b3a13c24503a4a07ba4"
+      },
+      "fewshot_qwen_uso.jsonl": {
+        "bytes": 65893,
+        "sha256": "920d6ec968ef6ac9930dfd7c0a3367344bc94ab72701177ba4f653a77298209d"
+      },
+      "opus_antigo.jsonl": {
+        "bytes": 404861,
+        "sha256": "73245fd3eb27bc740b1794e8ba58e359e20d64a87b13977caef94ce14cd49162"
+      },
+      "opus_antigo.prompt.txt": {
+        "bytes": 5263,
+        "sha256": "fe84ee046ca6713a8c36c4f8c51fa541b5040aca26ae790ca6232417dc32fafd"
+      },
+      "opus_medido.jsonl": {
+        "bytes": 393218,
+        "sha256": "24497fd1a0477cb565f1421960d408f85731ebac414d3814c0f2680ce5e859f0"
+      },
+      "opus_uso.jsonl": {
+        "bytes": 633336,
+        "sha256": "d3f0e05be9e4817155258dbd4974ff5fb3b8508771ab6fe11a017ddfd5c8ff75"
+      },
+      "qwen_gpu.csv": {
+        "bytes": 11807,
+        "sha256": "7ab342f85105c299fccec70f93c03c9135f8565c624e0fb1b9a5deb188d361dc"
+      },
+      "qwen_medido.jsonl": {
+        "bytes": 423988,
+        "sha256": "f290e2102019ac52c65a5bb522668c97e11ed24c139b3f13da09167bcd1bd9fa"
+      },
+      "qwen_novo.jsonl": {
+        "bytes": 423988,
+        "sha256": "f290e2102019ac52c65a5bb522668c97e11ed24c139b3f13da09167bcd1bd9fa"
+      },
+      "qwen_novo.prompt.txt": {
+        "bytes": 10447,
+        "sha256": "46509dfbf57ef64122738ac1770731975c1534e60a29b09af2ee3da4e83629e9"
+      },
+      "qwen_prata_gpu.csv": {
+        "bytes": 63342,
+        "sha256": "96b7809e5c78a1f372878e8369f4966684c411fdac9a260fcb69013e120df89b"
+      },
+      "qwen_prata_medido.jsonl": {
+        "bytes": 2394779,
+        "sha256": "bb156461b8a39cd68ef89e9661c8f863b260b1935edd7db77156f406e5e17d56"
+      },
+      "qwen_prata_uso.jsonl": {
+        "bytes": 474816,
+        "sha256": "53a560edb5e16b2f979129bfc1c5d4fda0aabd2962ca09a95cc599ebd88085fd"
+      },
+      "qwen_uso.jsonl": {
+        "bytes": 79571,
+        "sha256": "dc794fa33357463e90af2644eb549c671a84f5d9fecbd51d51b2cd77fcb02e8e"
+      }
+    }
+  },
+  "models": {
+    "qwen": {
+      "model": "qwen2.5:7b",
+      "url": "http://127.0.0.1:11434",
+      "temperature": 0,
+      "seed": 42,
+      "timeout_seconds": 120,
+      "max_attempts": 3,
+      "max_response_tokens": 400
+    },
+    "opus": {
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "timeout_seconds": 180,
+      "max_attempts": 3,
+      "workers": 12
+    }
+  },
+  "aspects_version": 3,
+  "created_at": "2026-11-26T20:42:10+00:00",
+  "code": {
+    "git_commit": "3492b94c80cabf26200bdd66660571be85f1d223",
+    "uncommitted_changes": true
+  },
+  "files": {
+    "labels_gold_opus_measured.parquet": {
+      "bytes": 14022,
+      "sha256": "471bcffd8ddead46e913542aacb351a0ccc28e7347f07524bdec65ac9aaf0dfa",
+      "rows": 500
+    },
+    "labels_gold_opus_old_prompt.parquet": {
+      "bytes": 14630,
+      "sha256": "ff5ff9dd8ed3c7a53575d6296fd9a20befa5d12e7297b57d06ed19077ff343f9",
+      "rows": 500
+    },
+    "labels_gold_opus_silver_examples_only.parquet": {
+      "bytes": 13281,
+      "sha256": "de208278032c0c78807f4feee52b0c60c23c4e2c4ca85af04ae230d6f301571b",
+      "rows": 500
+    },
+    "labels_gold_qwen_current_prompt.parquet": {
+      "bytes": 14710,
+      "sha256": "674cf5419fa5b551a74dc05af8ee92089d9189385cc8153131685e0698ae4297",
+      "rows": 500
+    },
+    "labels_gold_qwen_measured.parquet": {
+      "bytes": 14710,
+      "sha256": "674cf5419fa5b551a74dc05af8ee92089d9189385cc8153131685e0698ae4297",
+      "rows": 500
+    },
+    "labels_gold_qwen_silver_examples_only.parquet": {
+      "bytes": 13251,
+      "sha256": "7740589ceded14a39417d762090b61d2fa862de3720ca73f633c64c12c25f8be",
+      "rows": 500
+    },
+    "labels_silver_qwen_measured.parquet": {
+      "bytes": 36065,
+      "sha256": "92c6b8a1eaf1d26b4517156b7ce77574e0ac77539319674fdea204691cc1b3df",
+      "rows": 3000
+    },
+    "metrics.json": {
+      "bytes": 22978,
+      "sha256": "32444722f08d46f51ce2bf9bf8b6ed6a72af8904455598177bb2681579ee0560"
+    },
+    "opus_antigo.prompt.txt": {
+      "bytes": 5263,
+      "sha256": "fe84ee046ca6713a8c36c4f8c51fa541b5040aca26ae790ca6232417dc32fafd"
+    },
+    "qwen_novo.prompt.txt": {
+      "bytes": 10447,
+      "sha256": "46509dfbf57ef64122738ac1770731975c1534e60a29b09af2ee3da4e83629e9"
+    }
+  }
+}

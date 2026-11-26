@@ -156,6 +156,19 @@ RTX 3070 Ti. Numa GPU NVIDIA, `mixed_precision: true`
 importar mais anotações do ouro, basta rodar `irony` e `aspects`: o BERTimbau só precisa ser
 treinado de novo se os rótulos prata mudarem.
 
+### Estudos sobre o LLM
+
+Scripts avulsos em `scripts/estudos_llm/`, rodados da raiz do projeto (com `PYTHONPATH=.`). Gravam
+em `data/estudos_llm/`, fora das pastas oficiais de rótulos, para não mudar o que o `aspects` lê.
+
+```bash
+python scripts/estudos_llm/rotula.py qwen novo        # rotulador × prompt no ouro (qwen|opus, novo|antigo)
+python scripts/estudos_llm/mede.py opus               # ouro com o prompt vigente, medindo tokens, custo e tempo
+python scripts/estudos_llm/mede.py qwen 0 prata,prata_extra   # o mesmo na prata, com a potência da placa
+python scripts/estudos_llm/fewshot.py opus            # LLM classificando o ouro só com exemplos da prata
+python scripts/estudos_llm/registra.py                # calcula tudo e grava em results/llm_study/
+```
+
 ## Análise exploratória
 
 `notebooks/01_eda.ipynb` descreve a base processada mais recente (ou a indicada em
@@ -190,6 +203,7 @@ python -m pytest   # os testes de MongoDB são pulados se o banco não estiver n
 |---|---|
 | `configs/` | parâmetros de coleta, processamento e experimentos (YAML) |
 | `steam_nlp/` | código; `python -m steam_nlp.cli` é o ponto de entrada |
+| `scripts/estudos_llm/` | estudos sobre o LLM: rotulador × prompt, custo e classificação só com a prata |
 | `data/raw/` | exportação fiel do que foi coletado, nunca alterada |
 | `data/processed/` | dados limpos, normalizados e validados |
 | `data/features/` | representações numéricas usadas pelos modelos |

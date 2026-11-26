@@ -1,0 +1,99 @@
+# Taxonomia de aspectos usada na anotação, nos rótulos de LLM e nos modelos.
+# Versão 2 (10/11/2026): os 11 aspectos do plano mais SUPORTE, criado a partir da
+# modelagem de tópicos e da frequência por palavra-chave no treino (PROJETO.md D013).
+# Mudar aspectos depois da anotação exige reanotar (PROJETO.md D013); revisar só até
+# o fim da rodada de calibração.
+#
+# Campos:
+#   name          nome curto
+#   covers        o que o aspecto abrange (texto para o guia e para o prompt do LLM)
+#   boundaries    regras de fronteira com outros aspectos, onde a anotação costuma divergir
+#   keywords      prefixos sem acento, casados no início de palavra, para SOBREAMOSTRAR
+#                 reviews na amostra de anotação. Não são rótulos: uma palavra-chave não
+#                 implica o aspecto, e o aspecto pode aparecer sem nenhuma delas.
+
+version: 2
+
+aspects:
+  DESEMPENHO:
+    name: Otimização e requisitos
+    covers: FPS, engasgos, queda de desempenho, tempo de carregamento, otimização, requisitos de hardware e de sistema (inclusive TPM e secure boot exigidos pelo anti-cheat).
+    boundaries: >
+      Lentidão, queda de FPS e travamentos momentâneos são DESEMPENHO; o jogo fechar,
+      dar erro ou quebrar a progressão é BUGS. "Trava" sem outra pista é DESEMPENHO.
+    keywords: [fps, otimiza, desempenho, performance, rodar, roda bem, roda mal, pesado, lag, stutter, travand, travament, trava, requisit, placa de video, gpu, cpu, carregamento, loading, bios, tpm, secure boot]
+  JOGABILIDADE:
+    name: Mecânicas e controles
+    covers: Mecânicas, combate, controles, responsividade, game feel, interface e menus.
+    boundaries: >
+      Repetição e volume de atividades são CONTEUDO; quão difícil ou injusto o jogo é
+      fica em DIFICULDADE.
+    keywords: [jogabilidade, gameplay, mecanica, controle, combate, movimentac, interface]
+  NARRATIVA:
+    name: História e personagens
+    covers: Roteiro, enredo, final, personagens, escrita e atuação de voz como interpretação.
+    boundaries: >
+      A qualidade da dublagem ou tradução em português é LOCALIZACAO; a atuação em si,
+      em qualquer idioma, é NARRATIVA.
+    keywords: [historia, enredo, roteiro, narrativa, personage, lore, campanha, final do jogo]
+  ARTE:
+    name: Visual e som
+    covers: Gráficos, direção de arte, cenários, trilha sonora e efeitos sonoros.
+    boundaries: >
+      Gráficos bonitos são ARTE; gráficos que pesam ou derrubam o FPS são DESEMPENHO.
+    keywords: [grafic, visual, direcao de arte, trilha sonora, musica, audio, cenario, paisage, ambientac]
+  DIFICULDADE:
+    name: Dificuldade e balanceamento
+    covers: Curva de aprendizado, desafio, injustiça, chefes, grind e balanceamento de armas, classes ou personagens.
+    boundaries: >
+      Desbalanceamento entre jogadores no competitivo é DIFICULDADE; trapaça é
+      COMUNIDADE; vantagem comprada é MONETIZACAO.
+    keywords: [dificil, facil, dificuldade, desafiador, desafio, grind, farmar, desbalance, balanceamento]
+  CONTEUDO:
+    name: Volume e duração
+    covers: Quantidade de conteúdo, duração, rejogabilidade, repetição, mods e conteúdo adicionado por atualizações.
+    boundaries: >
+      Elogiar ou criticar o conteúdo novo de uma atualização é CONTEUDO; a política de
+      atualizações da desenvolvedora (ritmo, abandono, promessas) é SUPORTE.
+    keywords: [conteudo, curto, repetitiv, rejogabilidade, fases, mods, horas de jogo, pouco conteudo]
+  PRECO:
+    name: Custo-benefício
+    covers: Preço do jogo, promoção, "vale a pena", "vale cada centavo".
+    boundaries: >
+      Preço do jogo base é PRECO; cobranças adicionais dentro do jogo (DLC, passe,
+      microtransação) são MONETIZACAO.
+    keywords: [preco, caro, barato, promocao, desconto, reais, vale a pena, vale cada centavo, custo beneficio]
+  BUGS:
+    name: Defeitos
+    covers: Crash, erros, jogo que fecha ou não abre, travas de progressão, softlock, saves corrompidos, glitches.
+    boundaries: >
+      Ver DESEMPENHO para lentidão; um defeito em si é BUGS, a demora da desenvolvedora
+      em corrigi-lo é SUPORTE.
+    keywords: [bug, crash, glitch, fecha sozinho, softlock, erro, quebrad, corromp]
+  COMUNIDADE:
+    name: Multijogador e social
+    covers: Matchmaking, servidores, filas, cheaters, toxicidade, comunidade e a experiência de jogar com amigos.
+    boundaries: >
+      Cheaters e anti-cheat que não funciona são COMUNIDADE; banimento injusto ou
+      política de anti-cheat são SUPORTE.
+    keywords: [servidor, matchmaking, partida, cheater, hacker, hack, toxic, comunidade, multiplayer, multijogador, online, ranked, ping, fila, amigos]
+  MONETIZACAO:
+    name: Cobrança extra
+    covers: DLC, passe de batalha, microtransações, skins e loja, pay-to-win, caixas e gacha.
+    boundaries: >
+      Cobrança concreta dentro do jogo é MONETIZACAO; acusação genérica de ganância da
+      empresa, sem cobrança específica, é SUPORTE.
+    keywords: [microtransa, dlc, passe de batalha, battle pass, skin, loja, pay to win, p2w, caixa, loot box, gacha, moeda, cosmetic]
+  LOCALIZACAO:
+    name: Português
+    covers: Qualidade da tradução e da dublagem em português, legendas e ausência do idioma.
+    boundaries: >
+      Só o que se refere ao português (ou à falta dele); atuação de voz em geral é NARRATIVA.
+    keywords: [traducao, traduzid, dublage, dublad, legenda, portugues, pt br, ptbr, idioma, localizac]
+  SUPORTE:
+    name: Suporte e decisões da desenvolvedora
+    covers: Postura da desenvolvedora ou publicadora - atualizações e correções (ou a falta delas), abandono do jogo, promessas, comunicação, banimentos e suporte ao jogador, launchers e contas obrigatórios, ganância como crítica genérica.
+    boundaries: >
+      Criado na versão 2. Defeitos e lentidão em si são BUGS e DESEMPENHO; a reação da
+      desenvolvedora a eles é SUPORTE. Cobrança concreta é MONETIZACAO.
+    keywords: [empresa, desenvolvedor, devs, produtora, publicadora, suporte, patch, abandon, launcher, lucro, ganancia, banid, banimento]
