@@ -1688,14 +1688,13 @@ e semente fixa, repetiu o mesmo F1.
 O Qwen custa energia de centavos e é reprodutível, mas perde 1,5% das reviews, inventa trechos de
 evidência e diverge do Opus em cerca de 4 de cada 10 marcações; o Opus custa cerca de US$ 0,0145
 por review em preço de API, não perdeu nenhuma das 12.000 e é o que fica perto do anotador. O
-efeito no modelo treinado já estava medido com 3.000 reviews: BERTimbau de 0,61 (prata do Qwen) para
-0,74 (prata do Opus) no ouro vigente (O007).
+efeito no modelo treinado, com as mesmas 3.000 reviews e o mesmo prompt, está na O012: BERTimbau
+com 0,65 na prata do Qwen e 0,74 na do Opus.
 
 **Ressalvas:**
 O custo do Opus na prata é estimativa e supõe que toda chamada lê o prompt de sistema do cache (498
 de 500 no ouro). A energia do Qwen é só a da placa. Em 7 das 3.098 chamadas do Qwen na prata o
 prompt chegou a menos de 100 tokens do contexto de 4.096 do Ollama, e uma pode ter sido truncada.
-O 0,61 do BERTimbau na prata do Qwen é de um treino antigo (D021), com o prompt antigo.
 
 **Estado:**
 Válida.
@@ -1746,6 +1745,47 @@ justa na informação recebida, não na forma de aprender. O número de exemplos
 A prata foi rotulada pelo Opus com as regras, então os exemplos carregam as regras de forma
 indireta, para todas as abordagens treinadas nela. Valem as ressalvas da D025 sobre o ouro revisado.
 Uma rodada por modelo; o Opus não é reprodutível bit a bit.
+
+**Estado:**
+Válida.
+
+### Observação O012 — BERTimbau treinado na prata do Qwen com o prompt vigente (26/11/2026)
+
+**Contexto:**
+A comparação de pratas que existia (O007: 0,61 com o Qwen, 0,74 com o Opus) misturava o rotulador
+com o prompt, porque a prata do Qwen era a do prompt antigo. Novo treino
+(`scripts/estudos_llm/bertimbau_qwen.py`) com as mesmas reviews de `prata` e `prata_extra` rotuladas
+pelo Qwen com o prompt vigente (a rodada medida da O010; 2.954 reviews, sem as 46 em que ele
+falhou) e a mesma configuração da rodada do Opus com 3.000 reviews
+(`results/bertimbau/20261123-203218`: pesos suavizados, limiar de menção escolhido na validação,
+mesma seed). A prata do Qwen fica numa cópia das etapas em `data/estudos_llm/annotations`, fora das
+pastas oficiais. Resultado em `results/llm_study/bertimbau/20261126-210539` (`comparison.json`).
+
+**Observação (500 reviews do ouro vigente):**
+
+| BERTimbau treinado em | F1 de menção, limiar escolhido | F1 de menção, limiar 0,5 | Precisão | Revocação | Aspectos por review | Polaridade | Review com tudo certo |
+|---|---|---|---|---|---|---|---|
+| Prata do Qwen (2.954) | 0,650 | 0,656 | 0,54 | 0,78 | 2,96 | 83% | 18% |
+| Prata do Opus (3.000) | 0,743 | 0,752 | 0,72 | 0,78 | 2,24 | 82% | 33% |
+
+- A diferença é toda de precisão: os dois acham a mesma parcela das menções do anotador, mas o
+  modelo treinado na prata do Qwen marca 2,96 aspectos por review, contra 2,06 do anotador. Ele
+  herda o excesso de marcação do rotulador (2,16 por review na prata, contra 1,74 do Opus).
+- Por aspecto (limiar 0,5), a maior diferença é em PRECO (0,53 contra 0,84), o aspecto em que o Qwen
+  mais diverge do Opus na prata (O010), e em DESEMPENHO (0,70 contra 0,88). CONTEUDO e ARTE ficam
+  praticamente iguais.
+- A polaridade não depende do rotulador (83% e 82%).
+- O prompt vigente rendeu 0,04 ao BERTimbau na prata do Qwen (0,61 com o prompt antigo, 0,65 com o
+  vigente), a mesma ordem do que rendeu ao próprio Qwen no ouro (O009).
+
+**Conclusão:**
+Com as mesmas reviews, o mesmo prompt e o mesmo treino, trocar o Qwen pelo Opus como rotulador vale
+0,09 a 0,10 de F1 de menção no modelo final e quase dobra as reviews com tudo certo. É o que os cerca
+de US$ 44 em preço de API da prata de 3.000 compram (O010).
+
+**Ressalvas:**
+Um treino por prata; a diferença entre dois treinos iguais foi de 0,008 (D028). O 0,61 é de um
+treino com outra configuração (D021). Valem as ressalvas da D025 sobre o ouro revisado.
 
 **Estado:**
 Válida.

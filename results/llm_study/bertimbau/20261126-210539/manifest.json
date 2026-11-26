@@ -1,0 +1,87 @@
+{
+  "experiment": "bertimbau",
+  "input": {
+    "processed_snapshot": "20261109-205719_v1",
+    "silver": [
+      {
+        "dir": "20261109-205719_v1/prata/llm/qwen2.5-7b_20261126-000000",
+        "files": {
+          "annotations.parquet": {
+            "bytes": 20347,
+            "sha256": "09d6b6f290cce6184519479a60c97a403ae6a00b5f108e503cbfc074e7d00020",
+            "rows": 1500
+          }
+        }
+      },
+      {
+        "dir": "20261109-205719_v1/prata_extra/llm/qwen2.5-7b_20261126-000000",
+        "files": {
+          "annotations.parquet": {
+            "bytes": 20374,
+            "sha256": "e9421495c18199ef4fc661039aa05736e6b8fa41c04e013e381cdfdd28112b43",
+            "rows": 1500
+          }
+        }
+      }
+    ]
+  },
+  "bertimbau_config": {
+    "model": "neuralmind/bert-base-portuguese-cased",
+    "model_revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+    "max_length": 256,
+    "batch_size": 16,
+    "learning_rate": 2e-05,
+    "epochs": 8,
+    "warmup_share": 0.1,
+    "loss_weight_power": 0.5,
+    "mixed_precision": false,
+    "validation_share": 0.15,
+    "mention_threshold": 0.5,
+    "tune_mention_threshold": true,
+    "mention_threshold_candidates": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "predict_split": "test"
+  },
+  "seed": 42,
+  "aspects_version": 3,
+  "created_at": "2026-11-26T21:05:39+00:00",
+  "code": {
+    "git_commit": "f9909ee1a451610ce1135542b55558a3b6db9b3c",
+    "uncommitted_changes": true
+  },
+  "files": {
+    "mention_probabilities.parquet": {
+      "bytes": 498455,
+      "sha256": "2a74ac4f02c1c6c7f618798674197199354cf417710d51ed936dc38ea4bc3e6b",
+      "rows": 7720
+    },
+    "metrics.json": {
+      "bytes": 2564,
+      "sha256": "941ee989386421c501f01482b4d3c961f184cf28e1c394b11a89be351efd142e"
+    },
+    "predictions.parquet": {
+      "bytes": 66247,
+      "sha256": "26b87f3115c84076fd66d4988f94eb3b0433c55d43f047f3be6b7613340c079d",
+      "rows": 7720
+    }
+  }
+}

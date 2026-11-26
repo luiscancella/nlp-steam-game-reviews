@@ -167,6 +167,7 @@ python scripts/estudos_llm/mede.py opus               # ouro com o prompt vigent
 python scripts/estudos_llm/mede.py qwen 0 prata,prata_extra   # o mesmo na prata, com a potência da placa
 python scripts/estudos_llm/fewshot.py opus            # LLM classificando o ouro só com exemplos da prata
 python scripts/estudos_llm/registra.py                # calcula tudo e grava em results/llm_study/
+python scripts/estudos_llm/bertimbau_qwen.py          # BERTimbau na prata do Qwen (3.000), comparado com a do Opus
 ```
 
 ## Análise exploratória
