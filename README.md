@@ -9,7 +9,7 @@ python3.13 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 cp .env.example .env          # preencha MONGO_PASSWORD
-docker compose -f docker/docker-compose.yaml --env-file .env up -d
+docker compose --env-file .env up -d
 ```
 
 ## Coleta
@@ -104,7 +104,7 @@ Parâmetros em `configs/annotation.yaml`; aspectos em `configs/aspects.yaml`; re
 passo em `docs/guia_anotacao.md`.
 
 ```bash
-docker compose -f docker/docker-compose.yaml --env-file .env up -d label-studio   # http://localhost:8080
+docker compose --env-file .env up -d label-studio   # http://localhost:8080
 python -m steam_nlp.cli annotation-sample --stage piloto        # piloto, ouro ou reanotacao
 python -m steam_nlp.cli annotation-import --stage piloto --file <exportação JSON do Label Studio>
 python -m steam_nlp.cli annotation-agreement --first ouro --second reanotacao

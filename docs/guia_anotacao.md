@@ -113,7 +113,7 @@ taxonomia durante o piloto (D013). Não use para opinião genérica.
 ### Passo a passo no Label Studio
 
 ```bash
-docker compose -f docker/docker-compose.yaml --env-file .env up -d label-studio
+docker compose --env-file .env up -d label-studio
 python -m steam_nlp.cli annotation-sample --stage piloto     # se a amostra ainda não existir
 ```
 

@@ -1,7 +1,7 @@
 # MongoDB e Label Studio do projeto. Uso, a partir da raiz:
-#   docker compose -f docker/docker-compose.yaml --env-file .env up -d                 # os dois
-#   docker compose -f docker/docker-compose.yaml --env-file .env up -d label-studio    # só a anotação
-#   docker compose -f docker/docker-compose.yaml --env-file .env stop
+#   docker compose --env-file .env up -d                 # os dois
+#   docker compose --env-file .env up -d label-studio    # só a anotação
+#   docker compose --env-file .env stop
 services:
   mongodb:
     image: mongo:7

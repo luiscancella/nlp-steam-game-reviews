@@ -1,7 +1,7 @@
 """Testes de integração: rodam contra o MongoDB local, num banco separado.
 
 São pulados se o MongoDB não estiver no ar
-(docker compose -f docker/docker-compose.yaml --env-file .env up -d).
+(docker compose --env-file .env up -d).
 """
 
 import pytest

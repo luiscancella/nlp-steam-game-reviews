@@ -338,7 +338,7 @@ def _connect_storage():
         detail = str(error).split(" (configured timeouts")[0]   # o resto é a topologia interna do pymongo
         print(f"não foi possível conectar ao MongoDB ({detail}).\n"
               "Verifique se o Docker Desktop está aberto (docker info) e suba o banco com:\n"
-              "  docker compose -f docker/docker-compose.yaml --env-file .env up -d",
+              "  docker compose --env-file .env up -d",
               file=sys.stderr)
         sys.exit(1)
 
