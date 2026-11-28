@@ -1,30 +1,33 @@
-# Versões fixas para reprodutibilidade. Cada dependência entra na fase que a utiliza.
+# Versões fixas para reprodutibilidade (Python 3.13). Cada dependência entra na etapa que a usa.
 PyYAML==6.0.3
 pytest==9.2.0
 
-# coleta e armazenamento
+# coleta e armazenamento (API da Steam e MongoDB)
 requests==2.34.2
 pymongo==4.19.0
 python-dotenv==1.2.4
 
 # export e processamento
 pyarrow==26.0.1
+numpy==2.5.4
 pandas==3.1.0
 
 # detecção de idioma
 lingua-language-detector==2.2.0
 
 # divisão dos dados e modelos clássicos
+scipy==1.18.1
 scikit-learn==1.9.1
 
 # vetores de palavras (word2vec) treinados no corpus
 gensim==4.4.0
 
-# BERTimbau (fine-tuning). Em máquina com GPU NVIDIA, instale antes o torch com CUDA
-# na mesma versão (comando com --index-url da CUDA em https://pytorch.org/get-started) e depois este arquivo.
+# BERTimbau, E5 e modelo de sentimento (transformers). Com GPU NVIDIA, instale antes o torch
+# com CUDA na mesma versão, por exemplo:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu132
 torch==2.15.0
 transformers==5.22.2
 
-# análise exploratória (notebooks)
+# notebooks
 matplotlib==3.11.2
 jupyterlab==4.6.6
